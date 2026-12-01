@@ -2867,16 +2867,18 @@ Bei zu großen "Wissenlücken" hätte das Modell zuwenig Wissen um ein passendes
 Die konkrete Umsetzung von LambdaMART erfolgt über den \texttt{XGBRanker} der Bibliothek XGBoost. 
 Die Auswahl dieses Verfahrens erfolgt aufgrund der integrierten Regularisierungsmechanismen, sogenannte Hyperparameter, welche ein Overfitting bei begrenzten Datensätzen reduzieren können.
 Ein weiterer Vorteil des XGBRankers ist die integrierte Unterstützung des Ziels eine Makro-Rangliste zu optimieren. Hierfür wird das sogenannte \texttt{rank:ndcg} Lernziel verwendet \cite{chen2016xgboost}.
-Die Hyperparameter des XGBRanker stellen für die Anpassung an den Datensatz mehrere Einstellmöglichkeiten bereit:
+\texttt{rRank:ndcg} stellt einen Parameter bereit, mit dem die Optimierung der vorderen Positionen der Makro-Rangliste in den Vordergrund gestellt werden kann. Es ist nicht wichtig, welches Makro auf Platz 120 oder 150 steht, 
+sondern ob das richtige Makro in den ersten 10 Beispielen vorkommt. 
+Um den XGBRanker an den Datensatz anzupassen stellen die folgenden Hyperparameter mehrere Einstellmöglichkeiten bereit:
 
 \begin{itemize}
  
-\item \texttt{ndcg@k}: Die interne Evaluationsmetrik \texttt{ndcg@k} stellt einen Parameter bereit, mit dem die Optimierung der vorderen Positionen der Makro-Rangliste in den Vordergrund gestellt werden kann.
-Es ist nicht wichtig, welches Makro auf Platz 120 oder 150 steht, sondern ob das richtige Makro in den ersten 10 Beispielen vorkommt.
+% \item \texttt{n\_estimators}: Mit dem Parameter \texttt{n\_estimators} kann die Anzahl der aufeinanderfolgenden Entscheidungsbäume im Gradient-Boosting (vergleiche Kapitel \ref{sec:lambdamart}) angepasst werden,
+% um die Anpassung des XGBRankers auf den Datensatz zu steuern. Je mehr Entscheidungsbäume verwendet werden, desto stärker passt sich das Modell dem Datensatz an. Wird die Anzahl der Entscheidungsbäume zu hoch gewählt, steigt das Risiko des Overfittings.
+% Bei Zu wenigen Entscheidungsbäumen könnte das Modell hingegen das Wissen aus dem Datensatz nicht ausreichend nutzen und somit Vergleichsmerkmale übersehen, die für die korrekte Rangordnung der Makros relevant sind.
 
-\item \texttt{n\_estimators}: Mit dem Parameter \texttt{n\_estimators} kann die Anzahl der aufeinanderfolgenden Entscheidungsbäume im Gradient-Boosting (vergleiche Kapitel \ref{sec:lambdamart}) angepasst werden,
-um die Anpassung des XGBRankers auf den Datensatz zu steuern. Je mehr Entscheidungsbäume verwendet werden, desto stärker passt sich das Modell dem Datensatz an. Wird die Anzahl der Entscheidungsbäume zu hoch gewählt, steigt das Risiko des Overfittings.
-Bei Zu wenigen Entscheidungsbäumen könnte das Modell hingegen das Wissen aus dem Datensatz nicht ausreichend nutzen und somit Vergleichsmerkmale übersehen, die für die korrekte Rangordnung der Makros relevant sind.
+% \item \texttt{early\_stopping\_rounds}: Mit dem Parameter \texttt{early\_stopping\_rounds} kann die Anzahl der Runden festgelegt werden, nach denen das Training abgebrochen wird, 
+% wenn sich die Ergebnisse des Validierungsprozesses nicht innerhalb dieser Anzahl von Runden verbessert haben. 
 
 \item \texttt{learning\_rate}: Mit dem Parameter \texttt{learning\_rate} kann die Lernrate des XGBRankers gesteuert werden, wodurch die Geschwindigkeit der Anpassung an den Datensatz beeinflusst wird.
 Bei einer großen Lernrate würde bei jedem neuen Entscheidnungsbaum im Gradient-Boosting ein hoher Wissenszuwachs erfolgen. Dadurch können detailiertere Unterscheidungsmerkmale zwischen Makros wie Spannung 380V versus Spannung 400V übersehen werden.
@@ -2885,39 +2887,36 @@ Eine zu kleinere Lernrate verlängernt den Lernprozess. Ist diese zu klein würd
 \item \texttt{max\_depth}: Mit dem Parameter \texttt{max\_depth} kann die maximale Tiefe eines Entscheidungsbaums begrenzt werden. Je nach Tiefe können dadurch mehrer oder weniger technische Artikel- und Makroeigenschaften gelernt werden.
 Dadurch kann das Overfitting-Risiko an ein Makro mit nur einem Artikel als Wissensgrundlage verringert werden, da dieses Makro weniger Schritte im Gradient-Boosting benötig um den Artikel zu erlenen als ein Makro mit 10 Artikeln als Wissensgrundlage.
 
-\item \texttt{subsample}: Der Parameter \texttt{subsample} bestimmt den Anteil der Matrixzeilen einer Rankinggruppe die für einen Entscheidungsbaum verwendet werden können.
-Hierdurch lässt sich die Abhängigkeit einer Anfrage \(q\) von den Makroprofilen innerhalb der Rankinggruppe einstellen. Dadurch kann das Overfitting-Risiko auf auf die Rankinggruppe reduziert werden.
+% \item \texttt{subsample}: Der Parameter \texttt{subsample} bestimmt den Anteil der Matrixzeilen einer Rankinggruppe die für einen Entscheidungsbaum verwendet werden können.
+% Hierdurch lässt sich die Abhängigkeit einer Anfrage \(q\) von den Makroprofilen innerhalb der Rankinggruppe einstellen. Dadurch kann das Overfitting-Risiko auf auf die Rankinggruppe reduziert werden.
 
 \item \texttt{colsample\_bytree}: Der Parameter \texttt{colsample\_bytree} bestimmt den Anteil der Vergleichsmerkmale der Matrixspalten, die für einen Entscheidungsbaum verwendet werden. 
 Dadurch lässt sich die Abhängigkeit einer Anfrage \(q\) von einzelnen Vergleichsmerkmalen einer Rankinggruppe einstellen. Damit kann ein Overfitting auf bestimmte Vergleichsmerkmale verhindert werden.
-
-\item \texttt{reg\_alpha}: Der Parameter \texttt{reg\_alpha} steuert die L1-Regularisierung der einzelnen Blätter eines Entscheidungsbaums. 
-Die L1-Regularisierung kann unerwünschte Gewichtungen von kleinen Unterscheidungen zwischen Anfrageprofil und Makroprofil verhindern und somit das Overfitting auf diese kleinen Unterschiede reduzieren.
-Zum Beispiel kann die Spannung von 400V übermäßig gewichtet werden, wenn zusätzlich Artikel mit 399V oder 401V zu dieser Spannung von 400V gezählt werden.
 Die Auswahl der entsprechenden Lernbeispiele aus der Traingsmatrix erfolgt dabei zufällig. Beträgt der Parameter beispielsweise 0.9, dann werden nur 90\% der Zeilen einer Trainingsmatrix für eine Entscheidungsbaum verwendet.
 Für den nächsten Entscheidungsbaum würde erneut eine zufällige Auswahl von 90\% aus den Zeilen der Trainingsmatrix getroffen werden. Hierdurch entsteht eine Variation bei der Verwendung der Zeilen der Trainingsmatrix.
+
+% \item \texttt{reg\_alpha}: Der Parameter \texttt{reg\_alpha} steuert die L1-Regularisierung der einzelnen Blätter eines Entscheidungsbaums. 
+% Die L1-Regularisierung kann unerwünschte Gewichtungen von kleinen Unterscheidungen zwischen Anfrageprofil und Makroprofil verhindern und somit das Overfitting auf diese kleinen Unterschiede reduzieren.
+% Zum Beispiel kann die Spannung von 400V übermäßig gewichtet werden, wenn zusätzlich Artikel mit 399V oder 401V zu dieser Spannung von 400V gezählt werden.
 
 \item \texttt{reg\_lambda}: Der Parameter \texttt{reg\_lambda} steuert die L2-Regularisierung der einzelnen Blätter eines Entscheidungsbaums.
 Die L2-Regularisierung kann unerwünschte Gewichtungen von einzelnen Übereinstimmungen zwischen Anfrageprofil und Makroprofil verhindern.
 Beispielsweise enthält ein Makroprofil M1 folgende Werte: Spannung 400V, Strom 10A, Leistung 4000W. Ein Makroprofil M2 enthält die Werte: Spannung 200V, Strom 20A, Leistung 4000W. 
 Eine Anfrage enthält die Werte: Spannung 400V, Strom 20A, Leistung 8000W. 
-Die L2-Regularisierung kann verhindern, dass das Makroprofil M1 aufgrund der exakten Übereinstimmung von 400V mit der Anfrage dem Makroprofil M2 bevorzugt wird ohne dabei den Strom und die Leistung für den Vergleich zu berücksichtigen.
-Die zufällige Auswahl der entsprechenden Lernbeispiele aus der Traingsmatrix erfolgt analog zu \texttt{reg\_alpha}.
 
-\item \texttt{random\_state}: Dieser Parameter legt den Startwert für den Zufallszahlengenerator während des Trainings fest. 
-Durch die Festlegung eines festen Wertes kann das Training reproduzierbar gemacht werden, da dann das zufällige Auswählen von Lernbeispielen wie es bei den Parametern \texttt{subsample} und \texttt{colsample\_bytree} passiert immer gleich ablaufen.
+% \item \texttt{random\_state}: Dieser Parameter legt den Startwert für den Zufallszahlengenerator während des Trainings fest. 
+% Durch die Festlegung eines festen Wertes kann das Training reproduzierbar gemacht werden, da dann das zufällige Auswählen von Lernbeispielen wie es bei den Parametern \texttt{subsample} und \texttt{colsample\_bytree} passiert immer gleich ablaufen.
 
 \item \texttt{min\_child\_weight}: Der Parameter \texttt{min\_child\_weight} legt fest, wie viele Trainingsinformationen in einem Blatt eines Entscheidungsbaums enthalten sein müssen, bevor eine weitere Aufteilung erfolgt.
 Da viele Makros nur wenige zugeordnete Artikel besitzen, verhindert dieser Parameter, dass ein Blatt zu stark auf einzelne Trainingsbeispiele reagiert. Dadurch wird das Overfitting auf einzelne Artikel reduziert.
 
-\item \texttt{tree\_method}: Der Parameter \texttt{tree\_method} legt die Methode fest, mit der die Entscheidungsbäume während des Trainings aufgebaut werden. 
-Verschiedene Methoden stehen zur Verfügung, wie zum Beispiel \texttt{auto}, \texttt{exact}, \texttt{hist} und \texttt{gpu\_hist}. 
-Die Wahl der Methode hat dabei Einfluss auf die Trainingsgeschwindigkeit und den Speicherverbrauch. Beispielsweise ist \texttt{exact} sehr genau, aber speicherintensiv, 
-während \texttt{hist} und \texttt{gpu\_hist} effizienter arbeiten, jedoch ungenauer sind.
-Die Methode \texttt{auto} wählt automatisch die am besten geeignete Methode basierend auf der verfügbaren Hardware und den Daten aus.
+% \item \texttt{tree\_method}: Der Parameter \texttt{tree\_method} legt die Methode fest, mit der die Entscheidungsbäume während des Trainings aufgebaut werden. 
+% Verschiedene Methoden stehen zur Verfügung, wie zum Beispiel \texttt{auto}, \texttt{exact}, \texttt{hist} und \texttt{gpu\_hist}. 
+% Die Wahl der Methode hat dabei Einfluss auf die Trainingsgeschwindigkeit und den Speicherverbrauch. Beispielsweise ist \texttt{exact} sehr genau, aber speicherintensiv, 
+% während \texttt{hist} und \texttt{gpu\_hist} effizienter arbeiten, jedoch ungenauer sind.
+% Die Methode \texttt{auto} wählt automatisch die am besten geeignete Methode basierend auf der verfügbaren Hardware und den Daten aus.
 
-\item \texttt{verbose}: Der Parameter \texttt{verbose} steuert die Ausgabedetaillierung während des Trainings. 
-Dadurch kann festgelegt werden, wie viele Informationen über den Trainingsfortschritt angezeigt werden, zum Beispiel die Bewertung der Validierungsmatrix nach jeder Iteration.
+
 
 \end{itemize}
 

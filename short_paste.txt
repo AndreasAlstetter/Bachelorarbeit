@@ -1,0 +1,130 @@
+\begin{figure}[H] \centering \resizebox{\textwidth}{!}{ %
+    \begin{tikzpicture}[ >=stealth, font=\small, 
+        vector/.style={ draw=orange!70!black, rounded corners, fill=orange!8, text width=4.5cm, minimum height=1.30cm, align=center, inner sep=4pt },
+        information/.style={ draw=gray!70!black, rounded corners, fill=gray!8, text width=7.0cm, minimum height=1.0cm, align=center, inner sep=6pt }, 
+        hierarchy/.style={ draw=yellow!60!black, rounded corners, fill=yellow!12, text width=6.2cm, minimum height=1.0cm, align=left, inner sep=7pt }, 
+        result/.style={ draw, rounded corners, fill=gray!8, text width=9.5cm, minimum height=1.0cm, align=center, inner sep=7pt }, 
+        model/.style={ draw=red!60!black, rounded corners, fill=red!8, text width=9.5cm, minimum height=1.2cm, align=center, inner sep=7pt }, 
+        phase/.style={ draw, rounded corners, fill=yellow!15, minimum width=6.2cm, minimum height=0.7cm, align=center, font=\bfseries }, 
+        flow/.style={ ->, thick }, vectorone/.style={ text=blue!70!black, font=\bfseries }, vectortwo/.style={ text=violet!80!black, font=\bfseries }, 
+        vectorthree/.style={ text=brown!80!black, font=\bfseries }, labelvalue/.style={ text=green!40!black, font=\bfseries } ] 
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Titel %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+        \node[font=\bfseries\large] at (0,15.3) {Überführung der Merkmalsvektoren in die Trainingsmatrix}; 
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Trainingsmatrix als TikZ-Matrix % Erst erzeugen, damit Vektoren daran ausgerichtet werden können %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+        \matrix (X) [ matrix of nodes, ampersand replacement=\&, 
+        
+        nodes={ draw, minimum width=2.25cm, minimum height=1.40cm, align=center, inner sep=3pt }, 
+        column 1/.style={ nodes={ fill=orange!10, minimum width=4.1cm } }, 
+        column 2/.style={ nodes={ fill=blue!8, text=blue!70!black } }, 
+        column 3/.style={ nodes={ fill=violet!8, text=violet!80!black } }, 
+        column 4/.style={ nodes={ fill=brown!8, text=brown!80!black } }, 
+        row 1/.style={ nodes={ font=\bfseries, fill=gray!15, text=black } }, 
+        row sep=-\pgflinewidth, column sep=-\pgflinewidth ] at (1.3,7.2)
+
+        { \textbf{Matrixzeile / Paar} \& 
+        \textcolor{blue!70!black}{$x_1$} \& \textcolor{violet!80!black}{$x_2$} \& \textcolor{brown!80!black}{$x_3$} \\ 
+        1: (q_1,M_1) \& \textcolor{blue!70!black}{1} \& \textcolor{violet!80!black}{1} \& \textcolor{brown!80!black}{1} \\ 
+        2: (q_1,M_2) \& \textcolor{blue!70!black}{0} \& \textcolor{violet!80!black}{0} \& \textcolor{brown!80!black}{0} \\ 
+        3: (q_1,M_3) \& \textcolor{blue!70!black}{0} \& \textcolor{violet!80!black}{0} \& \textcolor{brown!80!black}{1} \\ 
+        4: (q_2,M_1) \& \textcolor{blue!70!black}{0} \& \textcolor{violet!80!black}{0} \& \textcolor{brown!80!black}{0} \\ 
+        5: (q_2,M_2) \& \textcolor{blue!70!black}{1} \& \textcolor{violet!80!black}{1} \& \textcolor{brown!80!black}{1} \\ 
+        6: (q_2,M_3) \& \textcolor{blue!70!black}{0} \& \textcolor{violet!80!black}{1} \& \textcolor{brown!80!black}{0} \\ };
+        % Rahmen und Überschrift der Matrix 
+        \begin{scope}[on background layer] 
+            \node[ draw=blue!60!black, rounded corners, fill=blue!2, fit=(X), inner sep=7pt ] (matrixFrame) {}; 
+        \end{scope} 
+        
+        \node[ font=\bfseries, text=blue!60!black, above=0.35cm of matrixFrame ] {Trainingsmatrix \(X_{\mathrm{Train}}\)}; 
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Trainingslabelvektor als TikZ-Matrix %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+        \matrix (Y) [ matrix of nodes, ampersand replacement=\&, right=2.0cm of X,
+        nodes={ draw, minimum width=2.0cm, minimum height=1.40cm, align=center, inner sep=3pt }, 
+        column 1/.style={ nodes={ fill=green!8, minimum width=2.3cm } }, 
+        row 1/.style={ nodes={ font=\bfseries, fill=gray!15, text=black } }, 
+        row sep=-\pgflinewidth, column sep=-\pgflinewidth ] 
+
+        { \textbf{\(y_{\mathrm{Train}}\)} \\ \textcolor{green!40!black}{4} \\ \textcolor{green!40!black}{2} \\ \textcolor{green!40!black}{0} \\ \textcolor{green!40!black}{2} \\ \textcolor{green!40!black}{4} \\ \textcolor{green!40!black}{0} \\ }; 
+        
+        \begin{scope}[on background layer] 
+            \node[ draw=green!50!black, rounded corners, fill=green!2, fit=(Y), inner sep=7pt ] (labelFrame) {}; 
+        \end{scope} 
+        \node[ font=\bfseries, text=green!40!black, above=0.35cm of labelFrame ] {Kandidatenrelevanz}; 
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Sechs Merkmalsvektoren links der Matrix % Jeder Vektor wird an seine Matrixzeile ausgerichtet %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+        \node[vector, left=1.0cm of X-2-1] (v11) { \textbf{\((q_1,M_1)\)}\quad 
+        \(\displaystyle \mathbf{x}_{q_1,M_1} = \begin{bmatrix} \textcolor{blue!70!black}{1}\\ \textcolor{violet!80!black}{1}\\ \textcolor{brown!80!black}{1} \end{bmatrix} \) }; 
+
+        \node[vector, left=1.0cm of X-3-1] (v12) { \textbf{\((q_1,M_2)\)}\quad 
+        \(\displaystyle \mathbf{x}_{q_1,M_2} = \begin{bmatrix} \textcolor{blue!70!black}{0}\\ \textcolor{violet!80!black}{0}\\ \textcolor{brown!80!black}{0} \end{bmatrix} \) }; 
+
+        \node[vector, left=1.0cm of X-4-1] (v13) { \textbf{\((q_1,M_3)\)}\quad 
+        \(\displaystyle \mathbf{x}_{q_1,M_3} = \begin{bmatrix} \textcolor{blue!70!black}{0}\\ \textcolor{violet!80!black}{0}\\ \textcolor{brown!80!black}{1} \end{bmatrix} \) }; 
+
+        \node[vector, left=1.0cm of X-5-1] (v21) { \textbf{\((q_2,M_1)\)}\quad 
+        \(\displaystyle \mathbf{x}_{q_2,M_1} = \begin{bmatrix} \textcolor{blue!70!black}{0}\\ \textcolor{violet!80!black}{0}\\ \textcolor{brown!80!black}{0} \end{bmatrix} \) }; 
+        
+        \node[vector, left=1.0cm of X-6-1] (v22) { \textbf{\((q_2,M_2)\)}\quad 
+        \(\displaystyle \mathbf{x}_{q_2,M_2} = \begin{bmatrix} \textcolor{blue!70!black}{1}\\ \textcolor{violet!80!black}{1}\\ \textcolor{brown!80!black}{1} \end{bmatrix} \) }; 
+        
+        \node[vector, left=1.0cm of X-7-1] (v23) { \textbf{\((q_2,M_3)\)}\quad 
+        \(\displaystyle \mathbf{x}_{q_2,M_3} = \begin{bmatrix} \textcolor{blue!70!black}{0}\\ \textcolor{violet!80!black}{1}\\ \textcolor{brown!80!black}{0} \end{bmatrix} \) }; 
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Jeder Vektor -> genau eine Matrixzeile %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+        \draw[flow,orange!70!black] (v11.east) -- (X-2-1.west); 
+        \draw[flow,orange!70!black] (v12.east) -- (X-3-1.west); 
+        \draw[flow,orange!70!black] (v13.east) -- (X-4-1.west); 
+        \draw[flow,orange!70!black] (v21.east) -- (X-5-1.west); 
+        \draw[flow,orange!70!black] (v22.east) -- (X-6-1.west); 
+        \draw[flow,orange!70!black] (v23.east) -- (X-7-1.west); 
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Jede Matrixzeile -> genau ein Label %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+        \draw[flow,green!50!black] (X-2-4.east) -- (Y-2-1.west); 
+        \draw[flow,green!50!black] (X-3-4.east) -- (Y-3-1.west); 
+        \draw[flow,green!50!black] (X-4-4.east) -- (Y-4-1.west); 
+        \draw[flow,green!50!black] (X-5-4.east) -- (Y-5-1.west); 
+        \draw[flow,green!50!black] (X-6-4.east) -- (Y-6-1.west); 
+        \draw[flow,green!50!black] (X-7-4.east) -- (Y-7-1.west); 
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Beschriftung der Verarbeitungsschritte %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+        \node[ font=\footnotesize\bfseries, text=orange!70!black, rotate=90 ] at (-5.35,7.2) {Vektor wird zur Matrixzeile}; 
+        \node[ font=\footnotesize\bfseries, text=green!40!black, rotate=90 ] at (6.0,7.2) {Zeile erhält Kandidatenrelevanz}; 
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Kennzeichnung der Anfragenblöcke %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+        \node[ draw=blue!60!black, dashed, rounded corners, fit=(v11)(v12)(v13), inner sep=5pt, label={ [font=\footnotesize\bfseries,text=blue!60!black] left:{Anfrage $q_1$} }] {}; 
+        \node[ draw=blue!60!black, dashed, rounded corners, fit=(v21)(v22)(v23), inner sep=5pt, label={ [font=\footnotesize\bfseries,text=blue!60!black] left:{Anfrage $q_2$} }] {};
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Fertige Matrix- und Vektordarstellung %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+        \node[result] (formalRepresentation) at (0,1.3) { \textbf{Resultierende Eingabestrukturen}\\[2mm] 
+        \(\displaystyle X_{\mathrm{Train}} = 
+
+        \begin{bmatrix}
+            \textcolor{blue!70!black}{1} & \textcolor{violet!80!black}{1} & \textcolor{brown!80!black}{1} \\ 
+            \textcolor{blue!70!black}{0} & \textcolor{violet!80!black}{0} & \textcolor{brown!80!black}{0} \\ 
+            \textcolor{blue!70!black}{0} & \textcolor{violet!80!black}{0} & \textcolor{brown!80!black}{1} \\ 
+            \textcolor{blue!70!black}{0} & \textcolor{violet!80!black}{0} & \textcolor{brown!80!black}{0} \\ 
+            \textcolor{blue!70!black}{1} & \textcolor{violet!80!black}{1} & \textcolor{brown!80!black}{1} \\ 
+            \textcolor{blue!70!black}{0} & \textcolor{violet!80!black}{1} & \textcolor{brown!80!black}{0} 
+        \end{bmatrix} 
+
+        \qquad y_{\mathrm{Train}} = \begin{bmatrix} 
+            \textcolor{green!40!black}{4}\\ \textcolor{green!40!black}{2}\\ 
+            \textcolor{green!40!black}{0}\\ \textcolor{green!40!black}{2}\\ 
+            \textcolor{green!40!black}{4}\\ \textcolor{green!40!black}{0} 
+        \end{bmatrix} \) }; 
+
+        % Zusammenführung der Matrix und Labels 
+        \draw[flow,blue!60!black] (matrixFrame.south) -- ++(0,-0.5) -| ([xshift=-2cm]formalRepresentation.north); 
+        \draw[flow,green!50!black] (labelFrame.south) -- ++(0,-0.5) -| ([xshift=2cm]formalRepresentation.north); 
+
+        \end{tikzpicture} }
+        \caption{ Zeilenweise Überführung der Merkmalsvektoren in die Trainingsmatrix inklusive Zuordnung der Kandidatenrelevanzen. 
+        Jeder Merkmalsvektor eines Anfrage-Kandidat-Paares wird als eigene Zeile in die Trainingsmatrix \(X_{\mathrm{Train}}\) übernommen. 
+        Die Positionen \(x_1\), \(x_2\) und \(x_3\) beschreiben in jeder Zeile dieselben Vergleichsmerkmale. 
+        Der Trainingslabelvektor \(y_{\mathrm{Train}}\) liefert für jede Matrixzeile die hierarchisch bestimmte Kandidatenrelevanz des zugehörigen Anfrage-Kandidat-Paares.  }
+        \label{fig:merkmalsmatrix_labelvektoren_motor} 
+    \end{figure}
