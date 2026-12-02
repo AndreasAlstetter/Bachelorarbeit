@@ -137,7 +137,7 @@ Die Anwendungsmatrix wird ohne zugehörigen Labelvektor gebildet, da dieser zum 
 
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % LEGENDE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
 
-    \node[ draw, rounded corners, fill=yellow!10, align=left ] at (-7,-5) { \textbf{Vergleichsmerkmale}\\[1mm] {\color{red}$x_1$} Spannungsübereinstimmung\\ {\color{blue}$x_2$} Stromübereinstimmung\\ {\color{green!60!black}$x_3$} Hinweisübereinstimmung }; 
+    \node[ draw, rounded corners, fill=yellow!10, align=left ] at (-7,-5) { \textbf{Vergleichsmerkmale}\\[1mm] {\color{red}$x_U$} Spannungsübereinstimmung\\ {\color{blue}$x_I$} Stromübereinstimmung\\ {\color{green!60!black}$x_H$} Hinweisübereinstimmung }; 
     \node[ draw, rounded corners, fill=yellow!10, align=left ] at (-7,-8.0) { \textbf{Kandidatenrelevanz}\\[1mm] 4 = Exakte Makroübereinstimmung\\ 2 = Gleiche Makrofamilie\\ 1 = Gleiche Makroklasse\\ 0 = Keine Übereinstimmung };
 
     \end{tikzpicture} } 
@@ -224,7 +224,7 @@ Dabei werden nur Anfrage-Kandidat-Paare miteinander verglichen, die zu derselben
 
          \node[ font=\bfseries\large ] at (-5.5,0) { Merkmalsmatrix }; 
          % Kopfzeile 
-         \node[ matrixrow, font=\bfseries, fill=orange!12 ] (matrixhead) at (0,0.1) { \begin{tabular}{c|c|c|c} qid & {\color{red}$x_1$} & {\color{blue}$x_2$} & {\color{green!60!black}$x_3$} \end{tabular} }; 
+         \node[ matrixrow, font=\bfseries, fill=orange!12 ] (matrixhead) at (0,0.1) { \begin{tabular}{c|c|c|c} qid & {\color{red}$x_U$} & {\color{blue}$x_I$} & {\color{green!60!black}$x_H$} \end{tabular} }; 
          % Matrixzeile 1 
          \node[ matrixrow, anchor=north ] (row1) at (matrixhead.south) { \begin{tabular}{c|c|c|c} 101 & 1 & 1 & 1 \end{tabular} }; 
          % Matrixzeile 2 
@@ -339,7 +339,7 @@ Diese unbekannten Anfrage-Kandidat-Paare werden in der Validierungsmatrix \(X_{V
 
 \subsubsection{Trainingsprozess} 
 
-Der Trainingsprozess beginnt mit der Auswahl einer Modellkonfiguration aus dem Grid.
+Der Trainingsprozess beginnt mit der Auswahl einer Modellkonfiguration $g_k$ aus dem Grid.
 Diese Modellkonfiguration wird anschließend an den \texttt{XGBRanker} übergeben. 
 Eine Modellkonfiguration umfasst eine festgelegte Kombination der zuvor beschriebenen Hyperparameter (vergleiche Kapitel \ref{sec:hyperparameter_xgbranker}).
 
@@ -350,7 +350,7 @@ Diese Rangliste wird im weiteren Verlauf als Kandidatenrangliste\_Training bezei
 Angenommen in der Rankinggruppe einer Trainingsanfrage \(q_{Train}\) gibt es drei Anfrage-Kandidat-Paare. Paar 1 besitzt die Kandidatenrelevanz 4 mit dem Makroprofil A, Paar 2 die Kandidatenrelevanz 2 mit dem Makroprofil B und Paar 3 die Kandidatenrelevanz 1 mit dem Makroprofil C.
 In der Trainingsanfrage \(q_{Train}\) sind die Werte 400V, 5A und 2000W enthalten. Makroprofil A enthält die Werte 230V, 5A und 1150W. Makroprofil B enthält die Werte 400V, 3A und 1500W. Makroprofil C enthält die Werte 400V, 5A und 2000W.
 Zunächst werden die Kandidatenrelevanzen sortiert. Der XGBRanker verwendet hierfür das Pairwise-Prinzip (vergleiche Kapitel \ref{sec:pairwise_prinzip}).
-Aus der Sortierung der Kandidatenrelevanzen ergibt sich zunächst die Reihenfolge: 
+Aus der Sortierung der Kandidatenrelevanzen ergibt sich zunächst folgende Soll-Rangliste: 
 
 \begin{enumerate} 
     \item Makroprofil A mit der Kandidatenrelevanz 4, 
@@ -370,6 +370,100 @@ Makroprofil A stimmt nur beim Strom überein. Auf Grundlage der bisher gelernten
 
 Die daraus entstehende Kandidatenrangliste stimmt nicht mit der durch den Trainingslabelvektor vorgegebenen Reihenfolge überein. 
 Makroprofil A besitzt die höchste Kandidatenrelevanz, wird durch das Modell jedoch auf Rang 3 eingeordnet. Makroprofil C besitzt die niedrigste Kandidatenrelevanz, steht aber auf Rang 1. Damit liegen Fehlplatzierungen vor.
+Die Abbildung \ref{fig:xgbranker_fehlplatzierung} zeigt den bisherigen Ablauf des Trainingsprozesses und den daraus resultierenden Fehlplatzierungen.
+
+\begin{figure}[H] 
+    \begin{adjustbox}{ max width=\textwidth, max totalheight=0.9\textheight, keepaspectratio, center } 
+    \begin{tikzpicture}[ >=Stealth, font=\small, flow/.style={ ->, thick, rounded corners=2pt }, 
+        input/.style={ draw=blue!65!black, rounded corners, fill=blue!8, minimum height=1.05cm, align=center, inner sep=6pt }, 
+        process/.style={ draw=blue!65!black, rounded corners, fill=blue!10, minimum height=1.05cm, align=center, inner sep=6pt, font=\bfseries }, 
+        data/.style={ draw=orange!70!black, rounded corners, fill=orange!7, align=center, inner sep=7pt }, 
+        labeldata/.style={ draw=green!55!black, rounded corners, fill=green!8, align=center, inner sep=7pt }, 
+        ranking/.style={ draw, rounded corners, minimum width=7.0cm, minimum height=3.8cm, align=center, inner sep=8pt }, 
+        result/.style={ draw=red!65!black, very thick, rounded corners, fill=red!7, minimum width=14.5cm, minimum height=1.3cm, align=center, inner sep=8pt }, 
+        section/.style={ draw=gray!65!black, rounded corners, fill=gray!10, minimum width=15.8cm, minimum height=0.72cm, align=center, font=\bfseries } ] 
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % TITEL %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+        \node[ font=\bfseries\Large, align=center ] at (0,17.0) { Ausgangsdaten und Fehlplatzierungen einer Motor-Rankinggruppe }; 
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % 1. MODELLKONFIGURATION %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+        %\node[section] at (0,14.1) { 1. Auswahl und Übergabe einer Modellkonfiguration }; 
+        \node[ input, minimum width=6.2cm ] (grid) at (0,15.5) { \textbf{Modellkonfiguration $g_k$ aus dem Grid}}; 
+        \node[ process, minimum width=6.2cm ] (ranker) at (0,12.7) { \texttt{XGBRanker}\\ Lernziel: \texttt{rank:ndcg} }; 
+        \draw[flow] (grid.south) -- node[ midway, above, yshift=-2mm, fill=white, inner sep=2pt ] {Übergabe von $g_k$} (ranker.north); 
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % 2. MOTOR-RANKINGGRUPPE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+        %\node[section] at (0,11.3) { 2. Trainingsdaten der Rankinggruppe $q_{\mathrm{Train}}$ mit $qid_{\mathrm{Train}}=101$ }; 
+        % Kompakte Vergleichstabelle statt vier Einzelkästen 
+        \node[data] (motorData) at (0,8.7) { \textbf{Motorbeispiel: Trainingsanfrage und Makroprofile}\\[2mm] \renewcommand{\arraystretch}{1.25} 
+        \begin{tabular}{l|c|c|c|c} \textbf{Eigenschaft} & \textbf{$q_{\mathrm{Train}}$} & \textbf{Makroprofil A} & \textbf{Makroprofil B} & \textbf{Makroprofil C} \\ 
+            \hline Spannung & $400\,\mathrm{V}$ & $230\,\mathrm{V}$ & $400\,\mathrm{V}$ & $400\,\mathrm{V}$ \\ 
+            Strom & $5\,\mathrm{A}$ & $5\,\mathrm{A}$ & $3\,\mathrm{A}$ & $5\,\mathrm{A}$ \\ 
+            Leistung & $2000\,\mathrm{W}$ & $1150\,\mathrm{W}$ & $1500\,\mathrm{W}$ & $2000\,\mathrm{W}$ \\ 
+            technischer Hinweis & \textit{Mit Kühlung} & \textit{Mit Kühlung} & \textit{Ohne Kühlung} & -- \\ 
+            Makro-Familie & Zielkontext & passend & passend & abweichend \\ 
+            \hline Kandidatenrelevanz & -- & \textbf{4} & \textbf{2} & \textbf{1} \end{tabular} }; \draw[flow] (ranker.south) -- (ranker.south |- motorData.north); 
+        % Anfrage-Kandidat-Paare als kompakte Zuordnung 
+        \node[ input, minimum width=14.4cm ] (pairs) at (0,4.5) { \textbf{Anfrage-Kandidat-Paare der Rankinggruppe}\\[1mm] $(q_{\mathrm{Train}},A)$ \qquad $(q_{\mathrm{Train}},B)$ \qquad $(q_{\mathrm{Train}},C)$ }; 
+        \draw[flow] (motorData.south) -- (pairs.north); 
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % 3. TRAININGSARTEFAKTE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+        \node[data] (xtrain) at (-4.2,0.7) { \textbf{Trainingsmatrix $\mathbf{X}_{Train}$}\\[2mm] \renewcommand{\arraystretch}{1.2} 
+        \begin{tabular}{c|c|c|c|c|c} \textbf{Paar} & \textbf{qid} & {\color{red!75!black}$x_U$} & {\color{blue!75!black}$x_I$} & {\color{green!50!black}$x_P$} & {\color{violet}$x_H$} \\ 
+            \hline $A$ & 101 & 0 & 1 & 0 & 1\\ $B$ & 101 & 1 & 0 & 0 & 0\\ $C$ & 101 & 1 & 1 & 1 & 0 
+        \end{tabular} \\[2mm] \footnotesize $x_U$: Spannung, $x_I$: Strom, $x_P$: Leistung, $x_H$: Hinweis }; 
+
+        \node[labeldata] (ytrain) at (4.2,0.7) { \textbf{Trainingslabelvektor $\mathbf{y}_{Train}$}\\[2mm] \renewcommand{\arraystretch}{1.2} 
+        \begin{tabular}{c|c} \textbf{Paar} & \textbf{Kandidatenrelevanz} \\ \hline $A$ & 4\\ $B$ & 2\\ $C$ & 1 
+        \end{tabular} \\[2mm] \textbf{Soll-Reihenfolge:}\\ $A > B > C$ }; 
+
+        \draw[flow] (pairs.south) -- ++(0,-0.4) -| (xtrain.north); 
+        \draw[flow] (pairs.south) -- ++(0,-0.4) -| (ytrain.north); 
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % 4. ERSTE MODELLBEWERTUNG %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+        %\node[section] at (0,-1.0) { 3. Erste Relevanzschätzung und Vergleich mit der Soll-Reihenfolge }; 
+        % Kompakter Regelblock statt drei Einzelkästen 
+
+        \node[ process, minimum width=7.0cm ] (rules) at (-4.2,-2.5) {Entscheidungsregeln bewerten\\ die Vergleichsmerkmale $x_U$, $x_I$ und $x_P$ }; 
+        \node[ labeldata, minimum width=6.0cm ] (targetSource) at (4.2,-2.5) { Kandidatenrelevanzen bestimmen\\ die Soll-Rangfolge }; 
+        \draw[flow] (xtrain.south) -- (rules.north); 
+        \draw[flow] (ytrain.south) -- (targetSource.north); 
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % ERSTE MODELLRANGLISTE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+        
+        \node[ ranking, fill=orange!8, draw=orange!75!black, align=center ] (modelRanking) at (-4.2,-5.6) { \textbf{Erste Kandidatenrangliste\_Training}\\ \textbf{nach berechnetem Relevanzscore}\\[2mm] \renewcommand{\arraystretch}{1.35} \begin{tabular}{@{}l@{\qquad}r@{}} \textbf{1. Makroprofil C} & Score: $2{,}5$ \\ \textbf{2. Makroprofil B} & Score: $1{,}4$ \\ \textbf{3. Makroprofil A} & Score: $0{,}8$ \end{tabular} }; 
+        
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % SOLL-RANGLISTE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+        
+        \node[ ranking, fill=green!8, draw=green!55!black, align=center ] (targetRanking) at (4.2,-5.6) { \textbf{Soll-Rangliste aus $\mathbf{y}_{Train}$}\\ \textbf{nach Kandidatenrelevanz}\\[2mm] \renewcommand{\arraystretch}{1.35} \begin{tabular}{@{}l@{\qquad}r@{}} \textbf{1. Makroprofil A} & Relevanz: $4$ \\ \textbf{2. Makroprofil B} & Relevanz: $2$ \\ \textbf{3. Makroprofil C} & Relevanz: $1$ \end{tabular} }; 
+        
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % VERBINDUNGEN ZU DEN RANGLISTEN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+        
+        \draw[flow] (rules.south) -- (modelRanking.north); \draw[flow] (targetSource.south) -- (targetRanking.north);
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % 5. FEHLPLATZIERUNG %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+        \node[result] (misplacement) at (0,-9.0) { \textbf{Fehlplatzierungen innerhalb der Rankinggruppe:}
+        \qquad Makroprofil A: Soll-Rang 1 $\rightarrow$ Modellrang 3 
+        \qquad Makroprofil C: Soll-Rang 3 $\rightarrow$ Modellrang 1 }; 
+        \draw[ flow, red!65!black, very thick ] (modelRanking.south) -- ++(0,-0.4) -| ([xshift=-3.0cm]misplacement.north); 
+        \draw[ flow, red!65!black, very thick ] (targetRanking.south) -- ++(0,-0.4) -| ([xshift=3.0cm]misplacement.north);
+
+    \end{tikzpicture}
+    \end{adjustbox} 
+
+
+\caption{ Ausgangsdaten und Entstehung der Fehlplatzierungen innerhalb einer Motor-Rankinggruppe. Die Trainingsanfrage $q_{\mathrm{Train}}$ wird mit den Makroprofilen A, B und C verglichen. 
+Die daraus gebildeten Vergleichsmerkmale werden in der Trainingsmatrix $\mathbf{X}_{Train}$ gespeichert, während der Trainingslabelvektor $\mathbf{y}_{Train}$ die gewünschte Reihenfolge $A>B>C$ vorgibt. 
+Auf Grundlage der bisher gelernten Entscheidungsregeln berechnet der \texttt{XGBRanker} zunächst die Relevanzscores $2{,}5$, $1{,}4$ und $0{,}8$, wodurch die Modellreihenfolge $C>B>A$ entsteht. 
+Der Vergleich mit der vorgegebenen Soll-Reihenfolge macht die Fehlplatzierungen von Makroprofil A und Makroprofil C sichtbar. } 
+\label{fig:xgbranker_fehlplatzierung} \end{figure}
+
 
 Das Lernziel \texttt{rank:ndcg} bewertet, wie stark sich diese Fehlplatzierungen auf die Qualität der Kandidatenrangliste auswirken. Aus dem Vergleich der berechneten Relevanzscores mit den Kandidatenrelevanzen werden die $\lambda$-Gradienten gebildet. 
 Diese geben vor, dass der Relevanzscore von Makroprofil A erhöht und der Relevanzscore von Makroprofil C verringert werden soll. 
@@ -398,9 +492,147 @@ Dadurch können die erlernten Entscheidungsregeln später auch auf unbekannte An
 Dadurch entsteht für jede Trainingsanfrage eine Kandidatenrangliste\_Training. 
 Der \texttt{XGBRanker} lernt somit nicht die Artikel- oder Makrodateien unmittelbar. Er lernt den Zusammenhang zwischen den Vergleichsmerkmalen der Anfrage-Kandidat-Paare und den durch den Trainingslabelvektor vorgegebenen Kandidatenrelevanzen. 
 
+\begin{figure}[H] \centering \begin{adjustbox}{ max width=\textwidth, max totalheight=0.82\textheight, keepaspectratio, center } \begin{tikzpicture}[ >=Stealth, font=\small, flow/.style={ ->, thick, rounded corners=2pt }, correction/.style={ ->, very thick, red!70!black, rounded corners=2pt }, positive/.style={ ->, very thick, green!55!black, rounded corners=2pt }, negative/.style={ ->, very thick, red!70!black, rounded corners=2pt }, contribution/.style={ ->, thick, blue!65!black, rounded corners=2pt }, ranking/.style={ draw, rounded corners, minimum width=6.7cm, minimum height=2.5cm, align=center, inner sep=7pt }, errorbox/.style={ draw=red!65!black, very thick, rounded corners, fill=red!7, minimum width=14.5cm, minimum height=1.15cm, align=center, inner sep=7pt }, objective/.style={ draw=blue!65!black, rounded corners, fill=blue!8, minimum width=8.5cm, minimum height=1.25cm, align=center, inner sep=7pt }, lambdaA/.style={ draw=green!55!black, rounded corners, fill=green!8, minimum width=5.8cm, minimum height=1.2cm, align=center, inner sep=7pt }, lambdaC/.style={ draw=red!65!black, rounded corners, fill=red!8, minimum width=5.8cm, minimum height=1.2cm, align=center, inner sep=7pt }, treequestion/.style={ draw=blue!65!black, diamond, aspect=2.2, fill=blue!8, text width=3.4cm, align=center, inner sep=2pt }, treeinput/.style={ draw=gray!65!black, rounded corners, fill=gray!7, text width=4.4cm, minimum height=1.25cm, align=center, inner sep=6pt }, treeleafpositive/.style={ draw=green!55!black, rounded corners, fill=green!10, text width=2.8cm, minimum height=1.0cm, align=center, inner sep=5pt }, treeleafnegative/.style={ draw=red!65!black, rounded corners, fill=red!10, text width=2.8cm, minimum height=1.0cm, align=center, inner sep=5pt }, treeleafneutral/.style={ draw=gray!65!black, rounded corners, fill=gray!7, text width=2.5cm, minimum height=1.0cm, align=center, inner sep=5pt }, context/.style={ draw=gray!65!black, dashed, rounded corners, fill=gray!5, minimum width=14.5cm, minimum height=1.1cm, align=center, inner sep=7pt }, treecontribution/.style={ draw=orange!75!black, rounded corners, fill=orange!8, minimum width=3.8cm, minimum height=1.1cm, align=center, inner sep=6pt }, sum/.style={ draw=blue!65!black, very thick, circle, fill=blue!8, minimum size=1.25cm, align=center, font=\bfseries\Large }, scorebox/.style={ draw=orange!75!black, rounded corners, fill=orange!8, minimum width=9.0cm, minimum height=1.1cm, align=center, inner sep=7pt }, finalranking/.style={ draw=green!55!black, very thick, rounded corners, fill=green!9, minimum width=7.6cm, minimum height=2.6cm, align=center, inner sep=8pt }, resultbox/.style={ draw=green!55!black, rounded corners, fill=green!6, text width=5.5cm, minimum height=2.6cm, align=left, inner sep=8pt }, repeatbox/.style={ draw=gray!65!black, dashed, rounded corners, fill=gray!5, minimum width=14.5cm, minimum height=1.25cm, align=center, inner sep=7pt }, knowledge/.style={ draw=orange!75!black, very thick, rounded corners, fill=orange!8, minimum width=14.5cm, minimum height=1.3cm, align=center, inner sep=8pt }, stepbadge/.style={ draw=gray!70!black, circle, fill=white, minimum size=7mm, inner sep=0pt, font=\bfseries } ] 
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % TITEL %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+    \node[ font=\bfseries\Large, align=center ] at (0,17.0) { Korrektur der Fehlplatzierungen durch LambdaMART }; 
 
-% Bild 
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % 1. AUSGANGSSITUATION %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    
+    %\node[stepbadge] at (-8.2,15.2) {1}; 
+    \node[ ranking, draw=orange!75!black, fill=orange!8 ] (modelRanking) at (-4.2,15.0) { \textbf{Modellrangliste aus Abbildung~1}\\[2mm] \renewcommand{\arraystretch}{1.3} 
+    \begin{tabular}{@{}l@{\qquad}r@{}} \textbf{1. Makroprofil C} & Score: $2{,}5$\\ \textbf{2. Makroprofil B} & Score: $1{,}4$\\ \textbf{3. Makroprofil A} & Score: $0{,}8$ 
+    \end{tabular} \\[2mm] \textbf{Ist:} $C>B>A$ }; 
+    
+    \node[ ranking, draw=green!55!black, fill=green!8 ] (targetRanking) at (4.2,15.0) 
+    { \textbf{Soll-Rangliste aus $\mathbf{y}_{Train}$}\\[2mm] \renewcommand{\arraystretch}{1.3} \begin{tabular}{@{}l@{\qquad}r@{}} 
+        \textbf{1. Makroprofil A} & Relevanz: $4$\\ 
+        \textbf{2. Makroprofil B} & Relevanz: $2$\\ 
+        \textbf{3. Makroprofil C} & Relevanz: $1$ 
+    \end{tabular} \\[2mm] 
+
+    \textbf{Soll:} $A>B>C$ }; 
+
+    \node[errorbox] (error) at (0,12.7) { \textbf{Fehlplatzierung:}
+        \qquad Makroprofil A: Rang 3 $\rightarrow$ Rang 1 
+        \qquad Makroprofil C: Rang 1 $\rightarrow$ Rang 3 }; 
+        
+        \draw[correction] (modelRanking.south) -- ++(0,-0.35) -| ([xshift=-3.0cm]error.north); 
+        \draw[correction] (targetRanking.south) -- ++(0,-0.35) -| ([xshift=3.0cm]error.north); 
+    
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % 2. RANK:NDCG UND LAMBDA-RICHTUNGEN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    
+    %\node[stepbadge] at (-8.2,10.8) {2}; 
+    \node[objective] (ndcg) at (0,10.8) { \textbf{\texttt{rank:ndcg}}\\[1mm]}; 
+    \draw[correction] (error.south) -- (ndcg.north); 
+    \node[lambdaA] (directionA) at (-4.4,8.8) { \textbf{Makroprofil A}\\ $\lambda_A>0$ \quad$\Rightarrow$\quad Score $\uparrow$ \quad$\Rightarrow$\quad Rang $\uparrow$ }; 
+    \node[lambdaC] (directionC) at (4.4,8.8) { \textbf{Makroprofil C}\\ $\lambda_C<0$ \quad$\Rightarrow$\quad Score $\downarrow$ \quad$\Rightarrow$\quad Rang $\downarrow$ }; 
+    
+    \coordinate (lambdaSplit) at (0,9.75); \draw[thick,red!70!black] (ndcg.south) -- (lambdaSplit); 
+    
+    \draw[correction] (lambdaSplit) -| (directionA.north); 
+    \draw[correction] (lambdaSplit) -| (directionC.north); 
+    
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % HINWEIS ZUM MERKMALSKONTEXT %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    
+    \node[ draw=yellow!60!black, rounded corners, fill=yellow!10, minimum width=12.5cm, minimum height=0.95cm, align=center, inner sep=6pt ] (featureGap) at (0,7.0) 
+    { \textbf{Die Vergleichsmerkmale allein erklären die Soll-Reihenfolge nicht:}\\C stimmt mit der Anfrage überein, besitzt aber nur Relevanz $1$. }; 
+    
+    \draw[flow] (directionA.south) -- ++(0,-0.3) -| ([xshift=-3.0cm]featureGap.north); 
+    \draw[flow] (directionC.south) -- ++(0,-0.3) -| ([xshift=3.0cm]featureGap.north); 
+    
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % 3. ECHTE ENTSCHEIDUNGSBÄUME %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    
+    %\node[stepbadge] at (-8.2,4.6) {3}; 
+    
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % LINKER BAUM: HINWEIS MIT KÜHLUNG %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    
+    \node[treeinput] (inputA) at (-4.5,5.25) { \textbf{Beispiel A}\\ $q_{\mathrm{Train}}$: \textit{Mit Kühlung}\\ Makroprofil A: \textit{Mit Kühlung} }; 
+    \node[treequestion] (questionA) at (-4.5,3.55) { Hinweis\\ stimmt überein? }; 
+    \node[treeleafpositive] (yesA) at (-6.2,1.75) { \textbf{Ja}\\[1mm] $+\,$Beitrag\\ für A }; 
+    \node[treeleafneutral] (noA) at (-2.8,1.75) { \textbf{Nein}\\[1mm] kein positiver\\ Beitrag }; 
+
+    \draw[positive] (inputA.south) -- (questionA.north); 
+    \draw[positive] (questionA.south) -- ++(0,-0.45) -| node[ near start, left, fill=white, inner sep=1pt ] {Ja} (yesA.north); 
+    \draw[flow] (questionA.south) -- ++(0,-0.45) -| node[ near start, right, fill=white, inner sep=1pt ] {Nein} (noA.north); 
+    
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % RECHTER BAUM: MAKRO-FAMILIE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    
+    \node[treeinput] (inputC) at (4.5,5.25) { \textbf{Beispiel C}\\ elektrische Werte: vollständig passend\\ Makro-Familie: abweichend }; 
+    \node[treequestion] (questionC) at (4.5,3.55) { gleiche\\ Makro-Familie? }; 
+    \node[treeleafneutral] (yesC) at (2.8,1.75) { \textbf{Ja}\\[1mm] kein negativer\\ Beitrag }; 
+    \node[treeleafnegative] (noC) at (6.2,1.75) { \textbf{Nein}\\[1mm] $-\,$Beitrag\\ für C }; 
+
+    \draw[negative] (inputC.south) -- (questionC.north); \draw[flow] (questionC.south) -- ++(0,-0.45) -| node[ near start, left, fill=white, inner sep=1pt ] {Ja} (yesC.north); 
+    \draw[negative] (questionC.south) -- ++(0,-0.45) -| node[ near start, right, fill=white, inner sep=1pt ] {Nein} (noC.north); 
+    
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % VERBINDUNG ZU DEN BÄUMEN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    
+    \draw[positive] (featureGap.south) -- ++(0,-0.35) -| (inputA.north); 
+    \draw[negative] (featureGap.south) -- ++(0,-0.35) -| (inputC.north); 
+    
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % TRAININGSKONTEXT %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    
+    \node[context] (allGroups) at (0,-0.05) 
+    { \textbf{Prüfung über alle Rankinggruppen aus $\mathbf{X}_{Train}$, $\mathbf{y}_{Train}$ und $qid_{Train}$:}\\Eine Regel wird nur übernommen, wenn die Vergleichsmerkmale die gewünschte Reihenfolge auch bei weiteren Trainingsanfragen erklären. }; 
+    
+    \draw[flow] (yesA.south) -- ++(0,-0.3) -| ([xshift=-3.4cm]allGroups.north); 
+    \draw[flow] (noC.south) -- ++(0,-0.3) -| ([xshift=3.4cm]allGroups.north); 
+    
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % 4. SYMBOLISCHE ZUSAMMENFÜHRUNG %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    
+    %\node[stepbadge] at (-8.2,-2.0) {4}; 
+    \node[treecontribution] (treeOne) at (-4.7,-2.2) { Baum $t+1$\\ $+\,$Beitrag für A }; \node[ font=\bfseries\Large ] at (-2.35,-2.2) { $+$ }; 
+    \node[treecontribution] (treeTwo) at (0,-2.2) { Baum $t+2$\\ $-\,$Beitrag für C }; \node[ font=\bfseries\Large ] at (2.35,-2.2) { $+$ }; 
+    \node[treecontribution] (moreTrees) at (4.7,-2.2) { weitere Bäume\\ weitere Merkmale }; 
+
+    \draw[flow] (allGroups.south) -- ++(0,-0.35) -| (treeOne.north); 
+    \draw[flow] (allGroups.south) -- (treeTwo.north); 
+    \draw[flow] (allGroups.south) -- ++(0,-0.35) -| (moreTrees.north); 
+
+    \node[sum] (sumNode) at (0,-4.2) { $\Sigma$ }; 
+
+    \draw[contribution] (treeOne.south) -- ++(0,-0.35) -| (sumNode.west); 
+    \draw[contribution] (treeTwo.south) -- (sumNode.north); 
+    \draw[contribution] (moreTrees.south) -- ++(0,-0.35) -| (sumNode.east); 
+
+    \node[scorebox] (combinedScore) at (0,-5.7) { \textbf{Zusammengeführte Baumbeiträge} \quad$\Rightarrow$\quad gemeinsamer \texttt{Relevanzscore\_Training} je Anfrage-Kandidat-Paar }; 
+    \draw[contribution] (sumNode.south) -- (combinedScore.north); 
+    
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % 5. KORRIGIERTE RANGLISTE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    
+    %\node[stepbadge] at (-8.2,-7.6) {5}; 
+    \node[finalranking] (finalRanking) at (-4.2,-8.2) 
+    { \textbf{\texttt{Kandidatenrangliste\_Training}}\\[2mm] \renewcommand{\arraystretch}{1.3} \begin{tabular}{@{}l@{\qquad}r@{}} 
+        \textbf{1. Makroprofil A} & Score: $2{,}8$\\ 
+        \textbf{2. Makroprofil B} & Score: $1{,}7$\\ 
+        \textbf{3. Makroprofil C} & Score: $0{,}9$ 
+    \end{tabular} \\[2mm] 
+    \textbf{Ergebnis:} $A>B>C$ \quad \textcolor{green!50!black}{$\checkmark$} }; 
+    
+    \node[resultbox] (result) at (4.4,-8.2) 
+    { \textbf{Wirkung der Korrektur}\\[2mm] A: Score $\uparrow$, Rang $3\rightarrow1$\\[1mm] B: mittlere Position bleibt erhalten\\[1mm] C: Score $\downarrow$, Rang $1\rightarrow3$ }; 
+    \draw[positive] (combinedScore.south) -- ++(0,-0.35) -| (finalRanking.north); 
+    \draw[positive] (finalRanking.east) -- (result.west); 
+    
+    % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % WIEDERHOLUNG UND VERALLGEMEINERUNG %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    
+    % \node[repeatbox] (repeatBox) at (0,-10.65) 
+    % { \textbf{Gradient-Boosting:} weitere Bäume $\times$ alle $qid_{Train}$-Rankinggruppen \quad$\Rightarrow$\quad schrittweise Verringerung weiterer Fehlplatzierungen }; 
+
+    % \draw[flow] (finalRanking.south) -- ++(0,-0.35) -| ([xshift=-3.3cm]repeatBox.north);
+    % \draw[flow] (result.south) -- ++(0,-0.35) -| ([xshift=3.3cm]repeatBox.north); 
+    
+    % % Rückkopplung zu den Entscheidungsbäumen 
+    % \draw[ ->, thick, dashed, blue!65!black, rounded corners=3pt ] (repeatBox.east) -- ++(1.0,0) |- (inputC.east); 
+    % \node[ font=\footnotesize, text=blue!65!black, fill=white, inner sep=2pt, align=center ] at (8.0,-2.2) { nächste\\ Boosting-Runde }; 
+    
+\end{tikzpicture} \end{adjustbox} 
+\caption{ Korrektur der in Abbildung~\ref{fig:xgbranker_ausgangsdaten_fehlplatzierung} erkannten Fehlplatzierungen. 
+Das Lernziel \texttt{rank:ndcg} leitet aus der Abweichung zwischen Modell- und Soll-Rangliste die Korrekturrichtung der $\lambda$-Gradienten ab. 
+Weitere Entscheidungsbäume nutzen zusätzliche Vergleichsmerkmale, um den Score von Makroprofil A zu erhöhen und den Score von Makroprofil C zu verringern. 
+Die zusammengeführten Baumbeiträge erzeugen schließlich die korrigierte Reihenfolge $A>B>C$. } 
+\label{fig:xgbranker_lambda_korrektur} \end{figure}
 
 \subsubsection{Hyperparameteroptimierung} 
 

@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.4.27)  1 DEC 2026 20:21
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.4.27)  2 DEC 2026 19:02
  restricted system commands enabled.
  file:line:error style messages enabled.
 **"c:/Users/alstetter/OneDrive - GROBGroup/Documents/Sys_Engineering/Bachelorar
@@ -650,6 +650,75 @@ Package: float 2001/11/08 v1.3d Float enhancements (AL)
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/placeins/placeins.s
 ty
 Package: placeins 2005/04/18  v 2.2
+)
+(C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/adjustbox/adjustbox
+.sty
+Package: adjustbox 2025/02/26 v1.3c Adjusting TeX boxes (trim, clip, ...)
+
+(C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/xkeyval/xkeyval.sty
+Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+
+(C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/generic/xkeyval/xkeyval.t
+ex
+(C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/generic/xkeyval/xkvutils.
+tex
+\XKV@toks=\toks34
+\XKV@tempa@toks=\toks35
+)
+\XKV@depth=\count307
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+))
+(C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/adjustbox/adjcalc.s
+ty
+Package: adjcalc 2012/05/16 v1.1 Provides advanced setlength with multiple back
+-ends (calc, etex, pgfmath)
+)
+(C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/adjustbox/trimclip.
+sty
+Package: trimclip 2025/02/21 v1.2a Trim and clip general TeX material
+
+(C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/collectbox/collectb
+ox.sty
+Package: collectbox 2022/10/17 v0.4c Collect macro arguments as boxes
+\collectedbox=\box68
+)
+\tc@llx=\dimen257
+\tc@lly=\dimen258
+\tc@urx=\dimen259
+\tc@ury=\dimen260
+Package trimclip Info: Using driver 'tc-luatex.def'.
+
+(C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/adjustbox/tc-luatex
+.def
+File: tc-luatex.def 2025/02/26 v1.1 Clipping driver for luatex
+
+(C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/adjustbox/tc-pdftex
+.def
+File: tc-pdftex.def 2025/02/26 v2.3 Clipping driver for pdftex
+)))
+\adjbox@Width=\dimen261
+\adjbox@Height=\dimen262
+\adjbox@Depth=\dimen263
+\adjbox@Totalheight=\dimen264
+\adjbox@pwidth=\dimen265
+\adjbox@pheight=\dimen266
+\adjbox@pdepth=\dimen267
+\adjbox@ptotalheight=\dimen268
+
+(C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/ifoddpage/ifoddpage
+.sty
+Package: ifoddpage 2022/10/18 v1.2 Conditionals for odd/even page detection
+\c@checkoddpage=\count308
+)
+(C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/varwidth/varwidth.s
+ty
+Package: varwidth 2009/03/30 ver 0.92;  Variable-width minipages
+\@vwid@box=\box69
+\sift@deathcycles=\count309
+\@vwid@loff=\dimen269
+\@vwid@roff=\dimen270
+)
+==> First Aid for varwidth.sty applied!
 ) (./05_konfiguration/01_tha-abschlussarbeit.sty
 
 LaTeX Warning: You have requested package `05_konfiguration/01_tha-abschlussarb
@@ -663,23 +732,23 @@ fig for a thesis at the THA
 ty
 Package: enumitem 2025/02/06 v3.11 Customized lists
 \labelindent=\skip66
-\enit@outerparindent=\dimen257
-\enit@toks=\toks34
-\enit@inbox=\box68
-\enit@count@id=\count307
-\enitdp@description=\count308
+\enit@outerparindent=\dimen271
+\enit@toks=\toks36
+\enit@inbox=\box70
+\enit@count@id=\count310
+\enitdp@description=\count311
 )
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/etoolbox/etoolbox.s
 ty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count309
+\etb@tempcnta=\count312
 )
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/listofitems/listofi
 tems.sty
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/generic/listofitems/listo
 fitems.tex
-\loi_cnt_foreach_nest=\count310
-\loi_nestcnt=\count311
+\loi_cnt_foreach_nest=\count313
+\loi_nestcnt=\count314
 )
 Package: listofitems 2024/03/09 v1.65 Grab items in lists using user-specified 
 sep char (CT)
@@ -701,24 +770,24 @@ Package: blindtext 2012/01/06 V2.0 blindtext-Package
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/tools/xspace.sty
 Package: xspace 2014/10/28 v1.13 Space after command names (DPC,MH)
 )
-\c@blindtext=\count312
-\c@Blindtext=\count313
-\c@blind@countparstart=\count314
-\blind@countxx=\count315
-\blindtext@numBlindtext=\count316
-\blind@countyy=\count317
-\c@blindlist=\count318
-\c@blindlistlevel=\count319
-\c@blindlist@level=\count320
-\blind@listitem=\count321
-\c@blind@listcount=\count322
-\c@blind@levelcount=\count323
-\blind@mathformula=\count324
-\blind@Mathformula=\count325
-\c@blind@randomcount=\count326
-\c@blind@randommax=\count327
-\c@blind@pangramcount=\count328
-\c@blind@pangrammax=\count329
+\c@blindtext=\count315
+\c@Blindtext=\count316
+\c@blind@countparstart=\count317
+\blind@countxx=\count318
+\blindtext@numBlindtext=\count319
+\blind@countyy=\count320
+\c@blindlist=\count321
+\c@blindlistlevel=\count322
+\c@blindlist@level=\count323
+\blind@listitem=\count324
+\c@blind@listcount=\count325
+\c@blind@levelcount=\count326
+\blind@mathformula=\count327
+\blind@Mathformula=\count328
+\c@blind@randomcount=\count329
+\c@blind@randommax=\count330
+\c@blind@pangramcount=\count331
+\c@blind@pangrammax=\count332
 )
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/hyperref.s
 ty
@@ -755,7 +824,7 @@ Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
-\pdftexcmds@toks=\toks35
+\pdftexcmds@toks=\toks37
 ))
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/hycolor/hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
@@ -776,16 +845,16 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 .sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
-\c@section@level=\count330
+\c@section@level=\count333
 )
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/generic/stringenc/stringe
 nc.sty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
-\@linkdim=\dimen258
-\Hy@linkcounter=\count331
-\Hy@pagecounter=\count332
+\@linkdim=\dimen272
+\Hy@linkcounter=\count334
+\Hy@pagecounter=\count335
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
@@ -794,7 +863,7 @@ File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
 ty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count333
+\Hy@SavedSpaceFactor=\count336
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/puenc.def
 File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
@@ -807,13 +876,13 @@ Package hyperref Info: Plain pages OFF on input line 4210.
 Package hyperref Info: Backreferencing OFF on input line 4215.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4462.
-\c@Hy@tempcnt=\count334
+\c@Hy@tempcnt=\count337
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty
 \Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4801.
-\XeTeXLinkMargin=\dimen259
+\XeTeXLinkMargin=\dimen273
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
@@ -823,9 +892,9 @@ calc.sty
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
-\Fld@menulength=\count335
-\Field@Width=\dimen260
-\Fld@charsize=\dimen261
+\Fld@menulength=\count338
+\Field@Width=\dimen274
+\Fld@charsize=\dimen275
 Package hyperref Info: Hyper figures OFF on input line 6078.
 Package hyperref Info: Link nesting OFF on input line 6083.
 Package hyperref Info: Hyper index ON on input line 6086.
@@ -833,17 +902,17 @@ Package hyperref Info: backreferencing OFF on input line 6093.
 Package hyperref Info: Link coloring ON on input line 6096.
 Package hyperref Info: Link coloring with OCG OFF on input line 6103.
 Package hyperref Info: PDF/A mode OFF on input line 6108.
-\Hy@abspage=\count336
-\c@Item=\count337
-\c@Hfootnote=\count338
+\Hy@abspage=\count339
+\c@Item=\count340
+\c@Hfootnote=\count341
 )
 Package hyperref Info: Driver (autodetected): hluatex.
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/hluatex.de
 f
 File: hluatex.def 2025-07-12 v7.01o Hyperref driver for luaTeX
-\Fld@listcount=\count339
-\c@bookmark@seq@number=\count340
+\Fld@listcount=\count342
+\c@bookmark@seq@number=\count343
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/rerunfilecheck/reru
 nfilecheck.sty
@@ -861,52 +930,52 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/booktabs/booktabs.s
 ty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
-\heavyrulewidth=\dimen262
-\lightrulewidth=\dimen263
-\cmidrulewidth=\dimen264
-\belowrulesep=\dimen265
-\belowbottomsep=\dimen266
-\aboverulesep=\dimen267
-\abovetopsep=\dimen268
-\cmidrulesep=\dimen269
-\cmidrulekern=\dimen270
-\defaultaddspace=\dimen271
-\@cmidla=\count341
-\@cmidlb=\count342
-\@aboverulesep=\dimen272
-\@belowrulesep=\dimen273
-\@thisruleclass=\count343
-\@lastruleclass=\count344
-\@thisrulewidth=\dimen274
+\heavyrulewidth=\dimen276
+\lightrulewidth=\dimen277
+\cmidrulewidth=\dimen278
+\belowrulesep=\dimen279
+\belowbottomsep=\dimen280
+\aboverulesep=\dimen281
+\abovetopsep=\dimen282
+\cmidrulesep=\dimen283
+\cmidrulekern=\dimen284
+\defaultaddspace=\dimen285
+\@cmidla=\count344
+\@cmidlb=\count345
+\@aboverulesep=\dimen286
+\@belowrulesep=\dimen287
+\@thisruleclass=\count346
+\@lastruleclass=\count347
+\@thisrulewidth=\dimen288
 )
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/tools/tabularx.sty
 Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/tools/array.sty
 Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
-\col@sep=\dimen275
-\ar@mcellbox=\box69
-\extrarowheight=\dimen276
-\NC@list=\toks36
+\col@sep=\dimen289
+\ar@mcellbox=\box71
+\extrarowheight=\dimen290
+\NC@list=\toks38
 \extratabsurround=\skip68
 \backup@length=\skip69
-\ar@cellbox=\box70
+\ar@cellbox=\box72
 )
-\TX@col@width=\dimen277
-\TX@old@table=\dimen278
-\TX@old@col=\dimen279
-\TX@target=\dimen280
-\TX@delta=\dimen281
-\TX@cols=\count345
-\TX@ftn=\toks37
+\TX@col@width=\dimen291
+\TX@old@table=\dimen292
+\TX@old@col=\dimen293
+\TX@target=\dimen294
+\TX@delta=\dimen295
+\TX@cols=\count348
+\TX@ftn=\toks39
 )
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/multirow/multirow.s
 ty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
 \multirow@colwidth=\skip70
-\multirow@cntb=\count346
+\multirow@cntb=\count349
 \multirow@dima=\skip71
-\bigstrutjot=\dimen282
+\bigstrutjot=\dimen296
 )
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/amssymb.st
 y
@@ -915,7 +984,7 @@ Package: amssymb 2013/01/14 v3.01 AMS font symbols
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/amsfonts.s
 ty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
-\@emptytoks=\toks38
+\@emptytoks=\toks40
 \symAMSa=\mathgroup4
 \symAMSb=\mathgroup5
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
@@ -931,61 +1000,61 @@ For additional information on amsmath, use the `?' option.
 Package: amstext 2024/11/17 v2.01 AMS text
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
-\@emptytoks=\toks39
-\ex@=\dimen283
+\@emptytoks=\toks41
+\ex@=\dimen297
 ))
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
-\pmbraise@=\dimen284
+\pmbraise@=\dimen298
 ) (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsopn.st
 y
 Package: amsopn 2022/04/08 v2.04 operator names
 )
-\inf@bad=\count347
+\inf@bad=\count350
 LaTeX Info: Redefining \frac on input line 235.
-\uproot@=\count348
-\leftroot@=\count349
+\uproot@=\count351
+\leftroot@=\count352
 LaTeX Info: Redefining \overline on input line 398.
 LaTeX Info: Redefining \colon on input line 409.
-\classnum@=\count350
-\DOTSCASE@=\count351
+\classnum@=\count353
+\DOTSCASE@=\count354
 LaTeX Info: Redefining \ldots on input line 495.
 LaTeX Info: Redefining \dots on input line 498.
 LaTeX Info: Redefining \cdots on input line 619.
-\Mathstrutbox@=\box71
-\strutbox@=\box72
+\Mathstrutbox@=\box73
+\strutbox@=\box74
 LaTeX Info: Redefining \big on input line 721.
 LaTeX Info: Redefining \Big on input line 722.
 LaTeX Info: Redefining \bigg on input line 723.
 LaTeX Info: Redefining \Bigg on input line 724.
-\big@size=\dimen285
+\big@size=\dimen299
 LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
 LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
-\macc@depth=\count352
+\macc@depth=\count355
 LaTeX Info: Redefining \bmod on input line 904.
 LaTeX Info: Redefining \pmod on input line 909.
 LaTeX Info: Redefining \smash on input line 939.
 LaTeX Info: Redefining \relbar on input line 969.
 LaTeX Info: Redefining \Relbar on input line 970.
-\c@MaxMatrixCols=\count353
+\c@MaxMatrixCols=\count356
 \dotsspace@=\muskip18
-\c@parentequation=\count354
-\dspbrk@lvl=\count355
-\tag@help=\toks40
-\row@=\count356
-\column@=\count357
-\maxfields@=\count358
-\andhelp@=\toks41
-\eqnshift@=\dimen286
-\alignsep@=\dimen287
-\tagshift@=\dimen288
-\tagwidth@=\dimen289
-\totwidth@=\dimen290
-\lineht@=\dimen291
-\@envbody=\toks42
+\c@parentequation=\count357
+\dspbrk@lvl=\count358
+\tag@help=\toks42
+\row@=\count359
+\column@=\count360
+\maxfields@=\count361
+\andhelp@=\toks43
+\eqnshift@=\dimen300
+\alignsep@=\dimen301
+\tagshift@=\dimen302
+\tagwidth@=\dimen303
+\totwidth@=\dimen304
+\lineht@=\dimen305
+\@envbody=\toks44
 \multlinegap=\skip73
 \multlinetaggap=\skip74
-\mathdisplay@stack=\toks43
+\mathdisplay@stack=\toks45
 LaTeX Info: Redefining \[ on input line 2950.
 LaTeX Info: Redefining \] on input line 2951.
 )
@@ -1000,15 +1069,15 @@ Package: nicefrac 1998/08/04 v0.9b Nice fractions
 \L@UnitsRaiseScriptstyle=\skip77
 ) (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/tools/calc.sty
 Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
-\calc@Acount=\count359
-\calc@Bcount=\count360
-\calc@Adimen=\dimen292
-\calc@Bdimen=\dimen293
+\calc@Acount=\count362
+\calc@Bcount=\count363
+\calc@Adimen=\dimen306
+\calc@Bdimen=\dimen307
 \calc@Askip=\skip78
 \calc@Bskip=\skip79
 LaTeX Info: Redefining \setlength on input line 86.
 LaTeX Info: Redefining \addtolength on input line 87.
-\calc@Ccount=\count361
+\calc@Ccount=\count364
 \calc@Cskip=\skip80
 )
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/koma-script/scrlaye
@@ -1037,18 +1106,18 @@ Package: setspaceenhanced 2024-11-12 v1.04 improved setspace package
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/microtype/microtype
 .sty
 Package: microtype 2026/03/01 v3.2d Micro-typographical refinements (RS)
-\MT@toks=\toks44
-\MT@tempbox=\box73
-\MT@count=\count362
+\MT@toks=\toks46
+\MT@tempbox=\box75
+\MT@count=\count365
 LaTeX Info: Redefining \noprotrusionifhmode on input line 1084.
 LaTeX Info: Redefining \leftprotrusion on input line 1085.
-\MT@prot@toks=\toks45
+\MT@prot@toks=\toks47
 LaTeX Info: Redefining \rightprotrusion on input line 1104.
 LaTeX Info: Redefining \textls on input line 1449.
-\MT@outer@kern=\dimen294
+\MT@outer@kern=\dimen308
 LaTeX Info: Redefining \microtypecontext on input line 2053.
 LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
-\MT@listname@count=\count363
+\MT@listname@count=\count366
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/microtype/microtype
 -luatex.def
@@ -1074,19 +1143,6 @@ pport for TeXGyreTermesX
 
 `newtxtext' v1.744, 2024/04/01 Text macros taking advantage of TeXGyre Termes a
 nd its extensions (msharpe)
-(C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/xkeyval/xkeyval.sty
-Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
-
-(C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/generic/xkeyval/xkeyval.t
-ex
-(C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/generic/xkeyval/xkvutils.
-tex
-\XKV@toks=\toks46
-\XKV@tempa@toks=\toks47
-)
-\XKV@depth=\count364
-File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
-))
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/base/textcomp.sty
 Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
 )
@@ -1094,8 +1150,8 @@ Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/generic/xstring/xstring.t
 ex
-\xs_counta=\count365
-\xs_countb=\count366
+\xs_counta=\count367
+\xs_countb=\count368
 )
 Package: xstring 2023/08/22 v1.86 String manipulations (CT)
 )
@@ -1108,8 +1164,8 @@ LaTeX Font Info:    Setting ntxTOsF sub-encoding to TS1/0 on input line 24.
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/generic/binhex/binhex.tex
 )
-\ntx@tmpcnta=\count367
-\ntx@cnt=\count368
+\ntx@tmpcnta=\count369
+\ntx@cnt=\count370
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/fontspec/fontspec.s
 ty
@@ -1119,20 +1175,20 @@ Lua module: fontspec 2025/09/29 v2.9g Font selection for XeLaTeX and LuaLaTeX
 uatex.sty
 Package: fontspec-luatex 2025/09/29 v2.9g Font selection for XeLaTeX and LuaLaT
 eX
-\l__fontspec_script_int=\count369
-\l__fontspec_language_int=\count370
-\l__fontspec_strnum_int=\count371
-\l__fontspec_tmp_int=\count372
-\l__fontspec_tmpa_int=\count373
-\l__fontspec_tmpb_int=\count374
-\l__fontspec_tmpc_int=\count375
-\l__fontspec_em_int=\count376
-\l__fontspec_emdef_int=\count377
-\l__fontspec_strong_int=\count378
-\l__fontspec_strongdef_int=\count379
-\l__fontspec_tmpa_dim=\dimen295
-\l__fontspec_tmpb_dim=\dimen296
-\l__fontspec_tmpc_dim=\dimen297
+\l__fontspec_script_int=\count371
+\l__fontspec_language_int=\count372
+\l__fontspec_strnum_int=\count373
+\l__fontspec_tmp_int=\count374
+\l__fontspec_tmpa_int=\count375
+\l__fontspec_tmpb_int=\count376
+\l__fontspec_tmpc_int=\count377
+\l__fontspec_em_int=\count378
+\l__fontspec_emdef_int=\count379
+\l__fontspec_strong_int=\count380
+\l__fontspec_strongdef_int=\count381
+\l__fontspec_tmpa_dim=\dimen309
+\l__fontspec_tmpb_dim=\dimen310
+\l__fontspec_tmpc_dim=\dimen311
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/base/fontenc.sty
 Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
@@ -1141,20 +1197,20 @@ Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
 fg)))
 LaTeX Info: Redefining \oldstylenums on input line 611.
 LaTeX Info: Redefining \liningnums on input line 615.
-\tx@sixem=\dimen298
-\tx@y=\dimen299
-\tx@x=\dimen300
-\tx@tmpdima=\dimen301
-\tx@tmpdimb=\dimen302
-\tx@tmpdimc=\dimen303
-\tx@tmpdimd=\dimen304
-\tx@tmpdime=\dimen305
-\tx@tmpdimf=\dimen306
-\tx@dimA=\dimen307
-\tx@dimAA=\dimen308
-\tx@dimB=\dimen309
-\tx@dimBB=\dimen310
-\tx@dimC=\dimen311
+\tx@sixem=\dimen312
+\tx@y=\dimen313
+\tx@x=\dimen314
+\tx@tmpdima=\dimen315
+\tx@tmpdimb=\dimen316
+\tx@tmpdimc=\dimen317
+\tx@tmpdimd=\dimen318
+\tx@tmpdime=\dimen319
+\tx@tmpdimf=\dimen320
+\tx@dimA=\dimen321
+\tx@dimAA=\dimen322
+\tx@dimB=\dimen323
+\tx@dimBB=\dimen324
+\tx@dimC=\dimen325
 )
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/newtx/newtxmath.sty
 Package: newtxmath 2024/09/22 v1.754
@@ -1165,12 +1221,12 @@ Package: newtxmath 2024/09/22 v1.754
 sty
 Package: centernot 2016/05/16 v1.4 Centers the not symbol horizontally (HO)
 )
-\tx@cntz=\count380
+\tx@cntz=\count382
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/generic/binhex/binhex.tex
 )
-\tx@Isdigit=\count381
-\tx@IsAlNum=\count382
+\tx@Isdigit=\count383
+\tx@IsAlNum=\count384
 \tx@tA=\toks48
 \tx@tB=\toks49
 \tx@su=\read3
@@ -1288,17 +1344,17 @@ Package: geometry 2026/03/07 v6.0 Page Geometry
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/generic/iftex/ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 )
-\Gm@cnth=\count383
-\Gm@cntv=\count384
-\c@Gm@tempcnt=\count385
-\Gm@bindingoffset=\dimen312
-\Gm@wd@mp=\dimen313
-\Gm@odd@mp=\dimen314
-\Gm@even@mp=\dimen315
-\Gm@layoutwidth=\dimen316
-\Gm@layoutheight=\dimen317
-\Gm@layouthoffset=\dimen318
-\Gm@layoutvoffset=\dimen319
+\Gm@cnth=\count385
+\Gm@cntv=\count386
+\c@Gm@tempcnt=\count387
+\Gm@bindingoffset=\dimen326
+\Gm@wd@mp=\dimen327
+\Gm@odd@mp=\dimen328
+\Gm@even@mp=\dimen329
+\Gm@layoutwidth=\dimen330
+\Gm@layoutheight=\dimen331
+\Gm@layouthoffset=\dimen332
+\Gm@layoutvoffset=\dimen333
 \Gm@dimlist=\toks51
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/geometry/geometry.c
@@ -1395,7 +1451,7 @@ Package babel Info: Non-standard hyphenation setup on input line 118.
 \babelcatcodetablenum=\catcodetable17
 \bbl@pattcodes=\catcodetable18
 )
-\babel@savecnt=\count386
+\babel@savecnt=\count388
 LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input li
 ne 2068.
 LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input li
@@ -1410,7 +1466,7 @@ LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?)
 on input line 2076.
 LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) 
 on input line 2101.
-\U@D=\dimen320
+\U@D=\dimen334
 \l@unhyphenated=\language79
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/generic/babel/luababel.de
@@ -1466,12 +1522,12 @@ German Hyphenation Patterns (Reformed Orthography, 2006) `dehyphn-x' 2024-02-28
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/csquotes/csquotes.s
 ty
 Package: csquotes 2026-05-19 v5.2p context-sensitive quotations (JAW)
-\csq@reset=\count387
-\csq@gtype=\count388
-\csq@glevel=\count389
-\csq@qlevel=\count390
-\csq@maxlvl=\count391
-\csq@tshold=\count392
+\csq@reset=\count389
+\csq@gtype=\count390
+\csq@glevel=\count391
+\csq@qlevel=\count392
+\csq@maxlvl=\count393
+\csq@tshold=\count394
 \csq@ltx@everypar=\toks52
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/csquotes/csquotes.d
@@ -1496,54 +1552,54 @@ Package: biblatex 2025/07/10 v3.21 programmable bibliographies (PK/MW)
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/logreq/logreq.sty
 Package: logreq 2010/08/04 v1.0 xml request logger
-\lrq@indent=\count393
+\lrq@indent=\count395
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/logreq/logreq.def
 File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
 ))
-\c@tabx@nest=\count394
-\c@listtotal=\count395
-\c@listcount=\count396
-\c@liststart=\count397
-\c@liststop=\count398
-\c@citecount=\count399
-\c@citetotal=\count400
-\c@multicitecount=\count401
-\c@multicitetotal=\count402
-\c@instcount=\count403
-\c@maxnames=\count404
-\c@minnames=\count405
-\c@maxitems=\count406
-\c@minitems=\count407
-\c@citecounter=\count408
-\c@maxcitecounter=\count409
-\c@savedcitecounter=\count410
-\c@uniquelist=\count411
-\c@uniquename=\count412
-\c@refsection=\count413
-\c@refsegment=\count414
-\c@maxextratitle=\count415
-\c@maxextratitleyear=\count416
-\c@maxextraname=\count417
-\c@maxextradate=\count418
-\c@maxextraalpha=\count419
-\c@abbrvpenalty=\count420
-\c@highnamepenalty=\count421
-\c@lownamepenalty=\count422
-\c@maxparens=\count423
-\c@parenlevel=\count424
-\blx@tempcnta=\count425
-\blx@tempcntb=\count426
-\blx@tempcntc=\count427
-\c@blx@maxsection=\count428
-\blx@maxsegment@0=\count429
-\blx@notetype=\count430
-\blx@parenlevel@text=\count431
-\blx@parenlevel@foot=\count432
-\blx@sectionciteorder@0=\count433
-\blx@sectionciteorderinternal@0=\count434
-\blx@entrysetcounter=\count435
-\blx@biblioinstance=\count436
+\c@tabx@nest=\count396
+\c@listtotal=\count397
+\c@listcount=\count398
+\c@liststart=\count399
+\c@liststop=\count400
+\c@citecount=\count401
+\c@citetotal=\count402
+\c@multicitecount=\count403
+\c@multicitetotal=\count404
+\c@instcount=\count405
+\c@maxnames=\count406
+\c@minnames=\count407
+\c@maxitems=\count408
+\c@minitems=\count409
+\c@citecounter=\count410
+\c@maxcitecounter=\count411
+\c@savedcitecounter=\count412
+\c@uniquelist=\count413
+\c@uniquename=\count414
+\c@refsection=\count415
+\c@refsegment=\count416
+\c@maxextratitle=\count417
+\c@maxextratitleyear=\count418
+\c@maxextraname=\count419
+\c@maxextradate=\count420
+\c@maxextraalpha=\count421
+\c@abbrvpenalty=\count422
+\c@highnamepenalty=\count423
+\c@lownamepenalty=\count424
+\c@maxparens=\count425
+\c@parenlevel=\count426
+\blx@tempcnta=\count427
+\blx@tempcntb=\count428
+\blx@tempcntc=\count429
+\c@blx@maxsection=\count430
+\blx@maxsegment@0=\count431
+\blx@notetype=\count432
+\blx@parenlevel@text=\count433
+\blx@parenlevel@foot=\count434
+\blx@sectionciteorder@0=\count435
+\blx@sectionciteorderinternal@0=\count436
+\blx@entrysetcounter=\count437
+\blx@biblioinstance=\count438
 \labelnumberwidth=\skip82
 \labelalphawidth=\skip83
 \biblabelsep=\skip84
@@ -1555,9 +1611,9 @@ File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
 \blx@bcfin=\read5
 \blx@bcfout=\write4
 \blx@langwohyphens=\language80
-\c@mincomprange=\count437
-\c@maxcomprange=\count438
-\c@mincompwidth=\count439
+\c@mincomprange=\count439
+\c@maxcomprange=\count440
+\c@mincompwidth=\count441
 Package biblatex Info: Trying to load biblatex default data model...
 Package biblatex Info: ... file 'blx-dm.def' found.
 
@@ -1568,74 +1624,74 @@ Package biblatex Info: Trying to load biblatex style data model...
 Package biblatex Info: ... file 'authoryear.dbx' not found.
 Package biblatex Info: Trying to load biblatex custom data model...
 Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
-\c@afterword=\count440
-\c@savedafterword=\count441
-\c@annotator=\count442
-\c@savedannotator=\count443
-\c@author=\count444
-\c@savedauthor=\count445
-\c@bookauthor=\count446
-\c@savedbookauthor=\count447
-\c@commentator=\count448
-\c@savedcommentator=\count449
-\c@editor=\count450
-\c@savededitor=\count451
-\c@editora=\count452
-\c@savededitora=\count453
-\c@editorb=\count454
-\c@savededitorb=\count455
-\c@editorc=\count456
-\c@savededitorc=\count457
-\c@foreword=\count458
-\c@savedforeword=\count459
-\c@holder=\count460
-\c@savedholder=\count461
-\c@introduction=\count462
-\c@savedintroduction=\count463
-\c@namea=\count464
-\c@savednamea=\count465
-\c@nameb=\count466
-\c@savednameb=\count467
-\c@namec=\count468
-\c@savednamec=\count469
-\c@translator=\count470
-\c@savedtranslator=\count471
-\c@shortauthor=\count472
-\c@savedshortauthor=\count473
-\c@shorteditor=\count474
-\c@savedshorteditor=\count475
-\c@labelname=\count476
-\c@savedlabelname=\count477
-\c@institution=\count478
-\c@savedinstitution=\count479
-\c@lista=\count480
-\c@savedlista=\count481
-\c@listb=\count482
-\c@savedlistb=\count483
-\c@listc=\count484
-\c@savedlistc=\count485
-\c@listd=\count486
-\c@savedlistd=\count487
-\c@liste=\count488
-\c@savedliste=\count489
-\c@listf=\count490
-\c@savedlistf=\count491
-\c@location=\count492
-\c@savedlocation=\count493
-\c@organization=\count494
-\c@savedorganization=\count495
-\c@origlocation=\count496
-\c@savedoriglocation=\count497
-\c@origpublisher=\count498
-\c@savedorigpublisher=\count499
-\c@publisher=\count500
-\c@savedpublisher=\count501
-\c@language=\count502
-\c@savedlanguage=\count503
-\c@origlanguage=\count504
-\c@savedoriglanguage=\count505
-\c@pageref=\count506
-\c@savedpageref=\count507
+\c@afterword=\count442
+\c@savedafterword=\count443
+\c@annotator=\count444
+\c@savedannotator=\count445
+\c@author=\count446
+\c@savedauthor=\count447
+\c@bookauthor=\count448
+\c@savedbookauthor=\count449
+\c@commentator=\count450
+\c@savedcommentator=\count451
+\c@editor=\count452
+\c@savededitor=\count453
+\c@editora=\count454
+\c@savededitora=\count455
+\c@editorb=\count456
+\c@savededitorb=\count457
+\c@editorc=\count458
+\c@savededitorc=\count459
+\c@foreword=\count460
+\c@savedforeword=\count461
+\c@holder=\count462
+\c@savedholder=\count463
+\c@introduction=\count464
+\c@savedintroduction=\count465
+\c@namea=\count466
+\c@savednamea=\count467
+\c@nameb=\count468
+\c@savednameb=\count469
+\c@namec=\count470
+\c@savednamec=\count471
+\c@translator=\count472
+\c@savedtranslator=\count473
+\c@shortauthor=\count474
+\c@savedshortauthor=\count475
+\c@shorteditor=\count476
+\c@savedshorteditor=\count477
+\c@labelname=\count478
+\c@savedlabelname=\count479
+\c@institution=\count480
+\c@savedinstitution=\count481
+\c@lista=\count482
+\c@savedlista=\count483
+\c@listb=\count484
+\c@savedlistb=\count485
+\c@listc=\count486
+\c@savedlistc=\count487
+\c@listd=\count488
+\c@savedlistd=\count489
+\c@liste=\count490
+\c@savedliste=\count491
+\c@listf=\count492
+\c@savedlistf=\count493
+\c@location=\count494
+\c@savedlocation=\count495
+\c@organization=\count496
+\c@savedorganization=\count497
+\c@origlocation=\count498
+\c@savedoriglocation=\count499
+\c@origpublisher=\count500
+\c@savedorigpublisher=\count501
+\c@publisher=\count502
+\c@savedpublisher=\count503
+\c@language=\count504
+\c@savedlanguage=\count505
+\c@origlanguage=\count506
+\c@savedoriglanguage=\count507
+\c@pageref=\count508
+\c@savedpageref=\count509
 \shorthandwidth=\skip90
 \shortjournalwidth=\skip91
 \shortserieswidth=\skip92
@@ -1668,19 +1724,19 @@ Package biblatex Info: ... file 'biblatex.def' found.
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/biblatex.d
 ef
 File: biblatex.def 2025/07/10 v3.21 biblatex compatibility (PK/MW)
-\c@textcitecount=\count508
-\c@textcitetotal=\count509
-\c@textcitemaxnames=\count510
-\c@biburlbigbreakpenalty=\count511
-\c@biburlbreakpenalty=\count512
-\c@biburlnumpenalty=\count513
-\c@biburlucpenalty=\count514
-\c@biburllcpenalty=\count515
+\c@textcitecount=\count510
+\c@textcitetotal=\count511
+\c@textcitemaxnames=\count512
+\c@biburlbigbreakpenalty=\count513
+\c@biburlbreakpenalty=\count514
+\c@biburlnumpenalty=\count515
+\c@biburlucpenalty=\count516
+\c@biburllcpenalty=\count517
 \biburlbigskip=\muskip19
 \biburlnumskip=\muskip20
 \biburlucskip=\muskip21
 \biburllcskip=\muskip22
-\c@smartand=\count516
+\c@smartand=\count518
 )
 Package biblatex Info: Trying to load natbib compatibility...
 Package biblatex Info: ... file 'blx-natbib.def' found.
@@ -1703,8 +1759,8 @@ Package biblatex Info: ... file 'standard.bbx' found.
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/bbx/standa
 rd.bbx
 File: standard.bbx 2025/07/10 v3.21 biblatex bibliography style (PK/MW)
-\c@bbx:relatedcount=\count517
-\c@bbx:relatedtotal=\count518
+\c@bbx:relatedcount=\count519
+\c@bbx:relatedtotal=\count520
 ))
 Package biblatex Info: Trying to load citation style 'authoryear'...
 Package biblatex Info: ... file 'authoryear.cbx' found.
@@ -1757,30 +1813,28 @@ Package: idxlayout 2012/03/30 v0.4d Configurable index layout
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/tools/multicol.sty
 Package: multicol 2025/10/21 v2.0b multicolumn formatting (FMi)
-\c@tracingmulticols=\count519
-\mult@box=\box74
-\multicol@leftmargin=\dimen321
-\c@unbalance=\count520
-\c@collectmore=\count521
-\doublecol@number=\count522
-\multicoltolerance=\count523
-\multicolpretolerance=\count524
-\full@width=\dimen322
-\page@free=\dimen323
-\premulticols=\dimen324
-\postmulticols=\dimen325
+\c@tracingmulticols=\count521
+\mult@box=\box76
+\multicol@leftmargin=\dimen335
+\c@unbalance=\count522
+\c@collectmore=\count523
+\doublecol@number=\count524
+\multicoltolerance=\count525
+\multicolpretolerance=\count526
+\full@width=\dimen336
+\page@free=\dimen337
+\premulticols=\dimen338
+\postmulticols=\dimen339
 \multicolsep=\skip104
 \multicolbaselineskip=\skip105
-\partial@page=\box75
-\last@line=\box76
-\mc@boxedresult=\box77
-\maxbalancingoverflow=\dimen326
-\mult@rightbox=\box78
-\mult@grightbox=\box79
-\mult@firstbox=\box80
-\mult@gfirstbox=\box81
-\@tempa=\box82
-\@tempa=\box83
+\partial@page=\box77
+\last@line=\box78
+\mc@boxedresult=\box79
+\maxbalancingoverflow=\dimen340
+\mult@rightbox=\box80
+\mult@grightbox=\box81
+\mult@firstbox=\box82
+\mult@gfirstbox=\box83
 \@tempa=\box84
 \@tempa=\box85
 \@tempa=\box86
@@ -1815,18 +1869,20 @@ Package: multicol 2025/10/21 v2.0b multicolumn formatting (FMi)
 \@tempa=\box115
 \@tempa=\box116
 \@tempa=\box117
-\c@minrows=\count525
-\c@columnbadness=\count526
-\c@finalcolumnbadness=\count527
-\last@try=\dimen327
-\multicolovershoot=\dimen328
-\multicolundershoot=\dimen329
-\mult@nat@firstbox=\box118
-\colbreak@box=\box119
-\mc@col@check@num=\count528
-\g__mc_curr_col_int=\count529
+\@tempa=\box118
+\@tempa=\box119
+\c@minrows=\count527
+\c@columnbadness=\count528
+\c@finalcolumnbadness=\count529
+\last@try=\dimen341
+\multicolovershoot=\dimen342
+\multicolundershoot=\dimen343
+\mult@nat@firstbox=\box120
+\colbreak@box=\box121
+\mc@col@check@num=\count530
+\g__mc_curr_col_int=\count531
 )
-\c@idxcols=\count530
+\c@idxcols=\count532
 \indexcolsep=\skip106
 \indexrule=\skip107
 \ila@indentunit=\skip108
@@ -1857,18 +1913,18 @@ Package index Info: Writing index file Bachelorarbeit.idx on input line 243.
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/listings/listings.s
 ty
-\lst@mode=\count531
-\lst@gtempboxa=\box120
+\lst@mode=\count533
+\lst@gtempboxa=\box122
 \lst@token=\toks56
-\lst@length=\count532
-\lst@currlwidth=\dimen330
-\lst@column=\count533
-\lst@pos=\count534
-\lst@lostspace=\dimen331
-\lst@width=\dimen332
-\lst@newlines=\count535
-\lst@lineno=\count536
-\lst@maxwidth=\dimen333
+\lst@length=\count534
+\lst@currlwidth=\dimen344
+\lst@column=\count535
+\lst@pos=\count536
+\lst@lostspace=\dimen345
+\lst@width=\dimen346
+\lst@newlines=\count537
+\lst@lineno=\count538
+\lst@maxwidth=\dimen347
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/listings/lstpatch.s
 ty
@@ -1877,9 +1933,9 @@ File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/listings/lstmisc.st
 y
 File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
-\c@lstnumber=\count537
-\lst@skipnumbers=\count538
-\lst@framebox=\box121
+\c@lstnumber=\count539
+\lst@skipnumbers=\count540
+\lst@framebox=\box123
 )
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/listings/listings.c
 fg
@@ -1927,8 +1983,8 @@ Package cleveref Info: always capitalise cross-reference names on input line 78
 52.
 )
 ==> First Aid for cleveref.sty applied!
-Package hyperref Info: Option `colorlinks' set `true' on input line 49.
-Package hyperref Info: Option `linktocpage' set `true' on input line 49.
+Package hyperref Info: Option `colorlinks' set `true' on input line 50.
+Package hyperref Info: Option `linktocpage' set `true' on input line 50.
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/caption/caption.sty
 Package: caption 2023/08/05 v3.6o Customizing captions (AR)
@@ -1940,17 +1996,17 @@ Package tocbasic Info: Loading of class-dependent code for package caption3
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/caption/caption3.st
 y
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
-\caption@tempdima=\dimen334
-\captionmargin=\dimen335
-\caption@leftmargin=\dimen336
-\caption@rightmargin=\dimen337
-\caption@width=\dimen338
-\caption@indent=\dimen339
-\caption@parindent=\dimen340
-\caption@hangindent=\dimen341
+\caption@tempdima=\dimen348
+\captionmargin=\dimen349
+\caption@leftmargin=\dimen350
+\caption@rightmargin=\dimen351
+\caption@width=\dimen352
+\caption@indent=\dimen353
+\caption@parindent=\dimen354
+\caption@hangindent=\dimen355
 )
-\c@caption@flags=\count539
-\c@continuedfloat=\count540
+\c@caption@flags=\count541
+\c@continuedfloat=\count542
 Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: listings package is loaded.
@@ -1958,8 +2014,8 @@ Package caption Info: listings package is loaded.
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/makecell/makecell.s
 ty
 Package: makecell 2009/08/03 V0.1e Managing of Tab Column Heads and Cells
-\rotheadsize=\dimen342
-\c@nlinenum=\count541
+\rotheadsize=\dimen356
+\c@nlinenum=\count543
 \TeXr@lab=\toks57
 )
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer
@@ -1969,10 +2025,10 @@ File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/pgf
 libraryarrows.meta.code.tex
 File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfarrowinset=\dimen343
-\pgfarrowlength=\dimen344
-\pgfarrowwidth=\dimen345
-\pgfarrowlinewidth=\dimen346
+\pgfarrowinset=\dimen357
+\pgfarrowlength=\dimen358
+\pgfarrowwidth=\dimen359
+\pgfarrowlinewidth=\dimen360
 )
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer
 /tikz/libraries/tikzlibrarydecorations.pathreplacing.code.tex
@@ -1980,16 +2036,16 @@ File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 /tikz/libraries/tikzlibrarydecorations.code.tex
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmo
 duledecorations.code.tex
-\pgfdecoratedcompleteddistance=\dimen347
-\pgfdecoratedremainingdistance=\dimen348
-\pgfdecoratedinputsegmentcompleteddistance=\dimen349
-\pgfdecoratedinputsegmentremainingdistance=\dimen350
-\pgf@decorate@distancetomove=\dimen351
-\pgf@decorate@repeatstate=\count542
-\pgfdecorationsegmentamplitude=\dimen352
-\pgfdecorationsegmentlength=\dimen353
+\pgfdecoratedcompleteddistance=\dimen361
+\pgfdecoratedremainingdistance=\dimen362
+\pgfdecoratedinputsegmentcompleteddistance=\dimen363
+\pgfdecoratedinputsegmentremainingdistance=\dimen364
+\pgf@decorate@distancetomove=\dimen365
+\pgf@decorate@repeatstate=\count544
+\pgfdecorationsegmentamplitude=\dimen366
+\pgfdecorationsegmentlength=\dimen367
 )
-\tikz@lib@dec@box=\box122
+\tikz@lib@dec@box=\box124
 )
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/dec
 orations/pgflibrarydecorations.pathreplacing.code.tex))
@@ -2008,8 +2064,8 @@ File: pgflibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer
 /tikz/libraries/tikzlibrarybackgrounds.code.tex
 File: tikzlibrarybackgrounds.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@layerbox@background=\box123
-\pgf@layerboxsaved@background=\box124
+\pgf@layerbox@background=\box125
+\pgf@layerboxsaved@background=\box126
 )
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer
 /tikz/libraries/tikzlibrarymatrix.code.tex
@@ -2022,7 +2078,7 @@ Class scrreprt Info: loading recommended package `bookmark'.
 (scrreprt)           `bookmarkpackage=false' before \begin{document} and
 (scrreprt)           you can avoid this message adding:
 (scrreprt)             \usepackage{bookmark}
-(scrreprt)           before \begin{document} on input line 73.
+(scrreprt)           before \begin{document} on input line 74.
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/bookmark/bookmark.s
 ty
@@ -2031,7 +2087,7 @@ Package: bookmark 2026-05-21 v1.32 PDF bookmarks (HO)
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/bookmark/bkm-luatex
 .def
 File: bkm-luatex.def 2026-05-21 v1.32 bookmark driver for luaTeX (HO)
-\BKM@id=\count543
+\BKM@id=\count545
 ))
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/newtx/TeXGyreTermes
 X.fontspec)
@@ -2142,7 +2198,7 @@ pt=latn;language=dflt;-ss05;+tlig;+tnum;+lnum;"
 pt=latn;language=dflt;-ss05;+tlig;+tnum;+lnum;+smcp;+pcap;"
 
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 12.0pt on input line 73.
+(Font)              scaled to size 12.0pt on input line 74.
 Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'babel' package.
 
@@ -2165,72 +2221,72 @@ Package: ragged2e 2023/06/22 v3.6 ragged2e Package
 \JustifyingParindent=\skip123
 ) (./Bachelorarbeit.aux
 Package babel Info: 'ngerman' activates 'german' shorthands.
-(babel)             Reported on input line 11.
+(babel)             Reported on input line 12.
 )
 \openout1 = Bachelorarbeit.aux
 
-LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 73.
+LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 74.
 LaTeX Font Info:    Trying to load font information for OML+ntxmi on input line
- 73.
+ 74.
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/newtx/omlntxmi.fd
 File: omlntxmi.fd 2015/08/25 Fontinst v1.933 font definitions for OML/ntxmi.
 )
-LaTeX Font Info:    ... okay on input line 73.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 73.
-LaTeX Font Info:    ... okay on input line 73.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 73.
-LaTeX Font Info:    ... okay on input line 73.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 73.
-LaTeX Font Info:    ... okay on input line 73.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 73.
-LaTeX Font Info:    ... okay on input line 73.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 73.
-LaTeX Font Info:    ... okay on input line 73.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 73.
-LaTeX Font Info:    ... okay on input line 73.
-LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 74.
 LaTeX Font Info:    Trying to load font information for U+ntxexa on input line 
-73.
+74.
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/newtx/untxexa.fd
 File: untxexa.fd 2012/04/16 Fontinst v1.933 font definitions for U/ntxexa.
 )
-LaTeX Font Info:    ... okay on input line 73.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 73.
-LaTeX Font Info:    ... okay on input line 73.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 73.
-LaTeX Font Info:    ... okay on input line 73.
-LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 74.
 LaTeX Font Info:    Trying to load font information for LMS+ntxsy on input line
- 73.
+ 74.
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/newtx/lmsntxsy.fd
 File: lmsntxsy.fd 2016/07/02 Fontinst v1.933 font definitions for LMS/ntxsy.
 )
-LaTeX Font Info:    ... okay on input line 73.
-LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 74.
 LaTeX Font Info:    Trying to load font information for LMX+ntxexx on input lin
-e 73.
+e 74.
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/newtx/lmxntxexx.fd
 File: lmxntxexx.fd 2016/07/03 Fontinst v1.933 font definitions for LMX/ntxexx.
 )
-LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    ... okay on input line 74.
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/context/base/mkii/supp-pd
 f.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count544
-\scratchdimen=\dimen354
-\scratchbox=\box125
-\nofMPsegments=\count545
-\nofMParguments=\count546
+\scratchcounter=\count546
+\scratchdimen=\dimen368
+\scratchbox=\box127
+\nofMPsegments=\count547
+\nofMParguments=\count548
 \everyMPshowfont=\toks58
-\MPscratchCnt=\count547
-\MPscratchDim=\dimen355
-\MPnumerator=\count548
-\makeMPintoPDFobject=\count549
+\MPscratchCnt=\count549
+\MPscratchDim=\dimen369
+\MPnumerator=\count550
+\makeMPintoPDFobject=\count551
 \everyMPtoPDFconversion=\toks59
 )
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/epstopdf-pkg/epstop
@@ -2243,19 +2299,22 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 ys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Package hyperref Info: Link coloring ON on input line 73.
-LaTeX Info: Command `\dddot' is already robust on input line 73.
-LaTeX Info: Command `\ddddot' is already robust on input line 73.
-LaTeX Info: Redefining \microtypecontext on input line 73.
-Package microtype Info: Applying patch `item' on input line 73.
-Package microtype Info: Applying patch `toc' on input line 73.
-Package microtype Info: Applying patch `eqnum' on input line 73.
+Package hyperref Info: Link coloring ON on input line 74.
+LaTeX Info: Command `\dddot' is already robust on input line 74.
+LaTeX Info: Command `\ddddot' is already robust on input line 74.
+Package microtype Info: Patching varwidth to enable character protrusion.
+\MT@vwid@leftmargin=\dimen370
+\MT@vwid@rightmargin=\dimen371
+LaTeX Info: Redefining \microtypecontext on input line 74.
+Package microtype Info: Applying patch `item' on input line 74.
+Package microtype Info: Applying patch `toc' on input line 74.
+Package microtype Info: Applying patch `eqnum' on input line 74.
 
 
-Package microtype Warning: Unable to apply patch `footnote' on input line 73.
+Package microtype Warning: Unable to apply patch `footnote' on input line 74.
 
-Package microtype Info: Applying patch `verbatim' on input line 73.
-LaTeX Info: Redefining \microtypesetup on input line 73.
+Package microtype Info: Applying patch `verbatim' on input line 74.
+LaTeX Info: Redefining \microtypesetup on input line 74.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -2339,15 +2398,15 @@ Package biblatex Info: ... file 'Bachelorarbeit.bbl' found.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
 (Font)              scaled to size 10.95pt on input line 49.
 )
-Package biblatex Info: Reference section=0 on input line 73.
-Package biblatex Info: Reference segment=0 on input line 73.
-\c@lstlisting=\count550
-Package tocbasic Info: setting babel extension for `lol' on input line 73.
+Package biblatex Info: Reference section=0 on input line 74.
+Package biblatex Info: Reference segment=0 on input line 74.
+\c@lstlisting=\count552
+Package tocbasic Info: setting babel extension for `lol' on input line 74.
 \scr@dte@lstlisting@maxnumwidth=\skip124
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
 \g__cctab_next_cctab=\catcodetable19
-Package cleveref Info: loaded `ngerman' language definitions on input line 75.
+Package cleveref Info: loaded `ngerman' language definitions on input line 76.
 *geometry* verbose mode - [ newgeometry ] result:
 * driver: luatex
 * paper: a4paper
@@ -2380,13 +2439,13 @@ Package cleveref Info: loaded `ngerman' language definitions on input line 75.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Font Info:    Trying to load font information for TU+phv on input line 79
+LaTeX Font Info:    Trying to load font information for TU+phv on input line 80
 .
-LaTeX Font Info:    No file TUphv.fd. on input line 79.
+LaTeX Font Info:    No file TUphv.fd. on input line 80.
 
 
 LaTeX Font Warning: Font shape `TU/phv/m/n' undefined
-(Font)              using `TU/lmr/m/n' instead on input line 79.
+(Font)              using `TU/lmr/m/n' instead on input line 80.
 
 
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-cmr.cf
@@ -2404,7 +2463,7 @@ ound PDF version '1.6', but at most version '1.5' allowed
 <03_abbildungen/01_tha/Logo.pdf, id=6, 680.0153pt x 151.00485pt>
 File: 03_abbildungen/01_tha/Logo.pdf Graphic file (type pdf)
 <use 03_abbildungen/01_tha/Logo.pdf>
-Package luatex.def Info: 03_abbildungen/01_tha/Logo.pdf  used on input line 79.
+Package luatex.def Info: 03_abbildungen/01_tha/Logo.pdf  used on input line 80.
 
 (luatex.def)             Requested size: 170.71652pt x 37.9101pt.
 Package microtype Info: Loading generic protrusion settings for font family
@@ -2413,10 +2472,10 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
 
 LaTeX Font Warning: Font shape `TU/phv/b/n' undefined
-(Font)              using `TU/phv/m/n' instead on input line 79.
+(Font)              using `TU/phv/m/n' instead on input line 80.
 
 
-Overfull \hbox (30.07208pt too wide) in paragraph at lines 79--79
+Overfull \hbox (30.07208pt too wide) in paragraph at lines 80--80
 [][]  [] 
  []
 
@@ -2427,12 +2486,12 @@ g) (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/umsb.fd
 (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-msb.cf
 g) (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/newtx/untxmia.fd
 ) (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/newtx/untxsym.fd) (C:/Users/alstetter/AppData/Local/Programs/MiKTeX/tex/latex/newtx/untxsyc.fd)
-Underfull \hbox (badness 10000) in alignment at lines 79--79
+Underfull \hbox (badness 10000) in alignment at lines 80--80
 [][]
  []
 
 
-Overfull \hbox (30.07208pt too wide) in paragraph at lines 79--79
+Overfull \hbox (30.07208pt too wide) in paragraph at lines 80--80
 [][]  [] 
  []
 
@@ -2443,16 +2502,665 @@ Overfull \hbox (30.07208pt too wide) in paragraph at lines 79--79
 
 {C:/Users/alstetter/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}<./03_abbil
 dungen/01_tha/Logo.pdf>]
-Package biblatex Info: Reference segment=1 on input line 80.
-Package biblatex Info: Setting label 'refsegment:01' on input line 80.
+Package biblatex Info: Reference segment=1 on input line 81.
+Package biblatex Info: Setting label 'refsegment:01' on input line 81.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmss' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-Package tocbasic Info: character protrusion at toc deactivated on input line 80
+Package tocbasic Info: character protrusion at toc deactivated on input line 81
 .
  (./Bachelorarbeit.toc
 Package cleveref Info: loaded `ngerman' language definitions on input line 1.
 Package cleveref Info: loaded `ngerman' language definitions on input line 2.
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 12.0pt 
+(Font)              scaled to size 12.0pt on input line 4.
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 8.8pt on input line 4.
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 6.6pt on input line 4.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 12.0pt on input line 4.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 8.8pt on input line 4.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 6.6pt on input line 4.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 12.0pt on input line 4.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 8.8pt on input line 4.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 6.6pt on input line 4.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 12.0pt on input line 4.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 8.8pt on input line 4.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 6.6pt on input line 4.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 12.0pt on input line 4.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 8.8pt on input line 4.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 6.6pt on input line 4.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 12.0pt on input line 4.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 8.8pt on input line 4.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 6.6pt on input line 4.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 12.0pt on input line 4.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 8.8pt on input line 4.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 6.6pt on input line 4.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 12.0pt on input line 4.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 8.8pt on input line 4.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 6.6pt on input line 4.
+ [2
+
+
+] [3])
+\tf@toc=\write8
+
+\openout8 = Bachelorarbeit.toc
+ [4]
+(./01_kapitel/01_motivation.tex
+chapter 1.
+Package biblatex Info: Reference segment=2 on input line 1.
+Package biblatex Info: Setting label 'refsegment:02' on input line 1.
+[1
+
+
+
+]
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/b/n' will be
+(Font)              scaled to size 10.95pt on input line 41.
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
+(Font)              scaled to size 14.4pt on input line 41.
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/b/n' will be
+(Font)              scaled to size 12.0pt on input line 45.
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
+(Font)              scaled to size 10.0pt on input line 53.
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/b/n' will be
+(Font)              scaled to size 14.4pt on input line 92.
+ [2] [3] [4]
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/b/n' will be
+(Font)              scaled to size 10.0pt on input line 262.
+ [5]) (./01_kapitel/02_stand_der_technik.tex [6]
+chapter 2.
+Package biblatex Info: Reference segment=3 on input line 1.
+Package biblatex Info: Setting label 'refsegment:03' on input line 1.
+[7
+
+]
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 12.0pt on input line 86.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 8.8pt on input line 86.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 6.6pt on input line 86.
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
+(Font)              scaled to size 8.8pt on input line 86.
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
+(Font)              scaled to size 6.6pt on input line 86.
+ [8] [9] [10]
+
+LaTeX Warning: Reference `vom_vektor_zum_embedding' on page 11 undefined on inp
+ut line 227.
+
+[11]
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 10.95pt on input line 268.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 8.0pt on input line 268.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 6.1pt on input line 268.
+
+Overfull \hbox (9.93742pt too wide) in paragraph at lines 288--289
+ [][] 
+ []
+
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/it' will be
+(Font)              scaled to size 12.0pt on input line 298.
+[12]
+Overfull \hbox (18.7847pt too wide) in paragraph at lines 384--385
+ [][] 
+ []
+
+[13] [14] [15] [16]
+Overfull \vbox (15.8601pt too high) has occurred while \output is active []
+
+
+[17]
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 14.4pt on input line 629.
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 10.5pt on input line 629.
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 7.9pt on input line 629.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 14.4pt on input line 629.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 10.5pt on input line 629.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 7.9pt on input line 629.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 14.4pt on input line 629.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 10.5pt on input line 629.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 7.9pt on input line 629.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 14.4pt on input line 629.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 10.5pt on input line 629.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 7.9pt on input line 629.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 14.4pt on input line 629.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 10.5pt on input line 629.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 7.9pt on input line 629.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 14.4pt on input line 629.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 10.5pt on input line 629.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 7.9pt on input line 629.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 14.4pt on input line 629.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 10.5pt on input line 629.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 7.9pt on input line 629.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 14.4pt on input line 629.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 10.5pt on input line 629.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 7.9pt on input line 629.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 14.4pt on input line 629.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 10.5pt on input line 629.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 7.9pt on input line 629.
+ [18] [19] [20] [21]) (./01_kapitel/03_vorgehensweise.tex [22]
+chapter 3.
+Package biblatex Info: Reference segment=4 on input line 1.
+Package biblatex Info: Setting label 'refsegment:04' on input line 1.
+[23
+
+]
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
+(Font)              scaled to size 8.0pt on input line 99.
+ [24]
+Underfull \hbox (badness 10000) in paragraph at lines 117--117
+[]|\TU/TeXGyreTermesX(0)/m/n/12 De-sign & Ent-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 118--118
+[]|\TU/TeXGyreTermesX(0)/m/n/12 De-sign & Ent-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 119--119
+[]|\TU/TeXGyreTermesX(0)/m/n/12 De-sign & Ent-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 120--120
+[]|\TU/TeXGyreTermesX(0)/m/n/12 De-sign & Ent-
+ []
+
+
+Underfull \hbox (badness 6944) in paragraph at lines 121--122
+[]|\TU/TeXGyreTermesX(0)/m/n/12 A5: Eva-lua-ti-ons-er-geb-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 122--123
+[]|\TU/TeXGyreTermesX(0)/m/n/12 A6: Nutzen- und
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 122--123
+\TU/TeXGyreTermesX(0)/m/n/12 Wirt-schaft-lich-keits-be-
+ []
+
+
+LaTeX Warning: Reference `modellansätze' on page 25 undefined on input line 13
+5.
+
+
+LaTeX Warning: Reference `sec:validierungsansätze' on page 25 undefined on inp
+ut line 144.
+
+[25]) (./01_kapitel/04_datenaufbereitung_und_datensplit.tex [26]
+chapter 4.
+Package biblatex Info: Reference segment=5 on input line 1.
+Package biblatex Info: Setting label 'refsegment:05' on input line 1.
+
+Overfull \hbox (33.01103pt too wide) in paragraph at lines 68--69
+ [][] 
+ []
+
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/it' will be
+(Font)              scaled to size 10.95pt on input line 69.
+[27
+
+]
+Overfull \hbox (22.34416pt too wide) in paragraph at lines 135--136
+ [][] 
+ []
+
+[28]
+LaTeX Font Info:    Trying to load font information for TU+newtxtt on input lin
+e 143.
+LaTeX Font Info:    No file TUnewtxtt.fd. on input line 143.
+
+
+LaTeX Font Warning: Font shape `TU/newtxtt/m/n' undefined
+(Font)              using `TU/lmr/m/n' instead on input line 143.
+
+
+Overfull \hbox (2.09944pt too wide) in paragraph at lines 169--170
+ [][] 
+ []
+
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `newtxtt' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+[29] [30] [31]
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/b/it' will be
+(Font)              scaled to size 12.0pt on input line 300.
+ [32]
+Overfull \hbox (32.12457pt too wide) in paragraph at lines 370--371
+ [][] 
+ []
+
+[33]
+Overfull \hbox (10.24878pt too wide) in paragraph at lines 442--444
+ [][] 
+ []
+
+[34]
+
+LaTeX Warning: Reference `sec:entfernen_unvollständiger_artikel' on page 35 un
+defined on input line 453.
+
+
+LaTeX Warning: Reference `sec:entfernen_unvollständiger_artikel' on page 35 un
+defined on input line 454.
+
+[35] [36] [37] [38]) (./01_kapitel/05_auswahl_des_modellansatzes.tex [39]
+chapter 5.
+Package biblatex Info: Reference segment=6 on input line 1.
+Package biblatex Info: Setting label 'refsegment:06' on input line 1.
+
+LaTeX Warning: Reference `sec:validierungsansätze' on page 40 undefined on inp
+ut line 30.
+
+[40
+
+] [41]
+
+LaTeX Warning: Reference `sec:sentence_transformer' on page 42 undefined on inp
+ut line 96.
+
+[42] [43] [44]
+Underfull \hbox (badness 10000) in paragraph at lines 169--169
+[]|\TU/TeXGyreTermesX(0)/m/n/12 Embedding-Modell
+ []
+
+[45]) (./01_kapitel/06_konzeption_des_empfehlungssystems.tex [46]
+chapter 6.
+Package biblatex Info: Reference segment=7 on input line 1.
+Package biblatex Info: Setting label 'refsegment:07' on input line 1.
+[47
+
+]
+
+LaTeX Warning: Reference `fig:makroprofil' on page 48 undefined on input line 3
+0.
+
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
+(Font)              scaled to size 6.1pt on input line 102.
+
+Overfull \hbox (37.36581pt too wide) in paragraph at lines 126--127
+ [][] 
+ []
+
+[48] [49]
+Overfull \hbox (38.47517pt too wide) in paragraph at lines 207--209
+ [][] 
+ []
+
+[50]
+Overfull \vbox (42.48071pt too high) has occurred while \output is active []
+
+
+[51]
+
+LaTeX Font Warning: Font shape `TU/newtxtt/b/n' undefined
+(Font)              using `TU/newtxtt/m/n' instead on input line 250.
+
+[52] [53]
+Underfull \hbox (badness 1297) in paragraph at lines 434--434
+ [][]\TU/TeXGyreTermesX(0)/b/n/12 5. Test
+ []
+
+[54]
+Overfull \vbox (13.05121pt too high) has occurred while \output is active []
+
+
+[55]) (./01_kapitel/07_technische_umsetzung.tex [56]
+chapter 7.
+Package biblatex Info: Reference segment=8 on input line 1.
+Package biblatex Info: Setting label 'refsegment:08' on input line 1.
+
+LaTeX Warning: Reference `sec:sec:anfrage_kandidat_paar_vergleichsmerkmale_und_
+merkmalsvektoren' on page 57 undefined on input line 14.
+
+[57
+
+]
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/b/n' will be
+(Font)              scaled to size 17.28pt on input line 143.
+ [58] [59] [60] [61] [62]
+Overfull \hbox (29.68488pt too wide) in paragraph at lines 329--331
+\TU/TeXGyreTermesX(0)/m/n/12 Nach der Er-stel-lung der Merk-mals-ma-tri-zen, La-
+bel-vek-to-ren und Ran-king-grup-pen wird das LambdaMART-
+ []
+
+[63]
+
+LaTeX Warning: Reference `sec:pairwise_prinzip' on page 64 undefined on input l
+ine 352.
+
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 10.0pt on input line 418.
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 7.3pt on input line 418.
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 5.5pt on input line 418.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 10.0pt on input line 418.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 7.3pt on input line 418.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 5.5pt on input line 418.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 10.0pt on input line 418.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 7.3pt on input line 418.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 5.5pt on input line 418.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 10.0pt on input line 418.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 7.3pt on input line 418.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 5.5pt on input line 418.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 10.0pt on input line 418.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 7.3pt on input line 418.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 5.5pt on input line 418.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 10.0pt on input line 418.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 7.3pt on input line 418.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 5.5pt on input line 418.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 10.0pt on input line 418.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 7.3pt on input line 418.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 5.5pt on input line 418.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 10.0pt on input line 418.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 7.3pt on input line 418.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 5.5pt on input line 418.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 10.0pt on input line 418.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 7.3pt on input line 418.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 5.5pt on input line 418.
+
+Underfull \hbox (badness 10000) in paragraph at lines 464--464
+[][]|\TU/TeXGyreTermesX(0)/m/n/10.95 Aus-gangs-da-ten und Ent-ste-hung der Fehl-
+plat-zie-run-gen in-ner-halb ei-ner Motor-
+ []
+
+[64]
+Overfull \vbox (0.91457pt too high) has occurred while \output is active []
+
+
+[65]
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 17.28pt on input line 585.
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 12.5pt on input line 585.
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 9.4pt on input line 585.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 17.28pt on input line 585.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 12.5pt on input line 585.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 9.4pt on input line 585.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 17.28pt on input line 585.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 12.5pt on input line 585.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 9.4pt on input line 585.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 17.28pt on input line 585.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 12.5pt on input line 585.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 9.4pt on input line 585.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 17.28pt on input line 585.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 12.5pt on input line 585.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 9.4pt on input line 585.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 17.28pt on input line 585.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 12.5pt on input line 585.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 9.4pt on input line 585.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 17.28pt on input line 585.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 12.5pt on input line 585.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 9.4pt on input line 585.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 17.28pt on input line 585.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 12.5pt on input line 585.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 9.4pt on input line 585.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 17.28pt on input line 585.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 12.5pt on input line 585.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 9.4pt on input line 585.
+
+
+LaTeX Warning: Reference `fig:xgbranker_ausgangsdaten_fehlplatzierung' on page 
+66 undefined on input line 634.
+
+
+LaTeX Warning: Reference `fig:xgbranker_ausgangsdaten_fehlplatzierung' on page 
+66 undefined on input line 634.
+
+[66] [67] [68] [69] [70] [71]) (./01_kapitel/08_modell_anwendung.tex [72]
+chapter 8.
+Package biblatex Info: Reference segment=9 on input line 1.
+Package biblatex Info: Setting label 'refsegment:09' on input line 1.
+[73
+
+] [74]
+Underfull \hbox (badness 10000) in paragraph at lines 103--104
+[]|\TU/TeXGyreTermesX(0)/m/n/12 L1-Regularisierung auf 0,1 und L2-
+ []
+
+[75] [76] [77]) (./01_kapitel/09_diskussion.tex [78]
+chapter 9.
+Package biblatex Info: Reference segment=10 on input line 3.
+Package biblatex Info: Setting label 'refsegment:010' on input line 3.
+[79
+
+]
+chapter 10.
+Package biblatex Info: Reference segment=11 on input line 20.
+Package biblatex Info: Setting label 'refsegment:011' on input line 20.
+[80
+
+] [81] [82]) (./01_kapitel/10_fazit_und_ausblick.tex [83]
+chapter 11.
+Package biblatex Info: Reference segment=12 on input line 2.
+Package biblatex Info: Setting label 'refsegment:012' on input line 2.
+) [84
+
+]
+Package biblatex Info: Reference segment=13 on input line 100.
+Package biblatex Info: Setting label 'refsegment:013' on input line 100.
+Package tocbasic Info: character protrusion at lof deactivated on input line 10
+0.
+ (./Bachelorarbeit.lof
+Package cleveref Info: loaded `ngerman' language definitions on input line 1.
+Package cleveref Info: loaded `ngerman' language definitions on input line 2.
+ [85
+
+] [86]
+Overfull \hbox (24.38264pt too wide) in paragraph at lines 34--34
+ [][] []\TU/TeXGyreTermesX(0)/m/n/12 Bil-dung ei-nes Ma-kro-pro-fils am Bei-spie
+l des über-ge-ord-ne-ten Motor-Makros M1_F1_V1. 
+ []
+
+[87]
+
+LaTeX Warning: Reference `fig:xgbranker_ausgangsdaten_fehlplatzierung' on page 
+88 undefined on input line 42.
+
+
+Overfull \hbox (2.17282pt too wide) in paragraph at lines 42--42
+ [][] []\TU/TeXGyreTermesX(0)/m/n/12 Kor-rek-tur der in Ab-bil-dung [] er-kann-t
+en Fehl-plat-zie-run-gen. Das Lern-ziel \TU/newtxtt/b/n/12 rank:nd- 
+ []
+
+)
+\tf@lof=\write9
+
+\openout9 = Bachelorarbeit.lof
+ [88]
+Package biblatex Info: Reference segment=14 on input line 101.
+Package biblatex Info: Setting label 'refsegment:014' on input line 101.
+Package tocbasic Info: character protrusion at lot deactivated on input line 10
+1.
+ (./Bachelorarbeit.lot
+Package cleveref Info: loaded `ngerman' language definitions on input line 1.
+Package cleveref Info: loaded `ngerman' language definitions on input line 2.
+)
+\tf@lot=\write10
+
+\openout10 = Bachelorarbeit.lot
+ [89
+
+]
+chapter without number
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/it' will be
+(Font)              scaled to size 10.0pt on input line 104.
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/sc' will be
+(Font)              scaled to size 10.0pt on input line 104.
+[90
+
+] [91] (./Bachelorarbeit.ind)
+
+Package caption Warning: Unused \captionsetup[lstlisting] on input line 72.
+See the caption package documentation for explanation.
+
+[92] (./Bachelorarbeit.aux
+Package cleveref Info: loaded `ngerman' language definitions on input line 12.
+Package cleveref Info: loaded `ngerman' language definitions on input line 13.
+)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2020/03/25>
+ ***********
+
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+
+LaTeX Warning: There were undefined references.
+
+Package logreq Info: Writing requests to 'Bachelorarbeit.run.xml'.
+
+\openout1 = Bachelorarbeit.run.xml
+)
+
+Here is how much of LuaTeX's memory you used:
+ 60322 strings out of 476081
+ 244172,2373549 words of node,token memory allocated
+ 45590 words of node memory still in use:
+   8 hlist, 2 vlist, 2 rule, 1 local_par, 5 glue, 7701 kern, 1 penalty, 3 glyph,
+ 2107 attribute, 102 glue_spec, 1055 attribute_list, 2 write, 1 pdf_action nodes
+
+   avail lists: 1:13,2:5407,3:4529,4:314,5:720,6:285,7:14039,8:54,9:2149,10:35,1
+1:1261,12:1
+ 80659 multiletter control sequences out of 65536+600000
+ 470 fonts using 37596079 bytes
+ 110i,20n,115p,11311b,3435s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/alstetter/AppData/Local/Programs/MiKTeX/fonts/opentype/public/newtx/Te
+XGyreTermesX-Regular.otf><c:/users/alstetter/appdata/local/programs/miktex/fonts
+/opentype/public/lm/lmsans10-bold.otf><C:/Users/alstetter/AppData/Local/Programs
+/MiKTeX/fonts/opentype/public/newtx/TeXGyreTermesX-BoldItalic.otf><C:/Users/alst
+etter/AppData/Local/Programs/MiKTeX/fonts/opentype/public/newtx/TeXGyreTermesX-I
+talic.otf>{C:/Users/alstetter/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/newt
+x/ntx-ot1-tlf.enc}<C:/Users/alstetter/AppData/Local/Programs/MiKTeX/fonts/openty
+pe/public/newtx/TeXGyreTermesX-Bold.otf><C:/Users/alstetter/AppData/Local/Progra
+ms/MiKTeX/fonts/opentype/public/newtx/TeXGyreTermesX-Regular.otf><c:/users/alste
+tter/appdata/local/programs/miktex/fonts/opentype/public/lm/lmsans12-regular.otf
+><c:/users/alstetter/appdata/local/programs/miktex/fonts/opentype/public/lm/lmsa
+ns17-regular.otf><c:/users/alstetter/appdata/local/programs/miktex/fonts/opentyp
+e/public/lm/lmroman7-regular.otf><c:/users/alstetter/appdata/local/programs/mikt
+ex/fonts/opentype/public/lm/lmroman10-regular.otf><c:/users/alstetter/appdata/lo
+cal/programs/miktex/fonts/opentype/public/lm/lmroman17-regular.otf><c:/users/als
+tetter/appdata/local/programs/miktex/fonts/opentype/public/lm/lmroman12-regular.
+otf><C:/Users/alstetter/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/N
+ewTXMI.pfb><C:/Users/alstetter/AppData/Local/Programs/MiKTeX/fonts/type1/public/
+newtx/NewTXMI7.pfb><C:/Users/alstetter/AppData/Local/Programs/MiKTeX/fonts/type1
+/public/newtx/txexs.pfb><C:/Users/alstetter/AppData/Local/Programs/MiKTeX/fonts/
+type1/public/newtx/txmiaX.pfb><C:/Users/alstetter/AppData/Local/Programs/MiKTeX/
+fonts/type1/public/newtx/txsym.pfb><C:/Users/alstetter/AppData/Local/Programs/Mi
+KTeX/fonts/type1/public/newtx/txsys.pfb><C:/Users/alstetter/AppData/Local/Progra
+ms/MiKTeX/fonts/type1/public/newtx/ztmb.pfb><C:/Users/alstetter/AppData/Local/Pr
+ograms/MiKTeX/fonts/type1/public/newtx/ztmr.pfb>
+Output written on Bachelorarbeit.pdf (96 pages, 731499 bytes).
+
+PDF statistics: 1569 PDF objects out of 1728 (max. 8388607)
+ 326 named destinations out of 1000 (max. 1048576)
+ 848 words of extra memory for PDF output out of 10000 (max. 100000000)
+
