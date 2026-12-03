@@ -1,213 +1,418 @@
-\chapter{Anwendung des Modells}
-\label{chap:anwendung_des_modells}
+\chapter{Evaluation des Empfehlungssystems} 
+\label{chap:evaluation_des_empfehlungssystems} 
 
-% Merkmalsmatrix mit Labelvektoren des aktuellen Datenbestandes einfügen 1300 x 375 = 487.500 Zeilen für alle Anfrage-Kandidat-Paare
-% Konfigurationen des Modells, der Hyperparmeteroptimierung sowie die Ergebnisse der Versuche werden in diesem Kapitel dargestellt.
-% Die eigentliche Konfiguration der bisherigen Arbeit auf die vorhandenden Daten und dem Anwendungsfall wird in diesem Kapitel beschrieben.
-% mit begründung
-\section{Evaluierungskonzept}
+In Kapitel~\ref{chap:technische_umsetzung} wurde mit Artefakt A4 die technische Umsetzung des Empfehlungssystems beschrieben. In diesem Kapitel werden die Ergebnisse des Trainings-, Validierungs- und Testprozesses untersucht.
+Zunächst wird bewertet, wie gut der \texttt{XGBRanker} die Zusammenhänge zwischen den Vergleichsmerkmalen und den Kandidatenrelevanzen erlernt. Anschließend wird untersucht, welchen Einfluss die verwendeten Hyperparameter auf die Modellleistung besitzen. 
+Die Ergebnisse der Validation und des Tests zeigen danach, wie gut das Modell die erlernten Zusammenhänge auf bisher unbekannte Anfragen übertragen kann. 
+Die Bewertung erfolgt anhand der in Abschnitt~\ref{sec:validierungsansätze} erläuterten Metriken Recall@1, Recall@10, MRR und nDCG@10
 
-Recall@k
-MRR
-nDCG
 
-\section{Versuchsaufbau}
+\section{Evaluationsgrundlage} 
+\label{sec:evaluationsgrundlage} 
 
-\section{Versuchsergebnisse}
+Die Evaluation wird anhand einer Experimentserie durchgeführt. Diese bildet die Grundlage für die Analyse und Bewertung der Ergebnisse in diesem Kapitel. 
+Innerhalb der Experimentserie wurden zwei aufeinander aufbauende Grid Searches durchgeführt. Die erste Grid Search umfasst 162 Modellkonfigurationen. 
+Darauf aufbauend erweitert die zweite Grid Search die untersuchten Hyperparameterbereiche auf 1.600 Modellkonfigurationen.
 
-A01-A09
+Die Validierungsergebnisse der ersten Grid Search dienen der Untersuchung eines begrenzten Hyperparameterbereichs. Dabei werden die Bereiche erkannt, in denen eine weitere Untersuchung erforderlich ist. 
+Mit der zweiten Grid Search werden die identifizierten Hyperparameterbereiche der ersten Grid Search weiter untersucht. 
 
-Um verschiedene Modellkonfigurationen zu vergleichen, wurde die aktuelle Versuchsserie A01 bis A09 durchgeführt. 
-Dabei wurden unterschiedliche Strategien, Profilbreiten und Regularisierungsparameter getestet. Ziel davon ist es, die Einflüsse einzelner Parameter auf die Modellleistung zu analysieren, \parencite{LTR_Configuration_Test_Series}.
+Diese Ergebnisse Beruhen auf den in Kapitel\ref{chap:datenaufbereitung_und_datensplit} beschriebenen Trainings-, Validierungs- und Testdatensätzen sowie den in Kapitel\ref{chap:technische_umsetzung} erläuterten Modellkonfigurationen und Hyperparametern.
 
-\subsection{Untersuchte Konfigurationsparameter}
+\section{Trainings- und Generalisierungsverhalten} 
+\label{sec:trainings_und_generalisierungsverhalten} 
 
-Die verschiedenen Varianten der Konfiguration haben unterschiedliche Auswirkungen auf die Trainingslabels, die Kandidatenprofile sowie die Modellregularisierung. 
-Die untersuchten Konfigurationsparameter werden in Tabelle \ref{tab:konfigurationsparameter} erläutert.
+Um das Trainings- und Generalisierungsverhalten des Modells zu bewerten, werden dem Modell zunächst die eigenen Trainingsanfragen übergeben. Dadurch wird überprüft, 
+wie gut der \texttt{XGBRanker} die während des Trainings erlernten Zusammenhänge auf die bekannten Anfrage-Kandidat-Paare anwenden kann. Die Bewertung erfolgt anhand von Recall@1, Recall@10, MRR und nDCG@10. 
+Die beste Modellkonfiguration des Grid Searches erreicht auf den Trainingsdaten einen Recall@1 von 0,998, einen Recall@10 von 1,000, einen MRR von 0,999 und ein nDCG@10 von 0,946. 
+Damit bildet der \texttt{XGBRanker} die Kandidatenrelevanzen der 1.223 ausgewerteten Trainingsanfragen nahezu vollständig ab. 
+
+Im nächsten Schritt werden dem Modell die Validierungsanfragen übergeben, um die Generalisierungsfähigkeit auf unbekannte Daten zu bewerten. 
+Bei den 88 Validierungsanfragen sinkt der Recall@1 auf 0,352 und der Recall@10 auf 0,648. Der MRR beträgt 0,446, das nDCG@10 0,643 und der Validierungsscore 0,530. 
+Die erlernten Zusammenhänge können somit auf unbekannte Anfragen übertragen werden, erreichen dort jedoch deutlich niedrigere Ergebnisse als auf den Trainingsanfragen. 
+Der Unterschied zwischen Trainings- und Validierungsergebnis weist auf eine starke Anpassung an die Trainingsdaten hin. 
+
+Dies steht im Zusammenhang mit der in Kapitel\ref{chap:datenaufbereitung_und_datensplit} beschriebenen ungleichen Verteilung der Artikel auf die Makros. 
+Insbesondere Makroprofile mit nur einem oder wenigen zugeordneten Trainingsartikeln bilden nur einen kleinen Ausschnitt der möglichen technischen Eigenschaften ab. 
+Weicht eine Validierungsanfrage von diesem Ausschnitt ab, können die erlernten Entscheidungsregeln das Zielmakro nicht zuverlässig erkennen. 
+
+Ein weiterer Grund liegt in der hohen technischen Ähnlichkeit der Makros innerhalb derselben Makro-Familie. Mehrere Makro-Varianten können bei Hersteller, Spannung, Strom, Leistung und technischen Hinweisen ähnliche Vergleichsmerkmale besitzen. 
+In diesen Fällen erkennt das Modell häufig die richtige Makro-Familie, verwechselt jedoch das Zielmakro mit einer technisch ähnlichen Variante. 
+Zur Untersuchung dieser Verwechslungen wird ergänzend der Family-Recall@1 betrachtet. Diese Metrik bewertet, ob auf Rang 1 ein Makro aus der korrekten Makro-Familie steht, unabhängig davon, ob die exakte Makro-Variante vorhergesagt wird. 
+Der Family-Recall@1 beträgt auf den Validierungsdaten 0,852. Damit wird bei 75 der 88 Validierungsanfragen die korrekte Makro-Familie auf Rang 1 erkannt. 
+
+Die häufigste Fehlplatzierung entsteht damit nicht zwischen vollständig unterschiedlichen Makro-Klassen, sondern zwischen ähnlichen Makro-Varianten derselben Makro-Familie. 
+Die vorhandenen Vergleichsmerkmale reichen aus, um die übergeordnete technische Zugehörigkeit der Makro-Familien zu bestimmen. 
+Für die eindeutige Unterscheidung der einzelnen Makro-Varianten besitzen sie jedoch noch nicht in allen Fällen eine ausreichende Trennschärfe. 
+
+Die Trainingswerte bestätigen damit, dass die in Kapitel\ref{chap:technische_umsetzung} implementierten Vergleichsmerkmale, Kandidatenrelevanzen und Rankinggruppen vom Modell verarbeitet werden können. 
+Die Validierungswerte zeigen dagegen, dass die Übertragung auf unbekannte Anfragen durch die geringe Trainingsabdeckung einzelner Makros und die hohe Ähnlichkeit innerhalb der Makro-Familien begrenzt wird. 
+Eine weitere Anpassung der Modellkonfiguration an die Trainingsdaten allein kann diese Verwechslungen nicht beheben. 
+Erforderlich sind insbesondere zusätzliche trennende technische Eigenschaften und eine breitere Trainingsgrundlage für gering unterstützte Makroprofile.
+
+\section{Ergebnisse der Hyperparameteroptimierung} 
+\label{sec:ergebnisse_der_hyperparameteroptimierung} 
+
+Wie in Abschnitt\ref{sec:evaluationsgrundlage} beschrieben, erfolgt die Hyperparameteroptimierung durch zwei aufeinander aufbauende Grid Searches mit 162 und 1.600 Modellkonfigurationen. 
+Die erste Grid Search untersucht zunächst grob abgestufte Hyperparameterbereiche. Die zweite Grid Search erweitert und verdichtet die Bereiche, in denen die erste Grid Search die höchsten Validierungsergebnisse erzielt.
+
+\subsection{Auswertung der Hyperparameterbereiche} 
+\label{sec:auswertung_der_hyperparameterbereiche} 
+
+Tabelle\ref{tab:hyperparameterbereiche} stellt die untersuchten Hyperparameterbereiche gegenüber. 
 
 \begin{table}[H] 
     \centering 
-    \caption{Untersuchte Konfigurationsparameter} 
-    \label{tab:konfigurationsparameter} 
-    \begin{tabularx}{\textwidth}{p{4cm}X} 
-        \toprule \textbf{Parameter} & \textbf{Bedeutung} \\ 
-        Same-Family-Gewicht &  Negative Kandidaten aus derselben Makrofamilie werden innerhalb der Verlustfunktion unterschiedlich gewichtet. Dadurch kann die Variantenauflösung stärker betont werden. \\ 
-        Profilbreite & Begrenzt die Anzahl der gespeicherten Profilwerte innerhalb eines Kandidatenprofils. Kleinere Profilbreiten erzeugen eine kompaktere Kandidatenrepräsentation. \\ 
-        L1-Regularisierung ($\alpha$) & Bestraft große Modellgewichte und reduziert die Modellkomplexität. Dadurch werden irrelevante Merkmale stärker unterdrückt. \\ 
-        L2-Regularisierung ($\lambda$) & Stabilisiert die Gewichtung der einzelnen Merkmale und reduziert die Gefahr einer Überanpassung an einzelne Trainingsbeispiele. \\ 
-        Min. Split Gain & Definiert den minimal notwendigen Informationsgewinn, um eine Baumaufteilung im LightGBM-Modell zu ermöglichen. Höhere Werte führen dadurch zu konservativeren Entscheidungsbäumen. \\ 
-        \bottomrule 
-    \end{tabularx} 
+    \caption{Untersuchte Hyperparameterbereiche} 
+    \label{tab:hyperparameterbereiche} 
+    \begin{tabular}{lll} 
+        \hline \textbf{Hyperparameter} & \textbf{Erste Grid Search} & \textbf{Zweite Grid Search} \\ 
+        \hline 
+        \texttt{max\_depth} & 3, 5, 7 & 6, 7, 8, 9 \\ 
+        \texttt{learning\_rate} & 0,02; 0,03; 0,05 & 0,04; 0,05; 0,06; 0,08 \\ 
+        \texttt{min\_child\_weight} & 1, 3, 5 & 2, 4, 5, 7, 10 \\ 
+        \texttt{colsample\_bytree} & 0,8; 1,0 & 0,6; 0,7; 0,8; 0,9 \\ 
+        \texttt{reg\_lambda} & 0,2; 1,0; 2,0 & 0,0; 0,1; 0,2; 0,5; 1,5 \\ 
+        \hline 
+    \end{tabular} 
 \end{table} 
 
-Bei der L1-Regularisierung wird die Summe der Absolutwerte der Modellgewichte bestraft:
-\begin{align}
-  \lambda_1 \sum_j |w_j|.
-\end{align}
+Die Bereiche des zweiten Grid-Search ergeben sich wie folgt: 
+Liegt das beste Ergebnis am Rand eines untersuchten Bereichs, wird dieser Bereich erweitert. 
+Zusätzliche Zwischenwerte dienen der genaueren Eingrenzung geeigneter Hyperparameter. 
+Für jede vollständige Modellkonfiguration wird der in Abschnitt\ref{sec:validierungsprozess} beschriebene Validierungsscore berechnet. 
+Da jeder Hyperparameter mit den übrigen Hyperparametern kombiniert wird, entstehen für einen Hyperparameter mehrere Ausprägungen. 
+Diese Ausprägungen werden im weiteren Verlauf als Hyperparameterausprägungen bezeichnet. Eine Hyperparameterausprägung ist somit eine Modellkonfiguration die einem Hyperparameter zugeordnet werden kann.
+Daraus ergibt sich eine 1 zu n Beziehung zwischen Hyperparmeter und Hyperparameterausprägung, sodass sich für jeden Hyperparameter mehrere Validierungsscores ergeben, die ausgewertet werden können. 
+Zur Auswertung dieser Validierungsscores werden folgende Werte verwendet: 
 
-Dadurch werden einzelne Gewichte auf null gesetzt. 
-Die L2-Regularisierung bestraft dagegen die Summe der quadrierten Gewichte:
-\begin{align}
-  \lambda_2 \sum_j w_j^2.
-\end{align}
+\begin{itemize} 
+    \item Der \textit{Validierungsscore einer Modellkonfiguration} bewertet eine vollständige Kombination aller Hyperparameter. 
+    \item Der \textit{Mittelwert} beschreibt den durchschnittlichen Validierungsscore eines Hyperparameters. 
+    \item Der \textit{Median} gibt genau den mittlern Wert an, an dem sich die sortieren Validierungsscores eines Hyperparameters trennen. Die eine Hälfte der Validierungsscores liegt auf oder über diesem Wert und die andere Hälfte darunter.
+    \item Das \textit{Maximum} zeigt den höchsten Validierungsscore, der mit einem Hyperparameter erreicht wird. 
+    \item Das \textit{Minimum} zeigt das niedrigste Ergebnis eines Hyperparameters. 
+    \item Die \textit{Standardabweichung} beschreibt, wie stark der Validierungsscore eines Hyperparameters um seinen Mittelwert bei Veränderung der restlichen Hyperparameter schwankt. 
+\end{itemize} 
 
-Dadurch werden besonders große Gewichte begrenzt. Bei LightGBM beziehen sich diese Regularisierungsstrafen hauptsächlich auf die Ausgabewerte der Baumblätter.
+Mittelwert, Median und Standardabweichung zeigen damit, wie stabil eine Hyperparameterausprägung über unterschiedliche Modellkonfigurationen hinweg ist.
+Das Maximum zeigt dagegen das beste Ergebnis, das mit einem Hyperparameter und dessen Hyperparameterausprägungen erreicht wird.
 
-A02 bis A07 wurden so gewählt, dass immer nur ein Parameter gezielt verändert wurde. Dadurch lassen sich die Auswirkungen der einzelnen Konfigurationsparameter isoliert untersuchen.
-Bei A08 und A09 werden mehrere Parameter (L1 und L2) gleichzeitig verändert, da diese bei LightGBM konzeptionell denselben Hebel darstellen (Bestrafung der Blattgewichte). 
-Um eine stärkere Regularisierung zu erzielen, ist es in der Praxis sinnvoll, beide gemeinsam hochzudrehen, nicht nur einen isoliert.
-Bei A09 kommt zusätzlich ein positiver Wert für \texttt{min\_split\_gain} zum Einsatz, um dadurch einen noch größeren Einfluss auf eine stärkere Regularisierung zu erzielen, \parencite{LTR_Configuration_Test_Series}.
-
-\subsection{Referenzkonfiguration A01}
-
-A01 dient als Referenzkonfiguration und bildet die Basis für die Vergleichsexperimente. Sie enthält die Standardwerte für alle untersuchten Konfigurationsparameter.
-Alle weiteren Konfigurationen A02 bis A09 werden gegenüber dieser bewertet.
-
-Die Referenzparameter sind in Tabelle \ref{tab:a01_referenz} zusammengefasst.
+Tabelle\ref{tab:hyperparameterergebnisse} stellt die Ergebnisse der zweiten Grid Search zusammengefasst dar. 
 
 \begin{table}[H] 
     \centering 
-    \caption{Referenzkonfiguration A01} 
-    \label{tab:a01_referenz} 
-    \begin{tabular}{ll} 
-        \toprule 
-        \textbf{Parameter} & \textbf{Wert} \\ 
-        \midrule 
-        Exaktes Targettraining & Ja \\ 
-        Same-Family-Gewicht & 5,0 \\ 
-        Profilbreite & 16 \\ 
-        L1-Regularisierung ($\alpha$) & 0,05 \\ 
-        L2-Regularisierung ($\lambda$) & 0,2 \\ 
-        Min. Split Gain & 0,0 \\ 
-        \bottomrule 
-    \end{tabular} 
-\end{table}
-
-Ausgehend von dieser Basis werden die Varianten der Konfigurationen A02 bis A09 verändert.
-Tabelle \ref{tab:konfigurationsabweichungen} zeigt die gegenüber A01 vorgenommenen Veränderungen. 
-
-\begin{table}[H] 
-    \centering 
-    \caption{Abweichungen der Konfigurationen gegenüber der Referenz A01} 
-    \label{tab:konfigurationsabweichungen} 
-    \begin{tabular}{lp{8cm}} 
-        \toprule 
-        \textbf{Konfiguration} & \textbf{Änderung gegenüber A01} \\ 
-        \midrule 
-        A02 & Same-Family-Gewicht von 5,0 auf 2,0 reduziert \\ 
-        A03 & Same-Family-Gewicht von 5,0 auf 8,0 erhöht \\ 
-        A04 & Same-Family-Gewicht von 5,0 auf 12,0 erhöht \\ 
-        A05 & Hierarchische Relevanzlabels statt ausschließlich exakter Ziel-Makros \\ 
-        A06 & Profilbreite von 16 auf 12 reduziert \\ 
-        A07 & Profilbreite von 16 auf 8 reduziert \\ 
-        A08 & L1-Regularisierung auf 0,1 und L2-Regularisierung auf 0,5 erhöht \\ 
-        A09 & L1-Regularisierung auf 0,5, L2-Regularisierung auf 1,0 und \texttt{min\_split\_gain} auf 0,01 erhöht \\ 
-        \bottomrule 
-    \end{tabular} 
-\end{table}
-
-Dadurch lässt sich der Einfluss der jeweiligen Parameteränderung der entsprechenden Konfiguration zuordnen, \parencite{LTR_Configuration_Test_Series}.
-
-\subsection{Ergebnisse}
-
-Tabelle \ref{tab:konfigurationsvergleich} zeigt die getesteten Modellkonfigurationen und deren Leistung im Vergleich.
-
-\begin{table}[H] 
-    \centering 
-    \caption{Ergebnisse der A01--A09-Konfigurationen auf dem Testdatensatz} 
-    \label{tab:konfigurationsvergleich} 
     \small 
-    \begin{tabular}{lcccc} 
-        \toprule 
-        \textbf{Konfiguration} & \textbf{Recall@1} & \textbf{Recall@3} & \textbf{Recall@10} & \textbf{MRR} \\ 
-        \midrule 
-        A01 Referenz & 0,3241 & 0,4822 & 0,6798 & 0,4418 \\ 
-        A02 Gewicht 2 & 0,3162 & 0,4862 & 0,6680 & 0,4399 \\ 
-        A03 Gewicht 8 & 0,3241 & 0,4743 & 0,6838 & 0,4397 \\ 
-        A04 Gewicht 12 & 0,2925 & 0,4783 & 0,6759 & 0,4195 \\ 
-        A05 Hierarchisch & 0,3162 & 0,4783 & 0,6719 & 0,4328 \\ 
-        A06 Profilbreite 12 & 0,3162 & 0,4862 & 0,6877 & 0,4374 \\ 
-        A07 Profilbreite 8 & 0,3241 & 0,4862 & 0,6719 & 0,4439 \\ 
-        A08 Regularisierung mittel & \textbf{0,3478} & 0,4783 & 0,6798 & \textbf{0,4534} \\ 
-        A09 Regularisierung stark & 0,3399 & 0,4783 & \textbf{0,6917} & 0,4505 \\ 
-        \bottomrule 
+    \caption{Ergebnisse der zweiten Grid-Search} \label{tab:hyperparameterergebnisse} 
+    \begin{tabular}{lrrrrrr} 
+        \hline \textbf{Hyperparameter} & \textbf{Wert} & \textbf{Mittel} & \textbf{Median} & \textbf{Maximum} & \textbf{Minimum} & \textbf{Standardabweichung} \\ 
+        \hline \texttt{max\_depth} & 6 & 0,494 & 0,497 & 0,529 & 0,437 & 0,015 \\ & 7 & 0,497 & 0,498 & 0,527 & 0,443 & 0,013 \\ & 8 & 0,496 & 0,497 & 0,530 & 0,436 & 0,016 \\ & 9 & 0,493 & 0,498 & 0,525 & 0,424 & 0,018 \\ 
+        \hline \texttt{learning\_rate} & 0,04 & 0,488 & 0,495 & 0,523 & 0,424 & 0,021 \\ & 0,05 & 0,495 & 0,498 & 0,521 & 0,438 & 0,014 \\ & 0,06 & 0,497 & 0,498 & 0,529 & 0,444 & 0,013 \\ & 0,08 & 0,499 & 0,499 & 0,530 & 0,470 & 0,010 \\ 
+        \hline \texttt{min\_child\_weight} & 2 & 0,489 & 0,494 & 0,523 & 0,424 & 0,017 \\ & 4 & 0,494 & 0,497 & 0,522 & 0,436 & 0,014 \\ & 5 & 0,495 & 0,498 & 0,526 & 0,433 & 0,015 \\ & 7 & 0,498 & 0,500 & 0,530 & 0,433 & 0,015 \\ & 10 & 0,499 & 0,501 & 0,529 & 0,437 & 0,014 \\ 
+        \hline \texttt{colsample\_bytree} & 0,6 & 0,496 & 0,499 & 0,524 & 0,438 & 0,013 \\ & 0,7 & 0,494 & 0,498 & 0,530 & 0,433 & 0,017 \\ & 0,8 & 0,497 & 0,499 & 0,526 & 0,435 & 0,016 \\ & 0,9 & 0,493 & 0,495 & 0,527 & 0,424 & 0,016 \\ 
+        \hline \texttt{reg\_lambda} & 0,0 & 0,496 & 0,498 & 0,530 & 0,436 & 0,015 \\ & 0,1 & 0,496 & 0,498 & 0,529 & 0,424 & 0,016 \\ & 0,2 & 0,495 & 0,497 & 0,525 & 0,435 & 0,014 \\ & 0,5 & 0,494 & 0,497 & 0,525 & 0,436 & 0,016 \\ & 1,5 & 0,495 & 0,499 & 0,526 & 0,438 & 0,017 \\ 
+        \hline 
     \end{tabular} 
-\end{table}
+\end{table} 
 
 
+Die einzelnen Werte der Tabelle können nicht unabhängig voneinander zu einer neuen Modellkonfiguration zusammengesetzt werden. Der Mittelwert eines Hyperparameters entsteht aus allen Modellkonfigurationen der Hyperparameterausprägungen. 
 
-\section{Analyse}
 
-Stärken
-Schwächen
-Fehlerbilder
+% Weiter hier. Erklären, warum die verschiedenen Werte Min, Max, Mittelwert und Standardabweichung verwendet werden, und warum ein Modell nicht nur anhand eines einzelnen Hyperparameterwertes ausgewählt werden kann.
 
-\subsection{Same-Family-Gewicht}
 
-Mit den Konfigurationen A02 bis A04 wird der Einfluss des Same-Family-Gewichts untersucht. 
-Die Ergebnisse zeigen, dass eine Verringerung des Gewichts auf 2 den Recall@1 auf 31,62\,\% senkt, während eine Erhöhung auf 8 keine Auswirkung zeigt.
-Die Gewichtung auf 12 führt zu einer deutlichen Verschlechterung des Recall@1 auf 29,25\,\%.
+Der höchste Mittelwert von \texttt{max\_depth = 7} wurde daher nicht ausschließlich gemeinsam mit den höchsten Mittelwerten der übrigen Hyperparameter erreicht.
 
-Daraus lässt sich schließen, dass ein zu hohes Same-Family-Gewicht die Lernstabilität negativ beeinflusst.
+Bei \texttt{max\_depth} erreicht der Wert 7 mit 0,497 den höchsten Mittelwert und mit 0,013 die geringste Standardabweichung. Die beste Einzelkonfiguration verwendet jedoch den Wert 8 und erreicht einen Validierungsscore von 0,530. 
+Bei einer Erhöhung auf 9 sinkt der Mittelwert auf 0,493 und die Standardabweichung steigt auf 0,018. Eine weitere Erhöhung der Baumtiefe ist dadurch nicht begründet. 
+Bei der \texttt{learning\_rate} steigen Mittelwert und Median bis zum Wert 0,08 auf jeweils 0,499. Gleichzeitig sinkt die Standardabweichung von 0,021 bei 0,04 auf 0,010. 
+Die Lernrate 0,08 erreicht damit sowohl das höchste Einzelergebnis als auch die stabilsten Ergebnisse des untersuchten Bereichs. 
+Für \texttt{min\_child\_weight} steigen Mittelwert und Median bis zum Wert 10 auf 0,499 beziehungsweise 0,501. Das höchste Einzelergebnis von 0,530 wird bereits mit dem Wert 7 erreicht. 
+Dieser Wert begrenzt Aufteilungen auf Grundlage geringer Trainingsinformationen, ohne die Unterscheidung ähnlicher Makro-Varianten stärker als erforderlich einzuschränken. 
+Bei \texttt{colsample\_bytree} erreicht der Wert 0,8 mit 0,497 den höchsten Mittelwert. Die beste Einzelkonfiguration verwendet dagegen 0,7. 
+Die Standardabweichung von 0,017 zeigt, dass das Ergebnis bei 0,7 stärker von den übrigen Hyperparametern abhängig ist. 
+In der ausgewählten Kombination ermöglicht dieser Wert jedoch den höchsten Validierungsscore. 
+Die Ergebnisse von \texttt{reg\_lambda} unterscheiden sich nur gering. Die Mittelwerte liegen zwischen 0,494 und 0,496. 
+Die beste Einzelkonfiguration verwendet den Wert 0,0. Eine stärkere L2-Regularisierung erzeugt damit innerhalb der untersuchten Bereiche keinen messbaren Vorteil. 
 
-\subsection{Hierarchische Labeldefinition}
-
-A05 untersucht die hierarchische Relevanzdefinition. Makros \parencite{EPLAN-Makros} derselben Familie und desselben Präfixes werden dabei hierarchisch relevant betrachtet.
-Es zeigt sich jedoch keine Verbesserung gegenüber dem exakten Targettraining. Der Recall@1 sinkt von 32,41 \,\% auf 31,62 \,\% und die MRR von 44,18 \,\% auf 43,28 \,\%.
-Die dadurch entstandene reichhaltigere Zieldefinition hat somit keinen positiven Einfluss auf die Modellleistung, \parencite{LTR_Configuration_Test_Series}.
-
-\subsection{Profilbreite}
-
-In den Konfigurationen A06 und A07 werden unterschiedliche Profilbreiten untersucht. Bei A06 beträgt diese zwölf, bei A07 acht.
-Die Erhöhung der Profilbreite führt zu einer Verschlechterung des Recall@1 von 32,41 \,\% auf 31,62 \,\% und der MRR von 44,18 \,\% auf 43,74 \,\%.
-Eine Verringerung der Profilbreite führt zu keiner nennenswerten Veränderung der Modellleistung. 
-Die Ergebnisse zeigen, dass eine verringerte Profilbreite die Modellleistung nicht signifikant verbessert, \parencite{LTR_Configuration_Test_Series}.
-
-\subsection{Regularisierung}
-
-Die deutlichsten Verbesserungen werden durch die Veränderung der Regularisierung erzielt.
-A08 verwendet eine mittlere L1- und L2-Regularisierung (\(\alpha = 0{,}1\), \(\lambda = 0{,}5\)). 
-Dadurch wird mit einem Recall@1 von 0,3478 der höchste Top-1-Wert aller untersuchten Konfigurationen erreicht. Auch der höchste MRR-Wert von 0,4534 wird durch A08 erreicht.
-Mit A09 wird die Regularisierung nochmals deutlich erhöht (\(\alpha = 0{,}5\), \(\lambda = 1{,}0\)). Zusätzlich wird ein positiver Wert für \texttt{min\_split\_gain} gesetzt, um die Stabilität der Baumaufteilung zu erhöhen. 
-Diese Konfiguration erreicht den höchsten Recall@10 von 0,6917 und die zweithöchste MRR von 0,4505.
-
-Die L1/L2-Regularisierung wirkt sich bei LightGBM direkt auf die Blattgewichte aus.
-Sie dämpft diese bei geringer Aussagekraft auf null und unterdrückt dadurch das Rauschen der 2.381 Merkmale bei nur 984 Trainingsbeispielen, ohne das schwache Unterscheidungssignal zwischen Makrofamilien-Varianten zu verlieren.
-Bei A09 wird durch die stärkere Dämpfung auch dieses Signal mit reduziert, was die Top-1-Präzision verringert, dabei aber die Gesamtrangfolge robuster macht, \parencite{LTR_Configuration_Test_Series}.
-
-\subsection{Top-Konfiguration}
-
-Die beste Konfiguration der Studie ist A08, da sie sowohl den höchsten Recall@1 als auch den höchsten MRR erreicht\parencite{LTR_Configuration_Test_Series}.
-
-Die wichtigsten Kennzahlen dieser Variante sind in Tabelle \ref{tab:a08_best} dargestellt. 
-
-\begin{table}[H] 
+Aus der zweiten Grid Search wird die in Tabelle\ref{tab:ausgewaehlte_hyperparameterkonfiguration} dargestellte Modellkonfiguration ausgewählt. 
+\begin{table}[htbp] 
     \centering 
-    \caption{Ergebnisse der besten Konfiguration A08} 
-    \label{tab:a08_best} 
-    \begin{tabular}{lr} 
-        \toprule 
-        \textbf{Kennzahl} & \textbf{Wert} \\ 
-        \midrule Recall@1 & 0,3478 \\ 
-        Family Recall@1 & 0,8735 \\ 
-        Recall@10 & 0,6798 \\ 
-        Family Recall@10 & 0,9368 \\
-        MRR & 0,4534 \\ 
-        Mittlerer Zielrang & 23,96 \\ 
-        90\,\%-Perzentil & 61,6 \\ 
-        Schlechtester Rang & 360 \\ 
-        \bottomrule 
-    \end{tabular} 
-\end{table}
+    \caption{Ausgewählte Hyperparameterkonfiguration} 
+    \label{tab:ausgewaehlte_hyperparameterkonfiguration} 
+    \begin{tabular}{lr} \hline \textbf{Hyperparameter} & \textbf{Wert} \\ 
+        \hline \texttt{max\_depth} & 8 \\ \texttt{learning\_rate} & 0,08 \\ \texttt{min\_child\_weight} & 7 \\ \texttt{colsample\_bytree} & 0,7 \\ \texttt{reg\_lambda} & 0,0 \\ \texttt{max\_bin} & 256 \\ 
+        \hline \end{tabular} 
+    \end{table} 
+    
+    Diese Konfiguration erreicht auf den 88 Validierungsanfragen einen Recall@1 von 0,352 und einen Recall@10 von 0,648. Der MRR beträgt 0,446, das nDCG@10 0,643 und der Validierungsscore 0,530. Die Ergebnisse zeigen, 
+    dass die Unterscheidung ähnlicher Makro-Varianten eine höhere Baumkomplexität und Lernrate erfordert. 
+    Gleichzeitig begrenzen \texttt{min\_child\_weight = 7} und \texttt{colsample\_bytree = 0,7} die Anpassung an einzelne Trainingsinformationen und Vergleichsmerkmale. 
+    Die ausgewählte Konfiguration erreicht damit innerhalb der untersuchten Bereiche den höchsten Validierungsscore. 
+    
+    \subsection{Begrenzung der weiteren Hyperparameteroptimierung} 
+    \label{sec:begrenzung_der_weiteren_hyperparameteroptimierung} Die Erweiterung der Hyperparameterbereiche verbessert den Validierungsscore von 0,521 in der ersten Grid Search auf 0,530 in der zweiten Grid Search. 
+    Die absolute Verbesserung beträgt 0,009. Auf den Testdaten fällt die Veränderung wesentlich geringer aus. 
+    
+    Tabelle\ref{tab:vergleich_grid_searches_test} stellt die Testergebnisse beider Grid Searches gegenüber. 
+    \begin{table}[htbp] 
+        \centering 
+        \caption{Testergebnisse der beiden Grid Searches} 
+        \label{tab:vergleich_grid_searches_test} 
+        \begin{tabular}{lrrr} 
+            \hline \textbf{Metrik} & \textbf{Erste Grid Search} & \textbf{Zweite Grid Search} & \textbf{Differenz} \\ 
+            \hline Recall@1 & 0,2653 & 0,2721 & +0,0068 \\ Recall@10 & 0,5238 & 0,5306 & +0,0068 \\ MRR & 0,3647 & 0,3627 & -0,0019 \\ nDCG@10 & 0,5506 & 0,5478 & -0,0028 \\ Testscore & 0,4366 & 0,4373 & +0,0007 \\ 
+            \hline \end{tabular} 
+        \end{table} 
+        
+        Die zweite Grid Search erhöht Recall@1 und Recall@10 jeweils um 0,0068. Gleichzeitig sinkt der MRR um 0,0019 und das nDCG@10 um 0,0028. Der gemeinsame Testscore steigt dadurch nur um 0,0007. 
+        Die Erweiterung von 162 auf 1.600 Modellkonfigurationen verbessert damit vor allem das Ergebnis der 88 Validierungsanfragen. 
+        Auf den 147 Testanfragen entsteht dagegen keine wesentliche und über alle Metriken einheitliche Verbesserung. Eine weitere Vergrößerung der Hyperparameterbereiche würde die Anpassung an dieselbe Validierungsgrundlage weiter erhöhen, 
+        ohne dass anhand der Testdaten ein zusätzlicher Nutzen zu erwarten ist. Die verbleibenden Fehlplatzierungen entstehen außerdem nicht hauptsächlich durch einen zu kleinen Hyperparameterbereich. 
+        Wie in Abschnitt\ref{sec:trainings_und_generalisierungsverhalten} dargestellt, wird die korrekte Makro-Familie häufig erkannt, während ähnliche Makro-Varianten verwechselt werden. 
+        Diese Fehler stehen vor allem mit der geringen Trainingsabdeckung einzelner Makroprofile und der begrenzten Trennschärfe der vorhandenen Vergleichsmerkmale im Zusammenhang. 
+        Eine weitere Randbetrachtung der Hyperparameter wird deshalb nicht fortgeführt. Eine weitere Verbesserung erfordert vorrangig zusätzliche trennende technische Eigenschaften und eine breitere Trainingsgrundlage für gering unterstützte Makroprofile.
 
-Die Fehleranalyse dieser Konfiguration zeigt, dass 7,9\,\% aller Anfragen einer fachlich falschen Makrofamilie zugeordnet wurden.
-52,6\,\% der Fehlklassifikationen erfolgen innerhalb der korrekten Makrofamilie. 
-Die größte Herausforderung liegt damit weiterhin in der Variantenauflösung technisch ähnlicher Makrofamilien, \parencite{LTR_Configuration_Test_Series}.
+\subsection{Modellkomplexität und Lernverlauf} 
+\label{sec:modellkomplexitaet_und_lernverlauf} 
+
+\subsection{Regularisierung und Merkmalsauswahl} 
+\label{sec:regularisierung_und_merkmalsauswahl} 
+
+\subsection{Auswahl und Stabilität der Modellkonfiguration} 
+\label{sec:auswahl_und_stabilitaet_modellkonfiguration} 
+
+\section{Validierungs- und Testergebnisse} 
+\label{sec:validierungs_und_testergebnisse} 
+
+\subsection{Erreichte Empfehlungsqualität} 
+\label{sec:erreichte_empfehlungsqualitaet}
+
+\subsection{Einfluss der Datengrundlage} 
+\label{sec:einfluss_der_datengrundlage_evaluation} 
+
+\subsection{Analyse der Kandidatenrelevanzen und Fehlplatzierungen} 
+\label{sec:analyse_kandidatenrelevanzen_fehlplatzierungen}
+
+\section{Kritische Bewertung und Beantwortung der Forschungsfrage RQ3} 
+\label{sec:kritische_bewertung_und_rq3} 
+
+\section{Kapitelergebnis} 
+\label{sec:kapitelergebnis_evaluation}
+
+
+
+% \chapter{Anwendung des Modells}
+% \label{chap:anwendung_des_modells}
+
+% % Merkmalsmatrix mit Labelvektoren des aktuellen Datenbestandes einfügen 1300 x 375 = 487.500 Zeilen für alle Anfrage-Kandidat-Paare
+% % Konfigurationen des Modells, der Hyperparmeteroptimierung sowie die Ergebnisse der Versuche werden in diesem Kapitel dargestellt.
+% % Die eigentliche Konfiguration der bisherigen Arbeit auf die vorhandenden Daten und dem Anwendungsfall wird in diesem Kapitel beschrieben.
+% % mit begründung
+% \section{Evaluierungskonzept}
+
+% Recall@k
+% MRR
+% nDCG
+
+% \section{Versuchsaufbau}
+
+% \section{Versuchsergebnisse}
+
+% A01-A09
+
+% Um verschiedene Modellkonfigurationen zu vergleichen, wurde die aktuelle Versuchsserie A01 bis A09 durchgeführt. 
+% Dabei wurden unterschiedliche Strategien, Profilbreiten und Regularisierungsparameter getestet. Ziel davon ist es, die Einflüsse einzelner Parameter auf die Modellleistung zu analysieren, \parencite{LTR_Configuration_Test_Series}.
+
+% \subsection{Untersuchte Konfigurationsparameter}
+
+% Die verschiedenen Varianten der Konfiguration haben unterschiedliche Auswirkungen auf die Trainingslabels, die Kandidatenprofile sowie die Modellregularisierung. 
+% Die untersuchten Konfigurationsparameter werden in Tabelle \ref{tab:konfigurationsparameter} erläutert.
+
+% \begin{table}[H] 
+%     \centering 
+%     \caption{Untersuchte Konfigurationsparameter} 
+%     \label{tab:konfigurationsparameter} 
+%     \begin{tabularx}{\textwidth}{p{4cm}X} 
+%         \toprule \textbf{Parameter} & \textbf{Bedeutung} \\ 
+%         Same-Family-Gewicht &  Negative Kandidaten aus derselben Makrofamilie werden innerhalb der Verlustfunktion unterschiedlich gewichtet. Dadurch kann die Variantenauflösung stärker betont werden. \\ 
+%         Profilbreite & Begrenzt die Anzahl der gespeicherten Profilwerte innerhalb eines Kandidatenprofils. Kleinere Profilbreiten erzeugen eine kompaktere Kandidatenrepräsentation. \\ 
+%         L1-Regularisierung ($\alpha$) & Bestraft große Modellgewichte und reduziert die Modellkomplexität. Dadurch werden irrelevante Merkmale stärker unterdrückt. \\ 
+%         L2-Regularisierung ($\lambda$) & Stabilisiert die Gewichtung der einzelnen Merkmale und reduziert die Gefahr einer Überanpassung an einzelne Trainingsbeispiele. \\ 
+%         Min. Split Gain & Definiert den minimal notwendigen Informationsgewinn, um eine Baumaufteilung im LightGBM-Modell zu ermöglichen. Höhere Werte führen dadurch zu konservativeren Entscheidungsbäumen. \\ 
+%         \bottomrule 
+%     \end{tabularx} 
+% \end{table} 
+
+% Bei der L1-Regularisierung wird die Summe der Absolutwerte der Modellgewichte bestraft:
+% \begin{align}
+%   \lambda_1 \sum_j |w_j|.
+% \end{align}
+
+% Dadurch werden einzelne Gewichte auf null gesetzt. 
+% Die L2-Regularisierung bestraft dagegen die Summe der quadrierten Gewichte:
+% \begin{align}
+%   \lambda_2 \sum_j w_j^2.
+% \end{align}
+
+% Dadurch werden besonders große Gewichte begrenzt. Bei LightGBM beziehen sich diese Regularisierungsstrafen hauptsächlich auf die Ausgabewerte der Baumblätter.
+
+% A02 bis A07 wurden so gewählt, dass immer nur ein Parameter gezielt verändert wurde. Dadurch lassen sich die Auswirkungen der einzelnen Konfigurationsparameter isoliert untersuchen.
+% Bei A08 und A09 werden mehrere Parameter (L1 und L2) gleichzeitig verändert, da diese bei LightGBM konzeptionell denselben Hebel darstellen (Bestrafung der Blattgewichte). 
+% Um eine stärkere Regularisierung zu erzielen, ist es in der Praxis sinnvoll, beide gemeinsam hochzudrehen, nicht nur einen isoliert.
+% Bei A09 kommt zusätzlich ein positiver Wert für \texttt{min\_split\_gain} zum Einsatz, um dadurch einen noch größeren Einfluss auf eine stärkere Regularisierung zu erzielen, \parencite{LTR_Configuration_Test_Series}.
+
+% \subsection{Referenzkonfiguration A01}
+
+% A01 dient als Referenzkonfiguration und bildet die Basis für die Vergleichsexperimente. Sie enthält die Standardwerte für alle untersuchten Konfigurationsparameter.
+% Alle weiteren Konfigurationen A02 bis A09 werden gegenüber dieser bewertet.
+
+% Die Referenzparameter sind in Tabelle \ref{tab:a01_referenz} zusammengefasst.
+
+% \begin{table}[H] 
+%     \centering 
+%     \caption{Referenzkonfiguration A01} 
+%     \label{tab:a01_referenz} 
+%     \begin{tabular}{ll} 
+%         \toprule 
+%         \textbf{Parameter} & \textbf{Wert} \\ 
+%         \midrule 
+%         Exaktes Targettraining & Ja \\ 
+%         Same-Family-Gewicht & 5,0 \\ 
+%         Profilbreite & 16 \\ 
+%         L1-Regularisierung ($\alpha$) & 0,05 \\ 
+%         L2-Regularisierung ($\lambda$) & 0,2 \\ 
+%         Min. Split Gain & 0,0 \\ 
+%         \bottomrule 
+%     \end{tabular} 
+% \end{table}
+
+% Ausgehend von dieser Basis werden die Varianten der Konfigurationen A02 bis A09 verändert.
+% Tabelle \ref{tab:konfigurationsabweichungen} zeigt die gegenüber A01 vorgenommenen Veränderungen. 
+
+% \begin{table}[H] 
+%     \centering 
+%     \caption{Abweichungen der Konfigurationen gegenüber der Referenz A01} 
+%     \label{tab:konfigurationsabweichungen} 
+%     \begin{tabular}{lp{8cm}} 
+%         \toprule 
+%         \textbf{Konfiguration} & \textbf{Änderung gegenüber A01} \\ 
+%         \midrule 
+%         A02 & Same-Family-Gewicht von 5,0 auf 2,0 reduziert \\ 
+%         A03 & Same-Family-Gewicht von 5,0 auf 8,0 erhöht \\ 
+%         A04 & Same-Family-Gewicht von 5,0 auf 12,0 erhöht \\ 
+%         A05 & Hierarchische Relevanzlabels statt ausschließlich exakter Ziel-Makros \\ 
+%         A06 & Profilbreite von 16 auf 12 reduziert \\ 
+%         A07 & Profilbreite von 16 auf 8 reduziert \\ 
+%         A08 & L1-Regularisierung auf 0,1 und L2-Regularisierung auf 0,5 erhöht \\ 
+%         A09 & L1-Regularisierung auf 0,5, L2-Regularisierung auf 1,0 und \texttt{min\_split\_gain} auf 0,01 erhöht \\ 
+%         \bottomrule 
+%     \end{tabular} 
+% \end{table}
+
+% Dadurch lässt sich der Einfluss der jeweiligen Parameteränderung der entsprechenden Konfiguration zuordnen, \parencite{LTR_Configuration_Test_Series}.
+
+% \subsection{Ergebnisse}
+
+% Tabelle \ref{tab:konfigurationsvergleich} zeigt die getesteten Modellkonfigurationen und deren Leistung im Vergleich.
+
+% \begin{table}[H] 
+%     \centering 
+%     \caption{Ergebnisse der A01--A09-Konfigurationen auf dem Testdatensatz} 
+%     \label{tab:konfigurationsvergleich} 
+%     \small 
+%     \begin{tabular}{lcccc} 
+%         \toprule 
+%         \textbf{Konfiguration} & \textbf{Recall@1} & \textbf{Recall@3} & \textbf{Recall@10} & \textbf{MRR} \\ 
+%         \midrule 
+%         A01 Referenz & 0,3241 & 0,4822 & 0,6798 & 0,4418 \\ 
+%         A02 Gewicht 2 & 0,3162 & 0,4862 & 0,6680 & 0,4399 \\ 
+%         A03 Gewicht 8 & 0,3241 & 0,4743 & 0,6838 & 0,4397 \\ 
+%         A04 Gewicht 12 & 0,2925 & 0,4783 & 0,6759 & 0,4195 \\ 
+%         A05 Hierarchisch & 0,3162 & 0,4783 & 0,6719 & 0,4328 \\ 
+%         A06 Profilbreite 12 & 0,3162 & 0,4862 & 0,6877 & 0,4374 \\ 
+%         A07 Profilbreite 8 & 0,3241 & 0,4862 & 0,6719 & 0,4439 \\ 
+%         A08 Regularisierung mittel & \textbf{0,3478} & 0,4783 & 0,6798 & \textbf{0,4534} \\ 
+%         A09 Regularisierung stark & 0,3399 & 0,4783 & \textbf{0,6917} & 0,4505 \\ 
+%         \bottomrule 
+%     \end{tabular} 
+% \end{table}
+
+
+
+% \section{Analyse}
+
+% Stärken
+% Schwächen
+% Fehlerbilder
+
+% \subsection{Same-Family-Gewicht}
+
+% Mit den Konfigurationen A02 bis A04 wird der Einfluss des Same-Family-Gewichts untersucht. 
+% Die Ergebnisse zeigen, dass eine Verringerung des Gewichts auf 2 den Recall@1 auf 31,62\,\% senkt, während eine Erhöhung auf 8 keine Auswirkung zeigt.
+% Die Gewichtung auf 12 führt zu einer deutlichen Verschlechterung des Recall@1 auf 29,25\,\%.
+
+% Daraus lässt sich schließen, dass ein zu hohes Same-Family-Gewicht die Lernstabilität negativ beeinflusst.
+
+% \subsection{Hierarchische Labeldefinition}
+
+% A05 untersucht die hierarchische Relevanzdefinition. Makros \parencite{EPLAN-Makros} derselben Familie und desselben Präfixes werden dabei hierarchisch relevant betrachtet.
+% Es zeigt sich jedoch keine Verbesserung gegenüber dem exakten Targettraining. Der Recall@1 sinkt von 32,41 \,\% auf 31,62 \,\% und die MRR von 44,18 \,\% auf 43,28 \,\%.
+% Die dadurch entstandene reichhaltigere Zieldefinition hat somit keinen positiven Einfluss auf die Modellleistung, \parencite{LTR_Configuration_Test_Series}.
+
+% \subsection{Profilbreite}
+
+% In den Konfigurationen A06 und A07 werden unterschiedliche Profilbreiten untersucht. Bei A06 beträgt diese zwölf, bei A07 acht.
+% Die Erhöhung der Profilbreite führt zu einer Verschlechterung des Recall@1 von 32,41 \,\% auf 31,62 \,\% und der MRR von 44,18 \,\% auf 43,74 \,\%.
+% Eine Verringerung der Profilbreite führt zu keiner nennenswerten Veränderung der Modellleistung. 
+% Die Ergebnisse zeigen, dass eine verringerte Profilbreite die Modellleistung nicht signifikant verbessert, \parencite{LTR_Configuration_Test_Series}.
+
+% \subsection{Regularisierung}
+
+% Die deutlichsten Verbesserungen werden durch die Veränderung der Regularisierung erzielt.
+% A08 verwendet eine mittlere L1- und L2-Regularisierung (\(\alpha = 0{,}1\), \(\lambda = 0{,}5\)). 
+% Dadurch wird mit einem Recall@1 von 0,3478 der höchste Top-1-Wert aller untersuchten Konfigurationen erreicht. Auch der höchste MRR-Wert von 0,4534 wird durch A08 erreicht.
+% Mit A09 wird die Regularisierung nochmals deutlich erhöht (\(\alpha = 0{,}5\), \(\lambda = 1{,}0\)). Zusätzlich wird ein positiver Wert für \texttt{min\_split\_gain} gesetzt, um die Stabilität der Baumaufteilung zu erhöhen. 
+% Diese Konfiguration erreicht den höchsten Recall@10 von 0,6917 und die zweithöchste MRR von 0,4505.
+
+% Die L1/L2-Regularisierung wirkt sich bei LightGBM direkt auf die Blattgewichte aus.
+% Sie dämpft diese bei geringer Aussagekraft auf null und unterdrückt dadurch das Rauschen der 2.381 Merkmale bei nur 984 Trainingsbeispielen, ohne das schwache Unterscheidungssignal zwischen Makrofamilien-Varianten zu verlieren.
+% Bei A09 wird durch die stärkere Dämpfung auch dieses Signal mit reduziert, was die Top-1-Präzision verringert, dabei aber die Gesamtrangfolge robuster macht, \parencite{LTR_Configuration_Test_Series}.
+
+% \subsection{Top-Konfiguration}
+
+% Die beste Konfiguration der Studie ist A08, da sie sowohl den höchsten Recall@1 als auch den höchsten MRR erreicht\parencite{LTR_Configuration_Test_Series}.
+
+% Die wichtigsten Kennzahlen dieser Variante sind in Tabelle \ref{tab:a08_best} dargestellt. 
+
+% \begin{table}[H] 
+%     \centering 
+%     \caption{Ergebnisse der besten Konfiguration A08} 
+%     \label{tab:a08_best} 
+%     \begin{tabular}{lr} 
+%         \toprule 
+%         \textbf{Kennzahl} & \textbf{Wert} \\ 
+%         \midrule Recall@1 & 0,3478 \\ 
+%         Family Recall@1 & 0,8735 \\ 
+%         Recall@10 & 0,6798 \\ 
+%         Family Recall@10 & 0,9368 \\
+%         MRR & 0,4534 \\ 
+%         Mittlerer Zielrang & 23,96 \\ 
+%         90\,\%-Perzentil & 61,6 \\ 
+%         Schlechtester Rang & 360 \\ 
+%         \bottomrule 
+%     \end{tabular} 
+% \end{table}
+
+% Die Fehleranalyse dieser Konfiguration zeigt, dass 7,9\,\% aller Anfragen einer fachlich falschen Makrofamilie zugeordnet wurden.
+% 52,6\,\% der Fehlklassifikationen erfolgen innerhalb der korrekten Makrofamilie. 
+% Die größte Herausforderung liegt damit weiterhin in der Variantenauflösung technisch ähnlicher Makrofamilien, \parencite{LTR_Configuration_Test_Series}.
 
 
 
 
-\section{Kapitelergebnis}
+% \section{Kapitelergebnis}
 
-Artefakt A5:
-Leistungsbewertung
+% Artefakt A5:
+% Leistungsbewertung

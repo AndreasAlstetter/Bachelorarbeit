@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.4.27)  2 DEC 2026 19:02
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.4.27)  3 DEC 2026 17:49
  restricted system commands enabled.
  file:line:error style messages enabled.
 **"c:/Users/alstetter/OneDrive - GROBGroup/Documents/Sys_Engineering/Bachelorar
@@ -2875,8 +2875,12 @@ merkmalsvektoren' on page 57 undefined on input line 14.
 ]
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/b/n' will be
 (Font)              scaled to size 17.28pt on input line 143.
- [58] [59] [60] [61] [62]
-Overfull \hbox (29.68488pt too wide) in paragraph at lines 329--331
+ [58] [59] [60]
+Overfull \vbox (22.05885pt too high) has occurred while \output is active []
+
+
+[61] [62]
+Overfull \hbox (29.68488pt too wide) in paragraph at lines 336--338
 \TU/TeXGyreTermesX(0)/m/n/12 Nach der Er-stel-lung der Merk-mals-ma-tri-zen, La-
 bel-vek-to-ren und Ran-king-grup-pen wird das LambdaMART-
  []
@@ -2884,64 +2888,64 @@ bel-vek-to-ren und Ran-king-grup-pen wird das LambdaMART-
 [63]
 
 LaTeX Warning: Reference `sec:pairwise_prinzip' on page 64 undefined on input l
-ine 352.
+ine 359.
 
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 10.0pt on input line 418.
+(Font)              scaled to size 10.0pt on input line 425.
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 7.3pt on input line 418.
+(Font)              scaled to size 7.3pt on input line 425.
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 5.5pt on input line 418.
+(Font)              scaled to size 5.5pt on input line 425.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 10.0pt on input line 418.
+(Font)              scaled to size 10.0pt on input line 425.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 7.3pt on input line 418.
+(Font)              scaled to size 7.3pt on input line 425.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 5.5pt on input line 418.
+(Font)              scaled to size 5.5pt on input line 425.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 10.0pt on input line 418.
+(Font)              scaled to size 10.0pt on input line 425.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 7.3pt on input line 418.
+(Font)              scaled to size 7.3pt on input line 425.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 5.5pt on input line 418.
+(Font)              scaled to size 5.5pt on input line 425.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 10.0pt on input line 418.
+(Font)              scaled to size 10.0pt on input line 425.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 7.3pt on input line 418.
+(Font)              scaled to size 7.3pt on input line 425.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 5.5pt on input line 418.
+(Font)              scaled to size 5.5pt on input line 425.
 LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
-(Font)              scaled to size 10.0pt on input line 418.
+(Font)              scaled to size 10.0pt on input line 425.
 LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
-(Font)              scaled to size 7.3pt on input line 418.
+(Font)              scaled to size 7.3pt on input line 425.
 LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
-(Font)              scaled to size 5.5pt on input line 418.
+(Font)              scaled to size 5.5pt on input line 425.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 10.0pt on input line 418.
+(Font)              scaled to size 10.0pt on input line 425.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 7.3pt on input line 418.
+(Font)              scaled to size 7.3pt on input line 425.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 5.5pt on input line 418.
+(Font)              scaled to size 5.5pt on input line 425.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 10.0pt on input line 418.
+(Font)              scaled to size 10.0pt on input line 425.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 7.3pt on input line 418.
+(Font)              scaled to size 7.3pt on input line 425.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 5.5pt on input line 418.
+(Font)              scaled to size 5.5pt on input line 425.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 10.0pt on input line 418.
+(Font)              scaled to size 10.0pt on input line 425.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 7.3pt on input line 418.
+(Font)              scaled to size 7.3pt on input line 425.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 5.5pt on input line 418.
+(Font)              scaled to size 5.5pt on input line 425.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 10.0pt on input line 418.
+(Font)              scaled to size 10.0pt on input line 425.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 7.3pt on input line 418.
+(Font)              scaled to size 7.3pt on input line 425.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 5.5pt on input line 418.
+(Font)              scaled to size 5.5pt on input line 425.
 
-Underfull \hbox (badness 10000) in paragraph at lines 464--464
+Underfull \hbox (badness 10000) in paragraph at lines 471--471
 [][]|\TU/TeXGyreTermesX(0)/m/n/10.95 Aus-gangs-da-ten und Ent-ste-hung der Fehl-
 plat-zie-run-gen in-ner-halb ei-ner Motor-
  []
@@ -2951,97 +2955,101 @@ Overfull \vbox (0.91457pt too high) has occurred while \output is active []
 
 
 [65]
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
+(Font)              scaled to size 17.28pt on input line 536.
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 17.28pt on input line 585.
+(Font)              scaled to size 17.28pt on input line 537.
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 12.5pt on input line 585.
+(Font)              scaled to size 12.5pt on input line 537.
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 9.4pt on input line 585.
+(Font)              scaled to size 9.4pt on input line 537.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 17.28pt on input line 585.
+(Font)              scaled to size 17.28pt on input line 537.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 12.5pt on input line 585.
+(Font)              scaled to size 12.5pt on input line 537.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 9.4pt on input line 585.
+(Font)              scaled to size 9.4pt on input line 537.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 17.28pt on input line 585.
+(Font)              scaled to size 17.28pt on input line 537.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 12.5pt on input line 585.
+(Font)              scaled to size 12.5pt on input line 537.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 9.4pt on input line 585.
+(Font)              scaled to size 9.4pt on input line 537.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 17.28pt on input line 585.
+(Font)              scaled to size 17.28pt on input line 537.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 12.5pt on input line 585.
+(Font)              scaled to size 12.5pt on input line 537.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 9.4pt on input line 585.
+(Font)              scaled to size 9.4pt on input line 537.
 LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
-(Font)              scaled to size 17.28pt on input line 585.
+(Font)              scaled to size 17.28pt on input line 537.
 LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
-(Font)              scaled to size 12.5pt on input line 585.
+(Font)              scaled to size 12.5pt on input line 537.
 LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
-(Font)              scaled to size 9.4pt on input line 585.
+(Font)              scaled to size 9.4pt on input line 537.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 17.28pt on input line 585.
+(Font)              scaled to size 17.28pt on input line 537.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 12.5pt on input line 585.
+(Font)              scaled to size 12.5pt on input line 537.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 9.4pt on input line 585.
+(Font)              scaled to size 9.4pt on input line 537.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 17.28pt on input line 585.
+(Font)              scaled to size 17.28pt on input line 537.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 12.5pt on input line 585.
+(Font)              scaled to size 12.5pt on input line 537.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 9.4pt on input line 585.
+(Font)              scaled to size 9.4pt on input line 537.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 17.28pt on input line 585.
+(Font)              scaled to size 17.28pt on input line 537.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 12.5pt on input line 585.
+(Font)              scaled to size 12.5pt on input line 537.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 9.4pt on input line 585.
+(Font)              scaled to size 9.4pt on input line 537.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 17.28pt on input line 585.
+(Font)              scaled to size 17.28pt on input line 537.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 12.5pt on input line 585.
+(Font)              scaled to size 12.5pt on input line 537.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 9.4pt on input line 585.
+(Font)              scaled to size 9.4pt on input line 537.
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/it' will be
+(Font)              scaled to size 17.28pt on input line 582.
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
+(Font)              scaled to size 12.5pt on input line 646.
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
+(Font)              scaled to size 9.4pt on input line 646.
+ [66] [67] [68]
+Underfull \hbox (badness 3579) in paragraph at lines 831--831
+[][]|\TU/TeXGyreTermesX(0)/m/n/10.95 Va-li-die-rungs-pro-zess in-ner-halb der Hy
+-per-pa-ra-me-ter-op-ti-mie-rung. Das Grid-Search-
+ []
 
-
-LaTeX Warning: Reference `fig:xgbranker_ausgangsdaten_fehlplatzierung' on page 
-66 undefined on input line 634.
-
-
-LaTeX Warning: Reference `fig:xgbranker_ausgangsdaten_fehlplatzierung' on page 
-66 undefined on input line 634.
-
-[66] [67] [68] [69] [70] [71]) (./01_kapitel/08_modell_anwendung.tex [72]
+[69] [70] [71] [72] [73] [74]) (./01_kapitel/08_modell_anwendung.tex [75]
 chapter 8.
 Package biblatex Info: Reference segment=9 on input line 1.
 Package biblatex Info: Setting label 'refsegment:09' on input line 1.
-[73
 
-] [74]
-Underfull \hbox (badness 10000) in paragraph at lines 103--104
-[]|\TU/TeXGyreTermesX(0)/m/n/12 L1-Regularisierung auf 0,1 und L2-
- []
+LaTeX Warning: Reference `sec:validierungsansätze' on page 76 undefined on inp
+ut line 7.
 
-[75] [76] [77]) (./01_kapitel/09_diskussion.tex [78]
+[76
+
+] [77] [78] [79] [80]) (./01_kapitel/09_diskussion.tex [81] [82]
 chapter 9.
 Package biblatex Info: Reference segment=10 on input line 3.
 Package biblatex Info: Setting label 'refsegment:010' on input line 3.
-[79
+[83
 
 ]
 chapter 10.
 Package biblatex Info: Reference segment=11 on input line 20.
 Package biblatex Info: Setting label 'refsegment:011' on input line 20.
-[80
+[84
 
-] [81] [82]) (./01_kapitel/10_fazit_und_ausblick.tex [83]
+] [85] [86]) (./01_kapitel/10_fazit_und_ausblick.tex [87]
 chapter 11.
 Package biblatex Info: Reference segment=12 on input line 2.
 Package biblatex Info: Setting label 'refsegment:012' on input line 2.
-) [84
+) [88
 
 ]
 Package biblatex Info: Reference segment=13 on input line 100.
@@ -3051,30 +3059,33 @@ Package tocbasic Info: character protrusion at lof deactivated on input line 10
  (./Bachelorarbeit.lof
 Package cleveref Info: loaded `ngerman' language definitions on input line 1.
 Package cleveref Info: loaded `ngerman' language definitions on input line 2.
- [85
+ [89
 
-] [86]
+] [90]
 Overfull \hbox (24.38264pt too wide) in paragraph at lines 34--34
  [][] []\TU/TeXGyreTermesX(0)/m/n/12 Bil-dung ei-nes Ma-kro-pro-fils am Bei-spie
 l des über-ge-ord-ne-ten Motor-Makros M1_F1_V1. 
  []
 
-[87]
+[91]
+Overfull \hbox (4.87283pt too wide) in paragraph at lines 42--42
+ [][] []\TU/TeXGyreTermesX(0)/m/n/12 Kor-rek-tur der in Ab-bil-dung [][]7.3[][]
+ er-kann-ten Fehl-plat-zie-run-gen. Das Lern-ziel \TU/newtxtt/b/n/12 rank:nd- 
+ []
 
-LaTeX Warning: Reference `fig:xgbranker_ausgangsdaten_fehlplatzierung' on page 
-88 undefined on input line 42.
 
-
-Overfull \hbox (2.17282pt too wide) in paragraph at lines 42--42
- [][] []\TU/TeXGyreTermesX(0)/m/n/12 Kor-rek-tur der in Ab-bil-dung [] er-kann-t
-en Fehl-plat-zie-run-gen. Das Lern-ziel \TU/newtxtt/b/n/12 rank:nd- 
+Overfull \hbox (33.18466pt too wide) in paragraph at lines 43--43
+ \TU/TeXGyreTermesX(0)/m/n/12 Paar aus $\OT1/minntx/b/n/12 X[]$ \TU/TeXGyreTerm
+esX(0)/m/n/12 ei-nen \TU/newtxtt/b/n/12 Re-le-vanz-sco-re_Va-li-die-rung\TU/TeX
+GyreTermesX(0)/m/n/12 . In-ner-halb je-der $\OML/ntxmi/m/it/12 qid[]$\TU/TeXGyr
+eTermesX(0)/m/n/12 -Rankinggruppe 
  []
 
 )
 \tf@lof=\write9
 
 \openout9 = Bachelorarbeit.lof
- [88]
+ [92]
 Package biblatex Info: Reference segment=14 on input line 101.
 Package biblatex Info: Setting label 'refsegment:014' on input line 101.
 Package tocbasic Info: character protrusion at lot deactivated on input line 10
@@ -3086,7 +3097,7 @@ Package cleveref Info: loaded `ngerman' language definitions on input line 2.
 \tf@lot=\write10
 
 \openout10 = Bachelorarbeit.lot
- [89
+ [93
 
 ]
 chapter without number
@@ -3094,14 +3105,14 @@ LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/it' will be
 (Font)              scaled to size 10.0pt on input line 104.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/sc' will be
 (Font)              scaled to size 10.0pt on input line 104.
-[90
+[94
 
-] [91] (./Bachelorarbeit.ind)
+] [95] (./Bachelorarbeit.ind)
 
 Package caption Warning: Unused \captionsetup[lstlisting] on input line 72.
 See the caption package documentation for explanation.
 
-[92] (./Bachelorarbeit.aux
+[96] (./Bachelorarbeit.aux
 Package cleveref Info: loaded `ngerman' language definitions on input line 12.
 Package cleveref Info: loaded `ngerman' language definitions on input line 13.
 )
@@ -3122,16 +3133,16 @@ Package logreq Info: Writing requests to 'Bachelorarbeit.run.xml'.
 )
 
 Here is how much of LuaTeX's memory you used:
- 60322 strings out of 476081
- 244172,2373549 words of node,token memory allocated
- 45590 words of node memory still in use:
-   8 hlist, 2 vlist, 2 rule, 1 local_par, 5 glue, 7701 kern, 1 penalty, 3 glyph,
- 2107 attribute, 102 glue_spec, 1055 attribute_list, 2 write, 1 pdf_action nodes
+ 60600 strings out of 476081
+ 244171,2373549 words of node,token memory allocated
+ 48113 words of node memory still in use:
+   8 hlist, 2 vlist, 2 rule, 1 local_par, 8 glue, 8161 kern, 1 penalty, 3 glyph,
+ 2174 attribute, 102 glue_spec, 1089 attribute_list, 2 write, 1 pdf_action nodes
 
-   avail lists: 1:13,2:5407,3:4529,4:314,5:720,6:285,7:14039,8:54,9:2149,10:35,1
+   avail lists: 1:14,2:5146,3:3479,4:302,5:720,6:280,7:12878,8:54,9:2141,10:35,1
 1:1261,12:1
- 80659 multiletter control sequences out of 65536+600000
- 470 fonts using 37596079 bytes
+ 80911 multiletter control sequences out of 65536+600000
+ 498 fonts using 40357903 bytes
  110i,20n,115p,11311b,3435s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/alstetter/AppData/Local/Programs/MiKTeX/fonts/opentype/public/newtx/Te
 XGyreTermesX-Regular.otf><c:/users/alstetter/appdata/local/programs/miktex/fonts
@@ -3158,9 +3169,9 @@ fonts/type1/public/newtx/txsym.pfb><C:/Users/alstetter/AppData/Local/Programs/Mi
 KTeX/fonts/type1/public/newtx/txsys.pfb><C:/Users/alstetter/AppData/Local/Progra
 ms/MiKTeX/fonts/type1/public/newtx/ztmb.pfb><C:/Users/alstetter/AppData/Local/Pr
 ograms/MiKTeX/fonts/type1/public/newtx/ztmr.pfb>
-Output written on Bachelorarbeit.pdf (96 pages, 731499 bytes).
+Output written on Bachelorarbeit.pdf (100 pages, 754972 bytes).
 
-PDF statistics: 1569 PDF objects out of 1728 (max. 8388607)
- 326 named destinations out of 1000 (max. 1048576)
- 848 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 1610 PDF objects out of 1728 (max. 8388607)
+ 330 named destinations out of 1000 (max. 1048576)
+ 888 words of extra memory for PDF output out of 10000 (max. 100000000)
 
