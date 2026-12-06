@@ -311,6 +311,8 @@ Für den nächsten Entscheidungsbaum würde erneut eine zufällige Auswahl von 9
 Die L2-Regularisierung kann unerwünschte Gewichtungen von einzelnen Übereinstimmungen zwischen Anfrageprofil und Makroprofil verhindern.
 Beispielsweise enthält ein Makroprofil M1 folgende Werte: Spannung 400V, Strom 10A, Leistung 4000W. Ein Makroprofil M2 enthält die Werte: Spannung 200V, Strom 20A, Leistung 4000W. 
 Eine Anfrage enthält die Werte: Spannung 400V, Strom 20A, Leistung 8000W. 
+In diesem Fall würde das Makroprofil M1 teilweise mit der Anfrage übereinstimmen (Spannung 400V), während M2 ebenfalls teilweise übereinstimmt (Strom 20A). 
+Die L2-Regularisierung sorgt dafür, dass keine der einzelnen Übereinstimmungen bevorzugt gewichtet werden, sodass zum Beispiel die Spannung wichitger als der Strom oder die Leistung wird.
 
 % \item \texttt{random\_state}: Dieser Parameter legt den Startwert für den Zufallszahlengenerator während des Trainings fest. 
 % Durch die Festlegung eines festen Wertes kann das Training reproduzierbar gemacht werden, da dann das zufällige Auswählen von Lernbeispielen wie es bei den Parametern \texttt{subsample} und \texttt{colsample\_bytree} passiert immer gleich ablaufen.
