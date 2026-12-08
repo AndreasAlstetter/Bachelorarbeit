@@ -2,76 +2,113 @@
 \chapter{Fazit und Ausblick}
 \label{chap:fazit_und_ausblick}
 
-\section{RQ1 beantworten}
+In den vorherigen Kapiteln wurde ein KI-basiertes Empfehlungssystem zur Erstellung einer nach Relevanz sortierten Makro-Rangliste entwickelt und bewertet.
+In diesem Kapitel werden die Ergebnisse zur Beantwortung der Forschungsfragen RQ0 bis RQ4 zusammengeführt.
 
-\section{RQ2 beantworten}
+\subsection{Beantwortung der Teilforschungsfragen}
+\label{sec:beantwortung_der_teilforschungsfragen}
 
-\section{RQ3 beantworten}
+\textbf{RQ1: Wie können Artikel und Makros als Datenbasis für ein Empfehlungssystem verwendet werden?}
 
-\section{RQ4 beantworten}
+Die Artikel-, Makro- und Artikel-Makro-Zuordnungen können nach einer Bereinigung und Normalisierung zur Bildung von Anfrage- und Makroprofilen verwendet werden. Aus deren technischen
+Übereinstimmungen entstehen Anfrage-Kandidat-Paare und Vergleichsmerkmale, die als Eingabe für das Empfehlungssystem dienen. Die Datenbasis ist damit grundsätzlich für das Training und die
+Evaluation geeignet. Ihre Aussagekraft wird jedoch durch die geringe Anzahl zugeordneter Trainingsartikel einzelner Makros begrenzt.
 
-\section{RQ0 beantworten}
+\textbf{RQ2: Welcher Modellansatz eignet sich für ein Empfehlungssystem zur automatisierten Empfehlung von Makros?}
 
+Der Modellansatz Learning-to-Rank mit LambdaMART ist für die vorliegende Aufgabe geeignet, da dieser Ansatz unmittelbar die Reihenfolge der Makrokandidaten
+optimiert. Die Umsetzung mit dem \texttt{XGBRanker} ermöglicht die Verarbeitung der strukturierten Vergleichsmerkmale und die Bildung einer nach Relevanz sortierten Makro-Rangliste. 
+Der Ansatz eignet sich damit für eine priorisierte Vorauswahl vorhandener Makros.
 
-% \section{Fazit}
-% Das Ziel dieser Arbeit war die Entwicklung sowie Evaluierung eines datengetriebenen Systems zur automatisierten Zuordnung von EPLAN-Artikeln \parencite{EPLANArtikelverwaltung} zu EPLAN-Makros \parencite{EPLAN-Makros}.
-% Die zugrunde liegende Problemstellung wurde als eine Learning-to-Rank-Aufgabe formuliert, bei der das Modell lernen soll, die relevantesten Ziel-Makros \parencite{EPLAN-Makros} für einen gegebenen EPLAN-Artikel \parencite{EPLANArtikelverwaltung} zu priorisieren.
-% Dabei soll eine Rangliste möglicher Ziel-Makros erzeugt werden.
+\textbf{RQ3: Welche Empfehlungsqualität erreicht der ausgewählte Modellansatz hinsichtlich Trefferwahrscheinlichkeit und Rankingqualität?}
 
+Auf den Testdaten erreicht das Empfehlungssystem einen Recall@1 von 0,272, einen Recall@10 von 0,531, einen MRR von 0,363 und ein nDCG@10 von 0,548. Damit wird das Zielmakro bei 53,1\,\% der Testanfragen innerhalb der ersten zehn Positionen eingeordnet. 
+Die Fehleranalyse des Grid Search zeigt, dass die korrekte Makro-Familie deutlich häufiger erkannt wird als die exakte Makro-Variante.  
+Die größte Einschränkung liegt deshalb in der Unterscheidung technisch ähnlicher Varianten innerhalb derselben Makro-Familie.
 
-% Hierzu wurde eine End-to-End-Pipeline entwickelt, welche die Datenaufbereitung, die Erzeugung von Kandidatenprofilen, die Berechnung strukturierter Anfrage-Kandidat-Merkmale, 
-% das Training eines LightGBM LambdaRank-Modells sowie die automatische Evaluation umfasst.
-% Die Evaluierung der entwickelten Lösung erfolgte anhand eines realen Datensatzes von EPLAN-Artikeln \parencite{EPLANArtikelverwaltung} und den zugehörigen EPLAN-Makros \parencite{EPLAN-Makros}. 
+\textbf{RQ4: Welchen Einfluss besitzt das entwickelte Empfehlungssystem auf den Suchaufwand und die Wiederverwendung bestehender Makros in der Elektrokonstruktion?}
 
+Das Empfehlungssystem kann den Suchaufwand durch eine priorisierte Vorauswahl vorhandener Makros verringern und dadurch deren
+Wiederverwendung unterstützen. Unter den in Kapitel \ref{sec:bewertung_anhand_anwendungsszenarien} festgelegten Anwendungsszenarien ergibt sich eine mögliche Zeitersparnis zwischen
+0,98 und 2,00 Minuten je Makrosuche. Im realistischen Szenario entspricht dies einer Verringerung um 32,1\,\%. Die Ergebnisse stellen jedoch eine szenariobasierte Abschätzung dar, da Suchzeit und
+Wiederverwendung innerhalb dieser Arbeit nicht praktisch gemessen wurden.
 
-% Die Datenbasis umfasst 1.559 EPLAN-Artikel \parencite{EPLANArtikelverwaltung}, 375 Ziel-Makros \parencite{EPLAN-Makros} und 55 Makrofamilien.
-% Aus diesen Daten wurden anschließend 375 Kandidatenprofile erzeugt und durch 2.381 technische, lexikalische und strukturierte Merkmale beschrieben. 
-% Die Trainingsmatrix umfasst 369.000 Anfrage-Kandidat-Paare und bildet damit die Grundlage für das Training des LightGBM-LambdaRank-Modells.
+\subsection{Beantwortung der übergeordneten Forschungsfrage}
+\label{sec:beantwortung_der_uebergeordneten_forschungsfrage}
 
+\textbf{RQ0: Inwieweit eignet sich ein Empfehlungssystem auf Basis von Artikeldaten zur automatisierten
+Empfehlung von Makros für neue Elektrokonstruktionsaufgaben?}
 
-% Es wurden neun unterschiedliche Modellvarianten im Rahmen einer systematischen Konfigurationsstudie untersucht. 
-% Dabei wurden verschiedene Familiengewichtungen, Labeldefinitionen, Profilbreiten und Regularisierungsstufen bewertet.
-% Die beste Leistung wurde dabei durch die Konfiguration A08 erzielt, welche einen Target Recall@1 von 34,78\,\%, einen Family Recall@1 von 87,35\,\%, einen Target Recall@10 von 67,98\,\% sowie einen Mean Reciprocal Rank von 45,34\,\% aufweist.
+Die Ergebnisse bestätigen die grundsätzliche Machbarkeit eines Empfehlungssystems auf Basis der vorhandenen Artikel- und
+Makrodaten. Mit Learning-to-Rank können die Artikel-Makro-Zuordnungen genutzt werden, um für unbekannte Anfragen eine nach Relevanz sortierte Makro-Rangliste zu erzeugen.
 
+Der erreichte Systemstand eignet sich für eine priorisierte Vorauswahl und kann die Elektrokonstrukteure bei der Suche nach vorhandenen Makros unterstützen. Für eine automatische und ungeprüfte Auswahl des
+erstplatzierten Makros reicht die erreichte Empfehlungsqualität jedoch nicht aus. Die Eignung ist insbesondere durch die geringe Trainingsabdeckung einzelner Makros und 
+fehlende technische Eigenschaften zur Unterscheidung ähnlicher Makro-Varianten begrenzt.
 
-% Die Ergebnisse zeigen, dass das entwickelte System in der Lage ist, die korrekte Makrofamilie in 8 bis 9 von 10 Fällen korrekt zu erkennen.
-% Die Analyse der vorhandenen Fehler zeigte gleichzeitig, dass die größere Herausforderung in der präzisen Erkennung der Variantenunterscheidung innerhalb derselben Makrofamilie liegt.
-% Mehr als die Hälfte aller Fehlklassifikationen entsteht dabei innerhalb der korrekten Familie, während fachlich unverbundene Familien nur einen geringen Anteil der Fehler verursachen.
+\section{Gesamtbewertung}
+\label{sec:gesamtbewertung}
 
+Die Ergebnisse der Arbeit zeigen, dass die vorhandenen Artikel-, Makro- und Artikel-Makro-Zuordnungen als Grundlage für ein Empfehlungssystem verwendet werden können. 
+Durch die Aufbereitung der Daten, die Bildung technischer Vergleichsmerkmale und den Einsatz von Learning-to-Rank konnte ein durchgängiger Prozess zur Erzeugung einer
+nach Relevanz sortierten Makro-Rangliste umgesetzt werden.
 
-% Die Häufigkeiten der Ziel-Makros folgen dabei einer sogenannten Long-Tail-Verteilung. Darunter wird eine stark ungleichmäßige Verteilung verstanden. Dabei kommen wenige Ziel-Makros sehr häufig vor, während viele weitere Ziel-Makros nur selten oder einmalig vorkommen. 
-% Die durchgeführten Analysen zeigen außerdem, dass sich die Leistungsgrenzen des entwickelten Systems primär durch diese Long-Tail-Verteilung mit 213 Singleton-Targets und 279 Ziel-Makros \parencite{EPLAN-Makros} mit weniger als drei Trainingsbeispielen ergeben.
-% Diese erschweren den Aufbau robuster Kandidatenprofile. Die zusätzliche Leave-One-Out-Analyse zeigt darüber hinaus, dass die ursprünglich vermutete Generalisierungslücke durch die Konstruktion der Kandidatenprofile verursacht wurde.
-% Demgegenüber verhält sich die Generalisierung zwischen Validierungs- und Testdaten stabil und liefert keine Hinweise auf ein kritisches Overfitting des verwendeten LightGBM-LambdaRank-Modells.
+Der entwickelte Systemstand erfüllt damit das Ziel einer priorisierten Vorauswahl vorhandener Makros. Die Elektrokonstrukteure können die fachliche Prüfung bei den vorderen Positionen der Makro-Rangliste
+beginnen. Eine automatische Übernahme des erstplatzierten Makros ist dagegen nicht möglich, da dessen fachliche Richtigkeit bei einer neuen
+Anfrage nicht bekannt ist.
 
+Die erreichte Empfehlungsqualität wird insbesondere durch die verfügbare Datenbasis begrenzt. Makroprofile mit wenigen Trainingsartikeln bilden nur einen begrenzten Ausschnitt der möglichen
+technischen Artikeleigenschaften ab. Gleichzeitig fehlen bei technisch ähnlichen Makro-Varianten teilweise Eigenschaften, die eine eindeutige Unterscheidung ermöglichen. 
+Diese Einschränkungen können nicht allein durch eine weitere Anpassung der Modellkonfiguration ausgeglichen werden.
 
-% Zusammenfassend konnte nachgewiesen werden, dass der entwickelte Learning-to-Rank-Ansatz eine geeignete Grundlage für die automatisierte Zuordnung von EPLAN-Artikeln \parencite{EPLANArtikelverwaltung} zu EPLAN-Makros \parencite{EPLAN-Makros} darstellt.
+Das Empfehlungssystem besitzt dennoch ein mögliches Unterstützungspotenzial für die Makrosuche und die Wiederverwendung bestehender Makros.
+Die priorisierte Darstellung erhöht deren Sichtbarkeit und kann den zu prüfenden Suchraum verringern. 
 
-% Die künftigen Leistungssteigerungen sind vielmehr durch eine verbesserte Datenbasis als durch zusätzliche Hyperparameter-Optimierungen zu erwarten. 
-% Zusätzliche Variantenbeispiele sowie spezialisierte Verfahren zur Variantenauflösung innerhalb der Makrofamilien können die zukünftige Leistungsfähigkeit des Systems weiter verbessern.
+\section{Ausblick}
+\label{sec:ausblick}
 
-% Somit kann die Forschungsfrage trotz der identifizierten Limitationen und Herausforderungen des Systems als positiv beantwortet werden, da nachgewiesen werden konnte,
-% dass der limitierende Faktor nicht die Modellarchitektur, sondern die Datenbasis darstellt.
+Die Ergebnisse der Arbeit zeigen, dass die weitere Verbesserung des Empfehlungssystems vor allem von der Datengrundlage und der Trennschärfe der Vergleichsmerkmale abhängt. Eine weitere
+Vergrößerung der untersuchten Hyperparameterbereiche lässt dagegen keine wesentliche Verbesserung erwarten.
 
+Zunächst sollte die Trainingsgrundlage gering unterstützter Makroprofile erweitert werden. Insbesondere Makros mit nur einem zugeordneten Trainingsartikel benötigen zusätzliche Artikel,
+damit unterschiedliche technische Artikel- und Makroeigenschaften innerhalb des Makroprofils abgebildet werden können. Neue Artikel und Makros können hierzu regelmäßig in die Datenaufbereitung und das erneute Training
+aufgenommen werden.
 
-% \section{Ausblick}
+Weiterhin sollten zusätzliche technische Eigenschaften aus den Datenblättern berücksichtigt werden. Diese müssen insbesondere solche Makro-Varianten unterscheiden, die mit den bisher verwendeten
+Eigenschaften gleiche oder sehr ähnliche Merkmalsvektoren erhalten. Hierzu können beispielsweise Kühlungsart, Schutzart,
+oder die Ausführung der Anschlüsse. Voraussetzung ist, dass diese Eigenschaften zuverlässig extrahiert, normalisiert und sowohl im Anfrageprofil als auch im Makroprofil einheitlich dargestellt werden können.
 
-% Die Ergebnisse dieser Arbeit zeigen mehrere Ansatzpunkte für künftige Weiterentwicklungen auf.
+Da die korrekte Makro-Familie deutlich häufiger erkannt wird als die exakte Makro-Variante, kann außerdem ein zweistufiges Empfehlungssystem untersucht werden. In einem ersten Schritt wird die Makro-Familie bestimmt. 
+Anschließend werden nur die Makro-Varianten innerhalb dieser Familie bewertet. Dadurch kann die Bestimmung der übergeordneten technischen Zugehörigkeit von der Unterscheidung ähnlicher Varianten getrennt werden.
 
-% Die größte erwartbare Leistungssteigerung liegt in der Erweiterung der vorhandenen Datenbasis. Besonders für seltene Ziel-Makros \parencite{EPLAN-Makros} sollte eine größere Basis an Trainingsbeispielen geschaffen werden.
-% Dadurch lässt sich die heutige Dominanz von Singleton-Profilen reduzieren und der Raum der Kandidaten-Profile würde eine stabilere Struktur aufweisen.
-% Dies würde dazu führen, dass die breitere Datenbasis dem Modell mehr Informationen für eine bessere Generalisierung zur Verfügung stellt.
+Für die Anwendung sollte die Makro-Rangliste gemeinsam mit den wichtigsten Vergleichsmerkmalen dargestellt werden. Dadurch können die Elektrokonstrukteure nachvollziehen, welche technischen
+Übereinstimmungen und Abweichungen zur jeweiligen Platzierung geführt haben. Die Rangliste bleibt dabei eine Entscheidungsunterstützung und ersetzt nicht die fachliche Prüfung der vorgeschlagenen Makros.
 
+Abschließend ist das Empfehlungssystem in einer Anwenderstudie unter realen Arbeitsbedingungen zu untersuchen. Dabei sollten die Suchzeit, die ausgewählte Rangposition, die Wiederverwendung vorhandener Makros, 
+die Anzahl vermiedener Makroneuanlagen und der erforderliche Korrekturaufwand erfasst werden. Ein Vergleich mit dem bisherigen Arbeitsprozess ermöglicht anschließend eine belastbare Bewertung des
+praktischen und wirtschaftlichen Nutzens.
 
-% Ein weiterer Optimierungspunkt liegt in der Verbesserung der Variantenauflösung innerhalb einer Makrofamilie. 
-% Hierfür sind detailliertere Artikelmerkmale erforderlich, die es ermöglichen, die einzelnen Artikel präziser voneinander abzugrenzen.
-% Des Weiteren wäre der Ansatz einer mehrstufigen Architektur mit einem globalen Modell zur Familienerkennung und einem weiteren separaten Modell zur Variantenauflösung innerhalb der Makrofamilie denkbar.
-% Dadurch könnten dann auch eventuelle Fehlerfälle zwischen der Familienerkennung und der Variantenauflösung systematischer analysiert und kompensiert werden.
+Auf dieser Grundlage kann das entwickelte Empfehlungssystem schrittweise von einem prototypischen System zu einer in den Arbeitsprozess integrierten Entscheidungsunterstützung weiterentwickelt werden.
 
+\section{Kapitelergebnis}
+\label{sec:kapitelergebnis_fazit}
 
-% Weiterführend stellt die Extraktion von Merkmalen auch einen interessanten Ansatz dar. Seltene oder redundant genutzte Merkmale könnten gezielt identifiziert und reduziert werden. 
-% Dadurch würde die Modellkomplexität verringert und die Generalisierungsfähigkeit des Modells verbessert werden.
+In diesem Kapitel wurden die Ergebnisse der Arbeit zur Beantwortung der Forschungsfragen RQ0 bis RQ4 zusammengeführt, eine Gesamtbewertung des entwickelten Empfehlungssystems vorgenommen und ein Ausblick auf mögliche Weiterentwicklungen gegeben.
 
+Daraus ergibt sich folgendes abschließendes Artefakt A7:
 
-% Eine weitergehende Idee für die Zukunft wäre die Integration von zusätzlichem Domänenwissen von Experten oder externen Wissensquellen, welche zusätzliche technische Merkmale, aber auch semantische Zusammenhänge zwischen den Artikeln bereitstellen könnten.
-% Diese Kombination aus Daten und Metadaten könnte einen vielversprechenden Ansatz für die Modellierung von spezifischeren Variantenunterscheidungen darstellen.
+\begin{quote}
+    \textbf{Artefakt A7: Beantwortung der Forschungsfragen und Ausblick}
+\end{quote}
+
+\begin{itemize}
+    \item Beantwortung der Teilforschungsfragen RQ1 bis RQ4,
+    \item Beantwortung der übergeordneten Forschungsfrage RQ0,
+    \item abschließende Bewertung des entwickelten
+          Empfehlungssystems,
+    \item Einordnung des erreichten Systemstands als
+          Entscheidungsunterstützung,
+    \item identifizierte Weiterentwicklungen der Datengrundlage und
+          der Variantenauflösung,
+    \item Anforderungen an eine praktische Anwenderstudie.
+\end{itemize}

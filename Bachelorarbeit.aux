@@ -644,341 +644,291 @@
 \newlabel{sec:hyperparameter_xgbranker@cref}{{[subsection][4][7,1]7.1.4}{[1][62][]62}{}{}{}}
 \abx@aux@backref{63}{chen2016xgboost}{0}{62}{62}
 \abx@aux@page{63}{62}
-\BKM@entry{id=68,dest={73656374696F6E2E372E32},srcline={332},srcfile={2E2F30315F6B61706974656C2F30375F746563686E69736368655F756D7365747A756E672E746578}}{5C3337365C3337375C303030545C303030725C303030615C303030695C3030306E5C303030695C3030306E5C303030675C303030735C3030302D5C3030305C3034305C303030755C3030306E5C303030645C3030305C3034305C303030565C303030615C3030306C5C303030695C303030645C303030695C303030655C303030725C303030755C3030306E5C303030675C303030735C303030705C303030725C3030306F5C3030307A5C303030655C303030735C30303073}
-\BKM@entry{id=69,dest={73756273656374696F6E2E372E322E31},srcline={339},srcfile={2E2F30315F6B61706974656C2F30375F746563686E69736368655F756D7365747A756E672E746578}}{5C3337365C3337375C303030455C303030695C3030306E5C303030675C303030615C303030625C303030655C3030306E5C3030305C3034305C303030645C303030655C303030735C3030305C3034305C303030585C303030475C303030425C303030525C303030615C3030306E5C3030306B5C303030655C303030725C30303073}
-\BKM@entry{id=70,dest={73756273656374696F6E2E372E322E32},srcline={347},srcfile={2E2F30315F6B61706974656C2F30375F746563686E69736368655F756D7365747A756E672E746578}}{5C3337365C3337375C303030545C303030725C303030615C303030695C3030306E5C303030695C3030306E5C303030675C303030735C303030705C303030725C3030306F5C3030307A5C303030655C303030735C30303073}
+\BKM@entry{id=68,dest={73656374696F6E2E372E32},srcline={334},srcfile={2E2F30315F6B61706974656C2F30375F746563686E69736368655F756D7365747A756E672E746578}}{5C3337365C3337375C303030545C303030725C303030615C303030695C3030306E5C303030695C3030306E5C303030675C303030735C3030302D5C3030305C3034305C303030755C3030306E5C303030645C3030305C3034305C303030565C303030615C3030306C5C303030695C303030645C303030695C303030655C303030725C303030755C3030306E5C303030675C303030735C303030705C303030725C3030306F5C3030307A5C303030655C303030735C30303073}
+\BKM@entry{id=69,dest={73756273656374696F6E2E372E322E31},srcline={341},srcfile={2E2F30315F6B61706974656C2F30375F746563686E69736368655F756D7365747A756E672E746578}}{5C3337365C3337375C303030455C303030695C3030306E5C303030675C303030615C303030625C303030655C3030306E5C3030305C3034305C303030645C303030655C303030735C3030305C3034305C303030585C303030475C303030425C303030525C303030615C3030306E5C3030306B5C303030655C303030725C30303073}
 \@writefile{toc}{\contentsline {section}{\numberline {7.2}Trainings- und Validierungsprozess}{63}{section.7.2}\protected@file@percent }
 \newlabel{sec:trainings_und_validierungsprozess}{{7.2}{63}{Trainings- und Validierungsprozess}{section.7.2}{}}
 \newlabel{sec:trainings_und_validierungsprozess@cref}{{[section][2][7]7.2}{[1][63][]63}{}{}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.2.1}Eingaben des XGBRankers}{63}{subsection.7.2.1}\protected@file@percent }
+\BKM@entry{id=70,dest={73756273656374696F6E2E372E322E32},srcline={349},srcfile={2E2F30315F6B61706974656C2F30375F746563686E69736368655F756D7365747A756E672E746578}}{5C3337365C3337375C303030545C303030725C303030615C303030695C3030306E5C303030695C3030306E5C303030675C303030735C303030705C303030725C3030306F5C3030307A5C303030655C303030735C30303073}
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.2.2}Trainingsprozess}{64}{subsection.7.2.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {7.3}{\ignorespaces  Ausgangsdaten und Entstehung der Fehlplatzierungen innerhalb einer Motor-Rankinggruppe. Die Trainingsanfrage $q_{\mathrm  {Train}}$ wird mit den Makroprofilen A, B und C verglichen. Die daraus gebildeten Vergleichsmerkmale werden in der Trainingsmatrix $\mathbf  {X}_{Train}$ gespeichert, während der Trainingslabelvektor $\mathbf  {y}_{Train}$ die gewünschte Reihenfolge $A>B>C$ vorgibt. Auf Grundlage der bisher gelernten Entscheidungsregeln berechnet der \texttt  {XGBRanker} zunächst die Relevanzscores $2{,}5$, $1{,}4$ und $0{,}8$, wodurch die Modellreihenfolge $C>B>A$ entsteht. Der Vergleich mit der vorgegebenen Soll-Reihenfolge macht die Fehlplatzierungen von Makroprofil A und Makroprofil C sichtbar. }}{65}{figure.caption.36}\protected@file@percent }
-\newlabel{fig:xgbranker_fehlplatzierung}{{7.3}{65}{Ausgangsdaten und Entstehung der Fehlplatzierungen innerhalb einer Motor-Rankinggruppe. Die Trainingsanfrage $q_{\mathrm {Train}}$ wird mit den Makroprofilen A, B und C verglichen. Die daraus gebildeten Vergleichsmerkmale werden in der Trainingsmatrix $\mathbf {X}_{Train}$ gespeichert, während der Trainingslabelvektor $\mathbf {y}_{Train}$ die gewünschte Reihenfolge $A>B>C$ vorgibt. Auf Grundlage der bisher gelernten Entscheidungsregeln berechnet der \texttt {XGBRanker} zunächst die Relevanzscores $2{,}5$, $1{,}4$ und $0{,}8$, wodurch die Modellreihenfolge $C>B>A$ entsteht. Der Vergleich mit der vorgegebenen Soll-Reihenfolge macht die Fehlplatzierungen von Makroprofil A und Makroprofil C sichtbar}{figure.caption.36}{}}
-\newlabel{fig:xgbranker_fehlplatzierung@cref}{{[figure][3][7]7.3}{[1][64][]65}{}{}{}}
-\BKM@entry{id=71,dest={73756273656374696F6E2E372E322E33},srcline={672},srcfile={2E2F30315F6B61706974656C2F30375F746563686E69736368655F756D7365747A756E672E746578}}{5C3337365C3337375C303030485C303030795C303030705C303030655C303030725C303030705C303030615C303030725C303030615C3030306D5C303030655C303030745C303030655C303030725C3030306F5C303030705C303030745C303030695C3030306D5C303030695C303030655C303030725C303030755C3030306E5C30303067}
-\@writefile{lof}{\contentsline {figure}{\numberline {7.4}{\ignorespaces  Korrektur der in Abbildung \ref {fig:xgbranker_fehlplatzierung} erkannten Fehlplatzierungen. Das Lernziel \texttt  {rank:ndcg} leitet aus der Abweichung zwischen Modell- und Soll-Rangliste die Korrekturrichtung der $\lambda $-Gradienten ab. Weitere Entscheidungsbäume nutzen zusätzliche Vergleichsmerkmale, um den Score von Makroprofil A zu erhöhen und den Score von Makroprofil C zu verringern. Die zusammengeführten Baumbeiträge erzeugen schließlich die korrigierte Reihenfolge $A>B>C$. }}{67}{figure.caption.37}\protected@file@percent }
-\newlabel{fig:xgbranker_lambda_korrektur}{{7.4}{67}{Korrektur der in Abbildung \ref {fig:xgbranker_fehlplatzierung} erkannten Fehlplatzierungen. Das Lernziel \texttt {rank:ndcg} leitet aus der Abweichung zwischen Modell- und Soll-Rangliste die Korrekturrichtung der $\lambda $-Gradienten ab. Weitere Entscheidungsbäume nutzen zusätzliche Vergleichsmerkmale, um den Score von Makroprofil A zu erhöhen und den Score von Makroprofil C zu verringern. Die zusammengeführten Baumbeiträge erzeugen schließlich die korrigierte Reihenfolge $A>B>C$}{figure.caption.37}{}}
-\newlabel{fig:xgbranker_lambda_korrektur@cref}{{[figure][4][7]7.4}{[1][66][]67}{}{}{}}
-\BKM@entry{id=72,dest={73756273656374696F6E2E372E322E34},srcline={682},srcfile={2E2F30315F6B61706974656C2F30375F746563686E69736368655F756D7365747A756E672E746578}}{5C3337365C3337375C303030565C303030615C3030306C5C303030695C303030645C303030695C303030655C303030725C303030755C3030306E5C303030675C303030735C303030705C303030725C3030306F5C3030307A5C303030655C303030735C30303073}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2.3}Hyperparameteroptimierung}{68}{subsection.7.2.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2.4}Validierungsprozess}{68}{subsection.7.2.4}\protected@file@percent }
-\newlabel{sec:validierungsprozess}{{7.2.4}{68}{Validierungsprozess}{subsection.7.2.4}{}}
-\newlabel{sec:validierungsprozess@cref}{{[subsection][4][7,2]7.2.4}{[1][68][]68}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {7.5}{\ignorespaces  Validierungsprozess innerhalb der Hyperparameteroptimierung. Das Grid-Search-Verfahren prüft eine Hyperparameterkonfiguration $g_k$ pro Durchlauf. Die Trainingsmatrix $\mathbf  {X}_{Train}$, der Trainingslabelvektor $\mathbf  {y}_{Train}$ und die Anfragekennungen $qid_{Train}$ bleiben dabei unverändert. Das jeweils trainierte Modell wird anschließend ohne weitere Anpassung der Entscheidungsbäume anhand der getrennten Validierungsdaten bewertet. Der XGBRanker berechnet für jedes Anfrage-Kandidat-Paar aus $\mathbf  {X}_{Val}$ einen \texttt  {Relevanzscore\_Validierung}. Innerhalb jeder $qid_{Val}$-Rankinggruppe werden die Kandidaten ausschließlich anhand dieser Scores absteigend sortiert. Die Kandidatenrelevanzen aus $\mathbf  {y}_{Val}$ werden zur Metrikberechnung mitgeführt, beeinflussen die erzeugte Rangfolge jedoch nicht.}}{70}{figure.caption.38}\protected@file@percent }
-\newlabel{fig:grid_search_validierungsprozess}{{7.5}{70}{Validierungsprozess innerhalb der Hyperparameteroptimierung. Das Grid-Search-Verfahren prüft eine Hyperparameterkonfiguration $g_k$ pro Durchlauf. Die Trainingsmatrix $\mathbf {X}_{Train}$, der Trainingslabelvektor $\mathbf {y}_{Train}$ und die Anfragekennungen $qid_{Train}$ bleiben dabei unverändert. Das jeweils trainierte Modell wird anschließend ohne weitere Anpassung der Entscheidungsbäume anhand der getrennten Validierungsdaten bewertet. Der XGBRanker berechnet für jedes Anfrage-Kandidat-Paar aus $\mathbf {X}_{Val}$ einen \texttt {Relevanzscore\_Validierung}. Innerhalb jeder $qid_{Val}$-Rankinggruppe werden die Kandidaten ausschließlich anhand dieser Scores absteigend sortiert. Die Kandidatenrelevanzen aus $\mathbf {y}_{Val}$ werden zur Metrikberechnung mitgeführt, beeinflussen die erzeugte Rangfolge jedoch nicht}{figure.caption.38}{}}
-\newlabel{fig:grid_search_validierungsprozess@cref}{{[figure][5][7]7.5}{[1][69][]70}{}{}{}}
-\BKM@entry{id=73,dest={73656374696F6E2E372E33},srcline={948},srcfile={2E2F30315F6B61706974656C2F30375F746563686E69736368655F756D7365747A756E672E746578}}{5C3337365C3337375C303030545C303030655C303030735C303030745C303030705C303030725C3030306F5C3030307A5C303030655C303030735C30303073}
-\@writefile{lof}{\contentsline {figure}{\numberline {7.6}{\ignorespaces  Bewertung der \texttt  {Kandidatenrangliste\_Validierung}. Die Bewertung erfolgt anahnd Recall@1, Recall@10, MRR und nDCG@10. Recall@1 und Recall@10 werden zu einem gemeinsamen Recall-Wert zusammengeführt. Anschließend bilden Recall, MRR und nDCG@10 zusammenen den Validierungsscore. Der Validierungsscore ermöglicht den Vergleich der Grid-Search-Konfigurationen. Die beste Modellkonfiguration wird an den Testprozess übergeben. }}{73}{figure.caption.39}\protected@file@percent }
-\newlabel{fig:validierungsmetriken_modellauswahl}{{7.6}{73}{Bewertung der \texttt {Kandidatenrangliste\_Validierung}. Die Bewertung erfolgt anahnd Recall@1, Recall@10, MRR und nDCG@10. Recall@1 und Recall@10 werden zu einem gemeinsamen Recall-Wert zusammengeführt. Anschließend bilden Recall, MRR und nDCG@10 zusammenen den Validierungsscore. Der Validierungsscore ermöglicht den Vergleich der Grid-Search-Konfigurationen. Die beste Modellkonfiguration wird an den Testprozess übergeben}{figure.caption.39}{}}
-\newlabel{fig:validierungsmetriken_modellauswahl@cref}{{[figure][6][7]7.6}{[1][72][]73}{}{}{}}
-\BKM@entry{id=74,dest={73656374696F6E2E372E34},srcline={967},srcfile={2E2F30315F6B61706974656C2F30375F746563686E69736368655F756D7365747A756E672E746578}}{5C3337365C3337375C303030415C3030306E5C303030775C303030655C3030306E5C303030645C303030755C3030306E5C303030675C303030735C303030705C303030725C3030306F5C3030307A5C303030655C303030735C30303073}
-\@writefile{toc}{\contentsline {section}{\numberline {7.3}Testprozess}{74}{section.7.3}\protected@file@percent }
-\newlabel{sec:testprozess}{{7.3}{74}{Testprozess}{section.7.3}{}}
-\newlabel{sec:testprozess@cref}{{[section][3][7]7.3}{[1][73][]74}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7.4}Anwendungsprozess}{74}{section.7.4}\protected@file@percent }
-\newlabel{sec:anwendungsprozess_technische_umsetzung}{{7.4}{74}{Anwendungsprozess}{section.7.4}{}}
-\newlabel{sec:anwendungsprozess_technische_umsetzung@cref}{{[section][4][7]7.4}{[1][74][]74}{}{}{}}
-\BKM@entry{id=75,dest={73656374696F6E2E372E35},srcline={991},srcfile={2E2F30315F6B61706974656C2F30375F746563686E69736368655F756D7365747A756E672E746578}}{5C3337365C3337375C3030304B5C303030615C303030705C303030695C303030745C303030655C3030306C5C303030655C303030725C303030675C303030655C303030625C3030306E5C303030695C30303073}
-\@writefile{toc}{\contentsline {section}{\numberline {7.5}Kapitelergebnis}{75}{section.7.5}\protected@file@percent }
-\newlabel{sec:kapitelergebnis_technische_umsetzung}{{7.5}{75}{Kapitelergebnis}{section.7.5}{}}
-\newlabel{sec:kapitelergebnis_technische_umsetzung@cref}{{[section][5][7]7.5}{[1][75][]75}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7.3}{\ignorespaces  Ausgangsdaten und Entstehung der Fehlplatzierungen innerhalb einer Motor-Rankinggruppe. Die Trainingsanfrage $q_{\mathrm  {Train}}$ wird mit den Makroprofilen A, B und C verglichen. Die daraus gebildeten Vergleichsmerkmale werden in der Trainingsmatrix $\mathbf  {X}_{Train}$ gespeichert, während der Trainingslabelvektor $\mathbf  {y}_{Train}$ die gewünschte Reihenfolge $A>B>C$ vorgibt. Auf Grundlage der bisher gelernten Entscheidungsregeln berechnet der \texttt  {XGBRanker} zunächst die Relevanzscores $2{,}5$, $1{,}4$ und $0{,}8$, wodurch die Modellreihenfolge $C>B>A$ entsteht. Der Vergleich mit der vorgegebenen Soll-Reihenfolge macht die Fehlplatzierungen von Makroprofil A und Makroprofil C sichtbar. }}{66}{figure.caption.36}\protected@file@percent }
+\newlabel{fig:xgbranker_fehlplatzierung}{{7.3}{66}{Ausgangsdaten und Entstehung der Fehlplatzierungen innerhalb einer Motor-Rankinggruppe. Die Trainingsanfrage $q_{\mathrm {Train}}$ wird mit den Makroprofilen A, B und C verglichen. Die daraus gebildeten Vergleichsmerkmale werden in der Trainingsmatrix $\mathbf {X}_{Train}$ gespeichert, während der Trainingslabelvektor $\mathbf {y}_{Train}$ die gewünschte Reihenfolge $A>B>C$ vorgibt. Auf Grundlage der bisher gelernten Entscheidungsregeln berechnet der \texttt {XGBRanker} zunächst die Relevanzscores $2{,}5$, $1{,}4$ und $0{,}8$, wodurch die Modellreihenfolge $C>B>A$ entsteht. Der Vergleich mit der vorgegebenen Soll-Reihenfolge macht die Fehlplatzierungen von Makroprofil A und Makroprofil C sichtbar}{figure.caption.36}{}}
+\newlabel{fig:xgbranker_fehlplatzierung@cref}{{[figure][3][7]7.3}{[1][65][]66}{}{}{}}
+\BKM@entry{id=71,dest={73756273656374696F6E2E372E322E33},srcline={674},srcfile={2E2F30315F6B61706974656C2F30375F746563686E69736368655F756D7365747A756E672E746578}}{5C3337365C3337375C303030485C303030795C303030705C303030655C303030725C303030705C303030615C303030725C303030615C3030306D5C303030655C303030745C303030655C303030725C3030306F5C303030705C303030745C303030695C3030306D5C303030695C303030655C303030725C303030755C3030306E5C30303067}
+\@writefile{lof}{\contentsline {figure}{\numberline {7.4}{\ignorespaces  Korrektur der in Abbildung \ref {fig:xgbranker_fehlplatzierung} erkannten Fehlplatzierungen. Das Lernziel \texttt  {rank:ndcg} leitet aus der Abweichung zwischen Modell- und Soll-Rangliste die Korrekturrichtung der $\lambda $-Gradienten ab. Weitere Entscheidungsbäume nutzen zusätzliche Vergleichsmerkmale, um den Score von Makroprofil A zu erhöhen und den Score von Makroprofil C zu verringern. Die zusammengeführten Baumbeiträge erzeugen schließlich die korrigierte Reihenfolge $A>B>C$. }}{68}{figure.caption.37}\protected@file@percent }
+\newlabel{fig:xgbranker_lambda_korrektur}{{7.4}{68}{Korrektur der in Abbildung \ref {fig:xgbranker_fehlplatzierung} erkannten Fehlplatzierungen. Das Lernziel \texttt {rank:ndcg} leitet aus der Abweichung zwischen Modell- und Soll-Rangliste die Korrekturrichtung der $\lambda $-Gradienten ab. Weitere Entscheidungsbäume nutzen zusätzliche Vergleichsmerkmale, um den Score von Makroprofil A zu erhöhen und den Score von Makroprofil C zu verringern. Die zusammengeführten Baumbeiträge erzeugen schließlich die korrigierte Reihenfolge $A>B>C$}{figure.caption.37}{}}
+\newlabel{fig:xgbranker_lambda_korrektur@cref}{{[figure][4][7]7.4}{[1][67][]68}{}{}{}}
+\BKM@entry{id=72,dest={73756273656374696F6E2E372E322E34},srcline={684},srcfile={2E2F30315F6B61706974656C2F30375F746563686E69736368655F756D7365747A756E672E746578}}{5C3337365C3337375C303030565C303030615C3030306C5C303030695C303030645C303030695C303030655C303030725C303030755C3030306E5C303030675C303030735C303030705C303030725C3030306F5C3030307A5C303030655C303030735C30303073}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2.3}Hyperparameteroptimierung}{69}{subsection.7.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2.4}Validierungsprozess}{69}{subsection.7.2.4}\protected@file@percent }
+\newlabel{sec:validierungsprozess}{{7.2.4}{69}{Validierungsprozess}{subsection.7.2.4}{}}
+\newlabel{sec:validierungsprozess@cref}{{[subsection][4][7,2]7.2.4}{[1][69][]69}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7.5}{\ignorespaces  Validierungsprozess innerhalb der Hyperparameteroptimierung. Das Grid-Search-Verfahren prüft eine Hyperparameterkonfiguration $g_k$ pro Durchlauf. Die Trainingsmatrix $\mathbf  {X}_{Train}$, der Trainingslabelvektor $\mathbf  {y}_{Train}$ und die Anfragekennungen $qid_{Train}$ bleiben dabei unverändert. Das jeweils trainierte Modell wird anschließend ohne weitere Anpassung der Entscheidungsbäume anhand der getrennten Validierungsdaten bewertet. Der XGBRanker berechnet für jedes Anfrage-Kandidat-Paar aus $\mathbf  {X}_{Val}$ einen \texttt  {Relevanzscore\_Validierung}. Innerhalb jeder $qid_{Val}$-Rankinggruppe werden die Kandidaten ausschließlich anhand dieser Scores absteigend sortiert. Die Kandidatenrelevanzen aus $\mathbf  {y}_{Val}$ werden zur Metrikberechnung mitgeführt, beeinflussen die erzeugte Rangfolge jedoch nicht.}}{71}{figure.caption.38}\protected@file@percent }
+\newlabel{fig:grid_search_validierungsprozess}{{7.5}{71}{Validierungsprozess innerhalb der Hyperparameteroptimierung. Das Grid-Search-Verfahren prüft eine Hyperparameterkonfiguration $g_k$ pro Durchlauf. Die Trainingsmatrix $\mathbf {X}_{Train}$, der Trainingslabelvektor $\mathbf {y}_{Train}$ und die Anfragekennungen $qid_{Train}$ bleiben dabei unverändert. Das jeweils trainierte Modell wird anschließend ohne weitere Anpassung der Entscheidungsbäume anhand der getrennten Validierungsdaten bewertet. Der XGBRanker berechnet für jedes Anfrage-Kandidat-Paar aus $\mathbf {X}_{Val}$ einen \texttt {Relevanzscore\_Validierung}. Innerhalb jeder $qid_{Val}$-Rankinggruppe werden die Kandidaten ausschließlich anhand dieser Scores absteigend sortiert. Die Kandidatenrelevanzen aus $\mathbf {y}_{Val}$ werden zur Metrikberechnung mitgeführt, beeinflussen die erzeugte Rangfolge jedoch nicht}{figure.caption.38}{}}
+\newlabel{fig:grid_search_validierungsprozess@cref}{{[figure][5][7]7.5}{[1][70][]71}{}{}{}}
+\BKM@entry{id=73,dest={73656374696F6E2E372E33},srcline={950},srcfile={2E2F30315F6B61706974656C2F30375F746563686E69736368655F756D7365747A756E672E746578}}{5C3337365C3337375C303030545C303030655C303030735C303030745C303030705C303030725C3030306F5C3030307A5C303030655C303030735C30303073}
+\@writefile{lof}{\contentsline {figure}{\numberline {7.6}{\ignorespaces  Bewertung der \texttt  {Kandidatenrangliste\_Validierung}. Die Bewertung erfolgt anahnd Recall@1, Recall@10, MRR und nDCG@10. Recall@1 und Recall@10 werden zu einem gemeinsamen Recall-Wert zusammengeführt. Anschließend bilden Recall, MRR und nDCG@10 zusammenen den Validierungsscore. Der Validierungsscore ermöglicht den Vergleich der Grid-Search-Konfigurationen. Die beste Modellkonfiguration wird an den Testprozess übergeben. }}{74}{figure.caption.39}\protected@file@percent }
+\newlabel{fig:validierungsmetriken_modellauswahl}{{7.6}{74}{Bewertung der \texttt {Kandidatenrangliste\_Validierung}. Die Bewertung erfolgt anahnd Recall@1, Recall@10, MRR und nDCG@10. Recall@1 und Recall@10 werden zu einem gemeinsamen Recall-Wert zusammengeführt. Anschließend bilden Recall, MRR und nDCG@10 zusammenen den Validierungsscore. Der Validierungsscore ermöglicht den Vergleich der Grid-Search-Konfigurationen. Die beste Modellkonfiguration wird an den Testprozess übergeben}{figure.caption.39}{}}
+\newlabel{fig:validierungsmetriken_modellauswahl@cref}{{[figure][6][7]7.6}{[1][73][]74}{}{}{}}
+\BKM@entry{id=74,dest={73656374696F6E2E372E34},srcline={969},srcfile={2E2F30315F6B61706974656C2F30375F746563686E69736368655F756D7365747A756E672E746578}}{5C3337365C3337375C303030415C3030306E5C303030775C303030655C3030306E5C303030645C303030755C3030306E5C303030675C303030735C303030705C303030725C3030306F5C3030307A5C303030655C303030735C30303073}
+\@writefile{toc}{\contentsline {section}{\numberline {7.3}Testprozess}{75}{section.7.3}\protected@file@percent }
+\newlabel{sec:testprozess}{{7.3}{75}{Testprozess}{section.7.3}{}}
+\newlabel{sec:testprozess@cref}{{[section][3][7]7.3}{[1][74][]75}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.4}Anwendungsprozess}{75}{section.7.4}\protected@file@percent }
+\newlabel{sec:anwendungsprozess_technische_umsetzung}{{7.4}{75}{Anwendungsprozess}{section.7.4}{}}
+\newlabel{sec:anwendungsprozess_technische_umsetzung@cref}{{[section][4][7]7.4}{[1][75][]75}{}{}{}}
+\BKM@entry{id=75,dest={73656374696F6E2E372E35},srcline={993},srcfile={2E2F30315F6B61706974656C2F30375F746563686E69736368655F756D7365747A756E672E746578}}{5C3337365C3337375C3030304B5C303030615C303030705C303030695C303030745C303030655C3030306C5C303030655C303030725C303030675C303030655C303030625C3030306E5C303030695C30303073}
+\@writefile{toc}{\contentsline {section}{\numberline {7.5}Kapitelergebnis}{76}{section.7.5}\protected@file@percent }
+\newlabel{sec:kapitelergebnis_technische_umsetzung}{{7.5}{76}{Kapitelergebnis}{section.7.5}{}}
+\newlabel{sec:kapitelergebnis_technische_umsetzung@cref}{{[section][5][7]7.5}{[1][76][]76}{}{}{}}
 \BKM@entry{id=76,dest={636861707465722E38},srcline={1},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030455C303030765C303030615C3030306C5C303030755C303030615C303030745C303030695C3030306F5C3030306E5C3030305C3034305C303030645C303030655C303030735C3030305C3034305C303030455C3030306D5C303030705C303030665C303030655C303030685C3030306C5C303030755C3030306E5C303030675C303030735C303030735C303030795C303030735C303030745C303030655C3030306D5C30303073}
-\BKM@entry{id=77,dest={73656374696F6E2E382E31},srcline={10},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030455C303030765C303030615C3030306C5C303030755C303030615C303030745C303030695C3030306F5C3030306E5C303030735C303030675C303030725C303030755C3030306E5C303030645C3030306C5C303030615C303030675C30303065}
-\BKM@entry{id=78,dest={73656374696F6E2E382E32},srcline={22},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030545C303030725C303030615C303030695C3030306E5C303030695C3030306E5C303030675C303030735C3030302D5C3030305C3034305C303030755C3030306E5C303030645C3030305C3034305C303030475C303030655C3030306E5C303030655C303030725C303030615C3030306C5C303030695C303030735C303030695C303030655C303030725C303030755C3030306E5C303030675C303030735C303030765C303030655C303030725C303030685C303030615C3030306C5C303030745C303030655C3030306E}
-\@writefile{toc}{\contentsline {chapter}{\numberline {8}Evaluation des Empfehlungssystems}{76}{chapter.8}\protected@file@percent }
+\BKM@entry{id=77,dest={73656374696F6E2E382E31},srcline={9},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030455C303030765C303030615C3030306C5C303030755C303030615C303030745C303030695C3030306F5C3030306E5C303030735C303030675C303030725C303030755C3030306E5C303030645C3030306C5C303030615C303030675C30303065}
+\BKM@entry{id=78,dest={73656374696F6E2E382E32},srcline={20},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030455C303030725C303030675C303030655C303030625C3030306E5C303030695C303030735C303030735C303030655C3030305C3034305C303030645C303030655C303030735C3030305C3034305C303030565C303030615C3030306C5C303030695C303030645C303030695C303030655C303030725C303030755C3030306E5C303030675C303030735C3030302D5C3030305C3034305C303030755C3030306E5C303030645C3030305C3034305C303030545C303030655C303030735C303030745C303030705C303030725C3030306F5C3030307A5C303030655C303030735C303030735C303030655C30303073}
+\BKM@entry{id=79,dest={73756273656374696F6E2E382E322E31},srcline={23},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030415C303030755C303030735C303030705C303030725C3030305C3334345C303030675C303030755C3030306E5C303030675C303030655C3030306E5C3030305C3034305C303030645C303030655C303030725C3030305C3034305C303030485C303030795C303030705C303030655C303030725C303030705C303030615C303030725C303030615C3030306D5C303030655C303030745C303030655C30303072}
+\@writefile{toc}{\contentsline {chapter}{\numberline {8}Evaluation des Empfehlungssystems}{77}{chapter.8}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
 \@writefile{lol}{\addvspace {10\p@ }}
-\newlabel{refsegment:09}{{8}{76}{Evaluation des Empfehlungssystems}{chapter.8}{}}
-\newlabel{refsegment:09@cref}{{[chapter][8][]8}{[1][76][]76}{}{}{}}
-\newlabel{chap:evaluation_des_empfehlungssystems}{{8}{76}{Evaluation des Empfehlungssystems}{chapter.8}{}}
-\newlabel{chap:evaluation_des_empfehlungssystems@cref}{{[chapter][8][]8}{[1][76][]76}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8.1}Evaluationsgrundlage}{76}{section.8.1}\protected@file@percent }
-\newlabel{sec:evaluationsgrundlage}{{8.1}{76}{Evaluationsgrundlage}{section.8.1}{}}
-\newlabel{sec:evaluationsgrundlage@cref}{{[section][1][8]8.1}{[1][76][]76}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8.2}Trainings- und Generalisierungsverhalten}{76}{section.8.2}\protected@file@percent }
-\newlabel{sec:trainings_und_generalisierungsverhalten}{{8.2}{76}{Trainings- und Generalisierungsverhalten}{section.8.2}{}}
-\newlabel{sec:trainings_und_generalisierungsverhalten@cref}{{[section][2][8]8.2}{[1][76][]76}{}{}{}}
-\BKM@entry{id=79,dest={73656374696F6E2E382E33},srcline={53},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030455C303030725C303030675C303030655C303030625C3030306E5C303030695C303030735C303030735C303030655C3030305C3034305C303030645C303030655C303030725C3030305C3034305C303030485C303030795C303030705C303030655C303030725C303030705C303030615C303030725C303030615C3030306D5C303030655C303030745C303030655C303030725C3030306F5C303030705C303030745C303030695C3030306D5C303030695C303030655C303030725C303030755C3030306E5C30303067}
-\BKM@entry{id=80,dest={73756273656374696F6E2E382E332E31},srcline={59},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030415C303030755C303030735C303030775C303030655C303030725C303030745C303030755C3030306E5C303030675C3030305C3034305C303030645C303030655C303030725C3030305C3034305C303030485C303030795C303030705C303030655C303030725C303030705C303030615C303030725C303030615C3030306D5C303030655C303030745C303030655C303030725C303030625C303030655C303030725C303030655C303030695C303030635C303030685C30303065}
-\@writefile{toc}{\contentsline {section}{\numberline {8.3}Ergebnisse der Hyperparameteroptimierung}{78}{section.8.3}\protected@file@percent }
-\newlabel{sec:ergebnisse_der_hyperparameteroptimierung}{{8.3}{78}{Ergebnisse der Hyperparameteroptimierung}{section.8.3}{}}
-\newlabel{sec:ergebnisse_der_hyperparameteroptimierung@cref}{{[section][3][8]8.3}{[1][77][]78}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.3.1}Auswertung der Hyperparameterbereiche}{78}{subsection.8.3.1}\protected@file@percent }
-\newlabel{sec:auswertung_der_hyperparameterbereiche}{{8.3.1}{78}{Auswertung der Hyperparameterbereiche}{subsection.8.3.1}{}}
-\newlabel{sec:auswertung_der_hyperparameterbereiche@cref}{{[subsection][1][8,3]8.3.1}{[1][78][]78}{}{}{}}
+\newlabel{refsegment:09}{{8}{77}{Evaluation des Empfehlungssystems}{chapter.8}{}}
+\newlabel{refsegment:09@cref}{{[chapter][8][]8}{[1][77][]77}{}{}{}}
+\newlabel{chap:evaluation_des_empfehlungssystems}{{8}{77}{Evaluation des Empfehlungssystems}{chapter.8}{}}
+\newlabel{chap:evaluation_des_empfehlungssystems@cref}{{[chapter][8][]8}{[1][77][]77}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8.1}Evaluationsgrundlage}{77}{section.8.1}\protected@file@percent }
+\newlabel{sec:evaluationsgrundlage}{{8.1}{77}{Evaluationsgrundlage}{section.8.1}{}}
+\newlabel{sec:evaluationsgrundlage@cref}{{[section][1][8]8.1}{[1][77][]77}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8.2}Ergebnisse des Validierungs- und Testprozesses}{77}{section.8.2}\protected@file@percent }
+\newlabel{sec:ergebnisse_des_hyperparameteroptimierung}{{8.2}{77}{Ergebnisse des Validierungs- und Testprozesses}{section.8.2}{}}
+\newlabel{sec:ergebnisse_des_hyperparameteroptimierung@cref}{{[section][2][8]8.2}{[1][77][]77}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2.1}Ausprägungen der Hyperparameter}{77}{subsection.8.2.1}\protected@file@percent }
+\newlabel{sec:ausprägungen_der_hyperparameter}{{8.2.1}{77}{Ausprägungen der Hyperparameter}{subsection.8.2.1}{}}
+\newlabel{sec:ausprägungen_der_hyperparameter@cref}{{[subsection][1][8,2]8.2.1}{[1][77][]77}{}{}{}}
+\BKM@entry{id=80,dest={73756273656374696F6E2E382E322E32},srcline={40},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C3030304B5C3030306F5C3030306E5C303030665C303030695C303030675C303030755C303030725C303030615C303030745C303030695C3030306F5C3030306E5C3030305C3034305C303030645C303030655C303030725C3030305C3034305C303030655C303030725C303030735C303030745C303030655C3030306E5C3030305C3034305C303030475C303030725C303030695C303030645C3030305C3034305C303030535C303030655C303030615C303030725C303030635C30303068}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2.2}Konfiguration der ersten Grid Search}{78}{subsection.8.2.2}\protected@file@percent }
+\newlabel{sec:konfiguration_der_ersten_grid_search}{{8.2.2}{78}{Konfiguration der ersten Grid Search}{subsection.8.2.2}{}}
+\newlabel{sec:konfiguration_der_ersten_grid_search@cref}{{[subsection][2][8,2]8.2.2}{[1][78][]78}{}{}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {8.1}{\ignorespaces Untersuchte Hyperparameterbereiche}}{78}{table.caption.40}\protected@file@percent }
-\newlabel{tab:hyperparameterbereiche}{{8.1}{78}{Untersuchte Hyperparameterbereiche}{table.caption.40}{}}
-\newlabel{tab:hyperparameterbereiche@cref}{{[table][1][8]8.1}{[1][78][]78}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {8.2}{\ignorespaces Ergebnisse der zweiten Grid-Search}}{79}{table.caption.41}\protected@file@percent }
-\newlabel{tab:hyperparameterergebnisse}{{8.2}{79}{Ergebnisse der zweiten Grid-Search}{table.caption.41}{}}
-\newlabel{tab:hyperparameterergebnisse@cref}{{[table][2][8]8.2}{[1][79][]79}{}{}{}}
-\BKM@entry{id=81,dest={73756273656374696F6E2E382E332E32},srcline={154},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030425C303030655C303030675C303030725C303030655C3030306E5C3030307A5C303030755C3030306E5C303030675C3030305C3034305C303030645C303030655C303030725C3030305C3034305C303030775C303030655C303030695C303030745C303030655C303030725C303030655C3030306E5C3030305C3034305C303030485C303030795C303030705C303030655C303030725C303030705C303030615C303030725C303030615C3030306D5C303030655C303030745C303030655C303030725C3030306F5C303030705C303030745C303030695C3030306D5C303030695C303030655C303030725C303030755C3030306E5C30303067}
-\@writefile{lot}{\contentsline {table}{\numberline {8.3}{\ignorespaces Ausgewählte Hyperparameterkonfiguration}}{80}{table.caption.42}\protected@file@percent }
-\newlabel{tab:ausgewaehlte_hyperparameterkonfiguration}{{8.3}{80}{Ausgewählte Hyperparameterkonfiguration}{table.caption.42}{}}
-\newlabel{tab:ausgewaehlte_hyperparameterkonfiguration@cref}{{[table][3][8]8.3}{[1][80][]80}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.3.2}Begrenzung der weiteren Hyperparameteroptimierung}{80}{subsection.8.3.2}\protected@file@percent }
-\newlabel{sec:begrenzung_der_weiteren_hyperparameteroptimierung}{{8.3.2}{80}{Begrenzung der weiteren Hyperparameteroptimierung}{subsection.8.3.2}{}}
-\newlabel{sec:begrenzung_der_weiteren_hyperparameteroptimierung@cref}{{[subsection][2][8,3]8.3.2}{[1][80][]80}{}{}{}}
-\BKM@entry{id=82,dest={73756273656374696F6E2E382E332E33},srcline={177},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C3030304D5C3030306F5C303030645C303030655C3030306C5C3030306C5C3030306B5C3030306F5C3030306D5C303030705C3030306C5C303030655C303030785C303030695C303030745C3030305C3334345C303030745C3030305C3034305C303030755C3030306E5C303030645C3030305C3034305C3030304C5C303030655C303030725C3030306E5C303030765C303030655C303030725C3030306C5C303030615C303030755C30303066}
-\BKM@entry{id=83,dest={73756273656374696F6E2E382E332E34},srcline={180},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030525C303030655C303030675C303030755C3030306C5C303030615C303030725C303030695C303030735C303030695C303030655C303030725C303030755C3030306E5C303030675C3030305C3034305C303030755C3030306E5C303030645C3030305C3034305C3030304D5C303030655C303030725C3030306B5C3030306D5C303030615C3030306C5C303030735C303030615C303030755C303030735C303030775C303030615C303030685C3030306C}
-\BKM@entry{id=84,dest={73756273656374696F6E2E382E332E35},srcline={183},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030415C303030755C303030735C303030775C303030615C303030685C3030306C5C3030305C3034305C303030755C3030306E5C303030645C3030305C3034305C303030535C303030745C303030615C303030625C303030695C3030306C5C303030695C303030745C3030305C3334345C303030745C3030305C3034305C303030645C303030655C303030725C3030305C3034305C3030304D5C3030306F5C303030645C303030655C3030306C5C3030306C5C3030306B5C3030306F5C3030306E5C303030665C303030695C303030675C303030755C303030725C303030615C303030745C303030695C3030306F5C3030306E}
-\BKM@entry{id=85,dest={73656374696F6E2E382E34},srcline={186},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030565C303030615C3030306C5C303030695C303030645C303030695C303030655C303030725C303030755C3030306E5C303030675C303030735C3030302D5C3030305C3034305C303030755C3030306E5C303030645C3030305C3034305C303030545C303030655C303030735C303030745C303030655C303030725C303030675C303030655C303030625C3030306E5C303030695C303030735C303030735C30303065}
-\BKM@entry{id=86,dest={73756273656374696F6E2E382E342E31},srcline={189},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030455C303030725C303030725C303030655C303030695C303030635C303030685C303030745C303030655C3030305C3034305C303030455C3030306D5C303030705C303030665C303030655C303030685C3030306C5C303030755C3030306E5C303030675C303030735C303030715C303030755C303030615C3030306C5C303030695C303030745C3030305C3334345C30303074}
-\BKM@entry{id=87,dest={73756273656374696F6E2E382E342E32},srcline={192},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030455C303030695C3030306E5C303030665C3030306C5C303030755C303030735C303030735C3030305C3034305C303030645C303030655C303030725C3030305C3034305C303030445C303030615C303030745C303030655C3030306E5C303030675C303030725C303030755C3030306E5C303030645C3030306C5C303030615C303030675C30303065}
-\BKM@entry{id=88,dest={73756273656374696F6E2E382E342E33},srcline={195},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030415C3030306E5C303030615C3030306C5C303030795C303030735C303030655C3030305C3034305C303030645C303030655C303030725C3030305C3034305C3030304B5C303030615C3030306E5C303030645C303030695C303030645C303030615C303030745C303030655C3030306E5C303030725C303030655C3030306C5C303030655C303030765C303030615C3030306E5C3030307A5C303030655C3030306E5C3030305C3034305C303030755C3030306E5C303030645C3030305C3034305C303030465C303030655C303030685C3030306C5C303030705C3030306C5C303030615C303030745C3030307A5C303030695C303030655C303030725C303030755C3030306E5C303030675C303030655C3030306E}
-\BKM@entry{id=89,dest={73656374696F6E2E382E35},srcline={198},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C3030304B5C303030725C303030695C303030745C303030695C303030735C303030635C303030685C303030655C3030305C3034305C303030425C303030655C303030775C303030655C303030725C303030745C303030755C3030306E5C303030675C3030305C3034305C303030755C3030306E5C303030645C3030305C3034305C303030425C303030655C303030615C3030306E5C303030745C303030775C3030306F5C303030725C303030745C303030755C3030306E5C303030675C3030305C3034305C303030645C303030655C303030725C3030305C3034305C303030465C3030306F5C303030725C303030735C303030635C303030685C303030755C3030306E5C303030675C303030735C303030665C303030725C303030615C303030675C303030655C3030305C3034305C303030525C303030515C30303033}
-\BKM@entry{id=90,dest={73656374696F6E2E382E36},srcline={201},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C3030304B5C303030615C303030705C303030695C303030745C303030655C3030306C5C303030655C303030725C303030675C303030655C303030625C3030306E5C303030695C30303073}
-\@writefile{lot}{\contentsline {table}{\numberline {8.4}{\ignorespaces Testergebnisse der beiden Grid Searches}}{81}{table.caption.43}\protected@file@percent }
-\newlabel{tab:vergleich_grid_searches_test}{{8.4}{81}{Testergebnisse der beiden Grid Searches}{table.caption.43}{}}
-\newlabel{tab:vergleich_grid_searches_test@cref}{{[table][4][8]8.4}{[1][80][]81}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.3.3}Modellkomplexität und Lernverlauf}{82}{subsection.8.3.3}\protected@file@percent }
-\newlabel{sec:modellkomplexitaet_und_lernverlauf}{{8.3.3}{82}{Modellkomplexität und Lernverlauf}{subsection.8.3.3}{}}
-\newlabel{sec:modellkomplexitaet_und_lernverlauf@cref}{{[subsection][3][8,3]8.3.3}{[1][81][]82}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.3.4}Regularisierung und Merkmalsauswahl}{82}{subsection.8.3.4}\protected@file@percent }
-\newlabel{sec:regularisierung_und_merkmalsauswahl}{{8.3.4}{82}{Regularisierung und Merkmalsauswahl}{subsection.8.3.4}{}}
-\newlabel{sec:regularisierung_und_merkmalsauswahl@cref}{{[subsection][4][8,3]8.3.4}{[1][81][]82}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.3.5}Auswahl und Stabilität der Modellkonfiguration}{82}{subsection.8.3.5}\protected@file@percent }
-\newlabel{sec:auswahl_und_stabilitaet_modellkonfiguration}{{8.3.5}{82}{Auswahl und Stabilität der Modellkonfiguration}{subsection.8.3.5}{}}
-\newlabel{sec:auswahl_und_stabilitaet_modellkonfiguration@cref}{{[subsection][5][8,3]8.3.5}{[1][81][]82}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8.4}Validierungs- und Testergebnisse}{82}{section.8.4}\protected@file@percent }
-\newlabel{sec:validierungs_und_testergebnisse}{{8.4}{82}{Validierungs- und Testergebnisse}{section.8.4}{}}
-\newlabel{sec:validierungs_und_testergebnisse@cref}{{[section][4][8]8.4}{[1][81][]82}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.4.1}Erreichte Empfehlungsqualität}{82}{subsection.8.4.1}\protected@file@percent }
-\newlabel{sec:erreichte_empfehlungsqualitaet}{{8.4.1}{82}{Erreichte Empfehlungsqualität}{subsection.8.4.1}{}}
-\newlabel{sec:erreichte_empfehlungsqualitaet@cref}{{[subsection][1][8,4]8.4.1}{[1][81][]82}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.4.2}Einfluss der Datengrundlage}{82}{subsection.8.4.2}\protected@file@percent }
-\newlabel{sec:einfluss_der_datengrundlage_evaluation}{{8.4.2}{82}{Einfluss der Datengrundlage}{subsection.8.4.2}{}}
-\newlabel{sec:einfluss_der_datengrundlage_evaluation@cref}{{[subsection][2][8,4]8.4.2}{[1][81][]82}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.4.3}Analyse der Kandidatenrelevanzen und Fehlplatzierungen}{82}{subsection.8.4.3}\protected@file@percent }
-\newlabel{sec:analyse_kandidatenrelevanzen_fehlplatzierungen}{{8.4.3}{82}{Analyse der Kandidatenrelevanzen und Fehlplatzierungen}{subsection.8.4.3}{}}
-\newlabel{sec:analyse_kandidatenrelevanzen_fehlplatzierungen@cref}{{[subsection][3][8,4]8.4.3}{[1][81][]82}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8.5}Kritische Bewertung und Beantwortung der Forschungsfrage RQ3}{82}{section.8.5}\protected@file@percent }
-\newlabel{sec:kritische_bewertung_und_rq3}{{8.5}{82}{Kritische Bewertung und Beantwortung der Forschungsfrage RQ3}{section.8.5}{}}
-\newlabel{sec:kritische_bewertung_und_rq3@cref}{{[section][5][8]8.5}{[1][81][]82}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8.6}Kapitelergebnis}{82}{section.8.6}\protected@file@percent }
-\newlabel{sec:kapitelergebnis_evaluation}{{8.6}{82}{Kapitelergebnis}{section.8.6}{}}
-\newlabel{sec:kapitelergebnis_evaluation@cref}{{[section][6][8]8.6}{[1][81][]82}{}{}{}}
-\BKM@entry{id=91,dest={636861707465722E39},srcline={3},srcfile={2E2F30315F6B61706974656C2F30395F6469736B757373696F6E2E746578}}{5C3337365C3337375C303030445C303030695C303030735C3030306B5C303030755C303030735C303030735C303030695C3030306F5C3030306E}
-\BKM@entry{id=92,dest={73656374696F6E2E392E31},srcline={6},srcfile={2E2F30315F6B61706974656C2F30395F6469736B757373696F6E2E746578}}{5C3337365C3337375C3030304E5C303030755C303030745C3030307A5C303030655C3030306E5C303030625C303030655C303030775C303030655C303030725C303030745C303030755C3030306E5C30303067}
-\BKM@entry{id=93,dest={73656374696F6E2E392E32},srcline={11},srcfile={2E2F30315F6B61706974656C2F30395F6469736B757373696F6E2E746578}}{5C3337365C3337375C303030575C303030695C303030725C303030745C303030735C303030635C303030685C303030615C303030665C303030745C3030306C5C303030695C303030635C303030685C303030655C3030305C3034305C303030425C303030655C303030745C303030725C303030615C303030635C303030685C303030745C303030755C3030306E5C30303067}
-\BKM@entry{id=94,dest={73656374696F6E2E392E33},srcline={15},srcfile={2E2F30315F6B61706974656C2F30395F6469736B757373696F6E2E746578}}{5C3337365C3337375C303030475C303030725C303030655C3030306E5C3030307A5C303030655C3030306E}
-\@writefile{toc}{\contentsline {chapter}{\numberline {9}Diskussion}{83}{chapter.9}\protected@file@percent }
+\newlabel{tab:konfiguration_ersten_grid_search}{{8.1}{78}{Untersuchte Hyperparameterbereiche}{table.caption.40}{}}
+\newlabel{tab:konfiguration_ersten_grid_search@cref}{{[table][1][8]8.1}{[1][78][]78}{}{}{}}
+\BKM@entry{id=81,dest={73756273656374696F6E2E382E322E33},srcline={90},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030455C303030725C303030675C303030655C303030625C3030306E5C303030695C303030735C303030735C303030655C3030305C3034305C303030645C303030655C303030725C3030305C3034305C303030655C303030725C303030735C303030745C303030655C3030306E5C3030305C3034305C303030475C303030725C303030695C303030645C3030305C3034305C303030535C303030655C303030615C303030725C303030635C30303068}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2.3}Ergebnisse der ersten Grid Search}{79}{subsection.8.2.3}\protected@file@percent }
+\newlabel{sec:ergebnisse_der_ersten_grid_search}{{8.2.3}{79}{Ergebnisse der ersten Grid Search}{subsection.8.2.3}{}}
+\newlabel{sec:ergebnisse_der_ersten_grid_search@cref}{{[subsection][3][8,2]8.2.3}{[1][79][]79}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8.2}{\ignorespaces Ergebnisse der ersten Grid Search}}{80}{table.caption.41}\protected@file@percent }
+\newlabel{tab:ergebnisse_erste_grid_search}{{8.2}{80}{Ergebnisse der ersten Grid Search}{table.caption.41}{}}
+\newlabel{tab:ergebnisse_erste_grid_search@cref}{{[table][2][8]8.2}{[1][79][]80}{}{}{}}
+\BKM@entry{id=82,dest={73756273656374696F6E2E382E322E34},srcline={145},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C3030304B5C3030306F5C3030306E5C303030665C303030695C303030675C303030755C303030725C303030615C303030745C303030695C3030306F5C3030306E5C3030305C3034305C303030645C303030655C303030725C3030305C3034305C3030307A5C303030775C303030655C303030695C303030745C303030655C3030306E5C3030305C3034305C303030475C303030725C303030695C303030645C3030305C3034305C303030535C303030655C303030615C303030725C303030635C30303068}
+\@writefile{lot}{\contentsline {table}{\numberline {8.3}{\ignorespaces Ausgewählte Modellkonfiguration der ersten Grid Search}}{81}{table.caption.42}\protected@file@percent }
+\newlabel{tab:ausgewaehlte_modellkonfiguration_grid1}{{8.3}{81}{Ausgewählte Modellkonfiguration der ersten Grid Search}{table.caption.42}{}}
+\newlabel{tab:ausgewaehlte_modellkonfiguration_grid1@cref}{{[table][3][8]8.3}{[1][81][]81}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2.4}Konfiguration der zweiten Grid Search}{81}{subsection.8.2.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8.4}{\ignorespaces Untersuchte Hyperparameterbereiche}}{81}{table.caption.43}\protected@file@percent }
+\newlabel{tab:konfiguration_zweiten_grid_search}{{8.4}{81}{Untersuchte Hyperparameterbereiche}{table.caption.43}{}}
+\newlabel{tab:konfiguration_zweiten_grid_search@cref}{{[table][4][8]8.4}{[1][81][]81}{}{}{}}
+\BKM@entry{id=83,dest={73756273656374696F6E2E382E322E35},srcline={174},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030455C303030725C303030675C303030655C303030625C3030306E5C303030695C303030735C303030735C303030655C3030305C3034305C303030645C303030655C303030725C3030305C3034305C3030307A5C303030775C303030655C303030695C303030745C303030655C3030306E5C3030305C3034305C303030475C303030725C303030695C303030645C3030305C3034305C303030535C303030655C303030615C303030725C303030635C30303068}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2.5}Ergebnisse der zweiten Grid Search}{82}{subsection.8.2.5}\protected@file@percent }
+\newlabel{sec:ergebnisse_der_zweiten_grid_search}{{8.2.5}{82}{Ergebnisse der zweiten Grid Search}{subsection.8.2.5}{}}
+\newlabel{sec:ergebnisse_der_zweiten_grid_search@cref}{{[subsection][5][8,2]8.2.5}{[1][82][]82}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8.5}{\ignorespaces Ergebnisse der zweiten Grid Search}}{82}{table.caption.44}\protected@file@percent }
+\newlabel{tab:ergebnisse_zweite_grid_search}{{8.5}{82}{Ergebnisse der zweiten Grid Search}{table.caption.44}{}}
+\newlabel{tab:ergebnisse_zweite_grid_search@cref}{{[table][5][8]8.5}{[1][82][]82}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8.6}{\ignorespaces Ausgewählte Modellkonfiguration der zweiten Grid Search}}{83}{table.caption.45}\protected@file@percent }
+\newlabel{tab:ausgewaehlte_modellkonfiguration_grid2}{{8.6}{83}{Ausgewählte Modellkonfiguration der zweiten Grid Search}{table.caption.45}{}}
+\newlabel{tab:ausgewaehlte_modellkonfiguration_grid2@cref}{{[table][6][8]8.6}{[1][83][]83}{}{}{}}
+\BKM@entry{id=84,dest={73756273656374696F6E2E382E322E36},srcline={230},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030475C303030725C303030655C3030306E5C3030307A5C303030655C3030306E5C3030305C3034305C303030645C303030655C303030735C3030305C3034305C303030565C303030615C3030306C5C303030695C303030645C303030695C303030655C303030725C303030755C3030306E5C303030675C303030735C3030302D5C3030305C3034305C303030755C3030306E5C303030645C3030305C3034305C303030545C303030655C303030735C303030745C303030705C303030725C3030306F5C3030307A5C303030655C303030735C303030735C303030655C30303073}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2.6}Grenzen des Validierungs- und Testprozesses}{84}{subsection.8.2.6}\protected@file@percent }
+\newlabel{sec:grenzen_validierung_test}{{8.2.6}{84}{Grenzen des Validierungs- und Testprozesses}{subsection.8.2.6}{}}
+\newlabel{sec:grenzen_validierung_test@cref}{{[subsection][6][8,2]8.2.6}{[1][84][]84}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8.7}{\ignorespaces Testergebnisse der beiden Grid Searches}}{84}{table.caption.46}\protected@file@percent }
+\newlabel{tab:vergleich_grid_searches_test}{{8.7}{84}{Testergebnisse der beiden Grid Searches}{table.caption.46}{}}
+\newlabel{tab:vergleich_grid_searches_test@cref}{{[table][7][8]8.7}{[1][84][]84}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8.8}{\ignorespaces Validierungs- und Testergebnisse der zweiten Grid Search}}{84}{table.caption.47}\protected@file@percent }
+\newlabel{tab:validation_test_grid2}{{8.8}{84}{Validierungs- und Testergebnisse der zweiten Grid Search}{table.caption.47}{}}
+\newlabel{tab:validation_test_grid2@cref}{{[table][8][8]8.8}{[1][84][]84}{}{}{}}
+\BKM@entry{id=85,dest={73656374696F6E2E382E33},srcline={268},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030465C303030655C303030685C3030306C5C303030655C303030725C303030615C3030306E5C303030615C3030306C5C303030795C303030735C303030655C3030305C3034305C303030645C303030655C303030735C3030305C3034305C303030475C303030725C303030695C303030645C3030305C3034305C303030535C303030655C303030615C303030725C303030635C30303068}
+\BKM@entry{id=86,dest={73756273656374696F6E2E382E332E31},srcline={300},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030565C303030655C303030725C303030775C303030655C303030635C303030685C303030735C3030306C5C303030755C3030306E5C303030675C3030305C3034305C3030305C3334345C303030685C3030306E5C3030306C5C303030695C303030635C303030685C303030655C303030725C3030305C3034305C3030304D5C303030615C3030306B5C303030725C3030306F5C3030302D5C303030565C303030615C303030725C303030695C303030615C3030306E5C303030745C303030655C3030306E}
+\@writefile{toc}{\contentsline {section}{\numberline {8.3}Fehleranalyse des Grid Search}{85}{section.8.3}\protected@file@percent }
+\newlabel{sec:fehleranalyse_grid_search}{{8.3}{85}{Fehleranalyse des Grid Search}{section.8.3}{}}
+\newlabel{sec:fehleranalyse_grid_search@cref}{{[section][3][8]8.3}{[1][85][]85}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8.9}{\ignorespaces Verteilung der vorhergesagten Makros auf Rang 1}}{85}{table.caption.48}\protected@file@percent }
+\newlabel{tab:top1_fehlerarten}{{8.9}{85}{Verteilung der vorhergesagten Makros auf Rang 1}{table.caption.48}{}}
+\newlabel{tab:top1_fehlerarten@cref}{{[table][9][8]8.9}{[1][85][]85}{}{}{}}
+\BKM@entry{id=87,dest={73756273656374696F6E2E382E332E32},srcline={313},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030555C3030306E5C303030765C3030306F5C3030306C5C3030306C5C303030735C303030745C3030305C3334345C3030306E5C303030645C303030695C303030675C303030655C3030305C3034305C303030545C303030725C303030615C303030695C3030306E5C303030695C3030306E5C303030675C303030735C303030615C303030625C303030645C303030655C303030635C3030306B5C303030755C3030306E5C30303067}
+\BKM@entry{id=88,dest={73756273656374696F6E2E382E332E33},srcline={321},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C3030305A5C303030695C303030655C3030306C5C3030306D5C303030615C3030306B5C303030725C3030306F5C3030305C3034305C303030615C303030755C3030305C3333375C303030655C303030725C303030685C303030615C3030306C5C303030625C3030305C3034305C303030645C303030655C303030735C3030305C3034305C303030545C3030306F5C303030705C3030302D5C303030315C303030305C3030302D5C303030425C303030655C303030725C303030655C303030695C303030635C303030685C30303073}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3.1}Verwechslung ähnlicher Makro-Varianten}{86}{subsection.8.3.1}\protected@file@percent }
+\newlabel{sec:verwechslung_aehnlicher_makrovarianten}{{8.3.1}{86}{Verwechslung ähnlicher Makro-Varianten}{subsection.8.3.1}{}}
+\newlabel{sec:verwechslung_aehnlicher_makrovarianten@cref}{{[subsection][1][8,3]8.3.1}{[1][85][]86}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3.2}Unvollständige Trainingsabdeckung}{86}{subsection.8.3.2}\protected@file@percent }
+\newlabel{sec:unvollstaendige_trainingsabdeckung}{{8.3.2}{86}{Unvollständige Trainingsabdeckung}{subsection.8.3.2}{}}
+\newlabel{sec:unvollstaendige_trainingsabdeckung@cref}{{[subsection][2][8,3]8.3.2}{[1][86][]86}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3.3}Zielmakro außerhalb des Top-10-Bereichs}{86}{subsection.8.3.3}\protected@file@percent }
+\newlabel{sec:zielmakro_ausserhalb_top10}{{8.3.3}{86}{Zielmakro außerhalb des Top-10-Bereichs}{subsection.8.3.3}{}}
+\newlabel{sec:zielmakro_ausserhalb_top10@cref}{{[subsection][3][8,3]8.3.3}{[1][86][]86}{}{}{}}
+\BKM@entry{id=89,dest={73756273656374696F6E2E382E332E34},srcline={347},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C303030425C303030655C303030775C303030655C303030725C303030745C303030755C3030306E5C303030675C3030305C3034305C303030645C303030655C303030725C3030305C3034305C303030465C303030655C303030685C3030306C5C303030655C303030725C303030755C303030725C303030735C303030615C303030635C303030685C303030655C3030306E}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3.4}Bewertung der Fehlerursachen}{87}{subsection.8.3.4}\protected@file@percent }
+\newlabel{sec:bewertung_der_fehlerursachen}{{8.3.4}{87}{Bewertung der Fehlerursachen}{subsection.8.3.4}{}}
+\newlabel{sec:bewertung_der_fehlerursachen@cref}{{[subsection][4][8,3]8.3.4}{[1][87][]87}{}{}{}}
+\BKM@entry{id=90,dest={73656374696F6E2E382E34},srcline={364},srcfile={2E2F30315F6B61706974656C2F30385F6D6F64656C6C5F616E77656E64756E672E746578}}{5C3337365C3337375C3030304B5C303030615C303030705C303030695C303030745C303030655C3030306C5C303030655C303030725C303030675C303030655C303030625C3030306E5C303030695C30303073}
+\@writefile{toc}{\contentsline {section}{\numberline {8.4}Kapitelergebnis}{88}{section.8.4}\protected@file@percent }
+\newlabel{sec:kapitelergebnis_evaluation}{{8.4}{88}{Kapitelergebnis}{section.8.4}{}}
+\newlabel{sec:kapitelergebnis_evaluation@cref}{{[section][4][8]8.4}{[1][88][]88}{}{}{}}
+\BKM@entry{id=91,dest={636861707465722E39},srcline={1},srcfile={2E2F30315F6B61706974656C2F30395F6469736B757373696F6E2E746578}}{5C3337365C3337375C3030304E5C303030755C303030745C3030307A5C303030655C3030306E5C3030302D5C3030305C3034305C303030755C3030306E5C303030645C3030305C3034305C303030575C303030695C303030725C303030745C303030735C303030635C303030685C303030615C303030665C303030745C3030306C5C303030695C303030635C303030685C3030306B5C303030655C303030695C303030745C303030735C303030625C303030655C303030775C303030655C303030725C303030745C303030755C3030306E5C30303067}
+\BKM@entry{id=92,dest={73656374696F6E2E392E31},srcline={18},srcfile={2E2F30315F6B61706974656C2F30395F6469736B757373696F6E2E746578}}{5C3337365C3337375C3030304E5C303030755C303030745C3030307A5C303030655C3030306E5C3030305C3034305C303030665C3030305C3337345C303030725C3030305C3034305C303030645C303030695C303030655C3030305C3034305C303030455C3030306C5C303030655C3030306B5C303030745C303030725C3030306F5C3030306B5C3030306F5C3030306E5C303030735C303030745C303030725C303030755C3030306B5C303030745C303030695C3030306F5C3030306E}
+\BKM@entry{id=93,dest={73756273656374696F6E2E392E312E31},srcline={36},srcfile={2E2F30315F6B61706974656C2F30395F6469736B757373696F6E2E746578}}{5C3337365C3337375C303030425C303030655C303030775C303030655C303030725C303030745C303030755C3030306E5C303030675C3030305C3034305C303030615C3030306E5C303030685C303030615C3030306E5C303030645C3030305C3034305C303030765C3030306F5C3030306E5C3030305C3034305C303030415C3030306E5C303030775C303030655C3030306E5C303030645C303030755C3030306E5C303030675C303030735C303030735C3030307A5C303030655C3030306E5C303030615C303030725C303030695C303030655C3030306E}
+\@writefile{toc}{\contentsline {chapter}{\numberline {9}Nutzen- und Wirtschaftlichkeitsbewertung}{89}{chapter.9}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
 \@writefile{lol}{\addvspace {10\p@ }}
-\newlabel{refsegment:010}{{9}{83}{Diskussion}{chapter.9}{}}
-\newlabel{refsegment:010@cref}{{[chapter][9][]9}{[1][83][]83}{}{}{}}
-\newlabel{chap:diskussion}{{9}{83}{Diskussion}{chapter.9}{}}
-\newlabel{chap:diskussion@cref}{{[chapter][9][]9}{[1][83][]83}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {9.1}Nutzenbewertung}{83}{section.9.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {9.2}Wirtschaftliche Betrachtung}{83}{section.9.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {9.3}Grenzen}{83}{section.9.3}\protected@file@percent }
-\BKM@entry{id=95,dest={636861707465722E3130},srcline={20},srcfile={2E2F30315F6B61706974656C2F30395F6469736B757373696F6E2E746578}}{5C3337365C3337375C303030475C303030725C303030655C3030306E5C3030307A5C303030655C3030306E5C3030305C3034305C303030755C3030306E5C303030645C3030305C3034305C303030415C303030755C303030735C303030625C3030306C5C303030695C303030635C3030306B}
-\BKM@entry{id=96,dest={73656374696F6E2E31302E31},srcline={23},srcfile={2E2F30315F6B61706974656C2F30395F6469736B757373696F6E2E746578}}{5C3337365C3337375C303030475C303030725C303030655C3030306E5C3030307A5C303030655C3030306E5C3030305C3034305C303030645C303030655C303030735C3030305C3034305C303030615C3030306B5C303030745C303030755C303030655C3030306C5C3030306C5C303030655C3030306E5C3030305C3034305C303030535C303030795C303030735C303030745C303030655C3030306D5C30303073}
-\abx@aux@cite{0}{LTR_Configuration_Test_Series}
-\abx@aux@segm{0}{11}{LTR_Configuration_Test_Series}
-\BKM@entry{id=97,dest={73756273656374696F6E2E31302E312E31},srcline={47},srcfile={2E2F30315F6B61706974656C2F30395F6469736B757373696F6E2E746578}}{5C3337365C3337375C303030475C303030655C303030725C303030695C3030306E5C303030675C303030655C303030725C3030305C3034305C303030535C303030755C303030705C303030705C3030306F5C303030725C303030745C3030305C3034305C303030765C3030306F5C3030306E5C3030305C3034305C3030305A5C303030695C303030655C3030306C5C3030302D5C3030304D5C303030615C3030306B5C303030725C3030306F5C30303073}
-\abx@aux@cite{0}{EPLAN-Makros}
-\abx@aux@segm{0}{11}{EPLAN-Makros}
-\BKM@entry{id=98,dest={73756273656374696F6E2E31302E312E32},srcline={55},srcfile={2E2F30315F6B61706974656C2F30395F6469736B757373696F6E2E746578}}{5C3337365C3337375C303030565C303030615C303030725C303030695C303030615C3030306E5C303030745C303030655C3030306E5C303030615C303030755C303030665C3030306C5C3030305C3336365C303030735C303030755C3030306E5C303030675C3030305C3034305C303030695C3030306E5C3030306E5C303030655C303030725C303030685C303030615C3030306C5C303030625C3030305C3034305C303030655C303030695C3030306E5C303030655C303030725C3030305C3034305C3030304D5C303030615C3030306B5C303030725C3030306F5C303030665C303030615C3030306D5C303030695C3030306C5C303030695C30303065}
-\abx@aux@cite{0}{EPLAN-Makros}
-\abx@aux@segm{0}{11}{EPLAN-Makros}
-\@writefile{toc}{\contentsline {chapter}{\numberline {10}Grenzen und Ausblick}{84}{chapter.10}\protected@file@percent }
+\newlabel{refsegment:010}{{9}{89}{Nutzen- und Wirtschaftlichkeitsbewertung}{chapter.9}{}}
+\newlabel{refsegment:010@cref}{{[chapter][9][]9}{[1][89][]89}{}{}{}}
+\newlabel{chap:nutzen_und_wirtschaftlichkeitsbewertung}{{9}{89}{Nutzen- und Wirtschaftlichkeitsbewertung}{chapter.9}{}}
+\newlabel{chap:nutzen_und_wirtschaftlichkeitsbewertung@cref}{{[chapter][9][]9}{[1][89][]89}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9.1}Nutzen für die Elektrokonstruktion}{89}{section.9.1}\protected@file@percent }
+\newlabel{sec:nutzen_fuer_die_elektrokonstruktion}{{9.1}{89}{Nutzen für die Elektrokonstruktion}{section.9.1}{}}
+\newlabel{sec:nutzen_fuer_die_elektrokonstruktion@cref}{{[section][1][9]9.1}{[1][89][]89}{}{}{}}
+\BKM@entry{id=94,dest={73656374696F6E2E392E32},srcline={126},srcfile={2E2F30315F6B61706974656C2F30395F6469736B757373696F6E2E746578}}{5C3337365C3337375C303030575C303030695C303030725C303030745C303030735C303030635C303030685C303030615C303030665C303030745C3030306C5C303030695C303030635C303030685C303030655C3030305C3034305C303030425C303030655C303030745C303030725C303030615C303030635C303030685C303030745C303030755C3030306E5C30303067}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.1.1}Bewertung anhand von Anwendungsszenarien}{90}{subsection.9.1.1}\protected@file@percent }
+\newlabel{sec:bewertung_anhand_anwendungsszenarien}{{9.1.1}{90}{Bewertung anhand von Anwendungsszenarien}{subsection.9.1.1}{}}
+\newlabel{sec:bewertung_anhand_anwendungsszenarien@cref}{{[subsection][1][9,1]9.1.1}{[1][89][]90}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9.1}{\ignorespaces Annahmen der Anwendungsszenarien}}{90}{table.caption.49}\protected@file@percent }
+\newlabel{tab:anwendungsszenarien_suchzeit}{{9.1}{90}{Annahmen der Anwendungsszenarien}{table.caption.49}{}}
+\newlabel{tab:anwendungsszenarien_suchzeit@cref}{{[table][1][9]9.1}{[1][90][]90}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9.2}{\ignorespaces Ergebnisse der Anwendungsszenarien}}{90}{table.caption.50}\protected@file@percent }
+\newlabel{tab:ergebnisse_anwendungsszenarien}{{9.2}{90}{Ergebnisse der Anwendungsszenarien}{table.caption.50}{}}
+\newlabel{tab:ergebnisse_anwendungsszenarien@cref}{{[table][2][9]9.2}{[1][90][]90}{}{}{}}
+\BKM@entry{id=95,dest={73656374696F6E2E392E33},srcline={202},srcfile={2E2F30315F6B61706974656C2F30395F6469736B757373696F6E2E746578}}{5C3337365C3337375C3030304B5C303030615C303030705C303030695C303030745C303030655C3030306C5C303030655C303030725C303030675C303030655C303030625C3030306E5C303030695C30303073}
+\@writefile{toc}{\contentsline {section}{\numberline {9.2}Wirtschaftliche Betrachtung}{91}{section.9.2}\protected@file@percent }
+\newlabel{sec:wirtschaftliche_betrachtung}{{9.2}{91}{Wirtschaftliche Betrachtung}{section.9.2}{}}
+\newlabel{sec:wirtschaftliche_betrachtung@cref}{{[section][2][9]9.2}{[1][90][]91}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9.3}{\ignorespaces Wirtschaftliche Bewertung der Anwendungsszenarien}}{91}{table.caption.51}\protected@file@percent }
+\newlabel{tab:wirtschaftliche_bewertung}{{9.3}{91}{Wirtschaftliche Bewertung der Anwendungsszenarien}{table.caption.51}{}}
+\newlabel{tab:wirtschaftliche_bewertung@cref}{{[table][3][9]9.3}{[1][91][]91}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9.3}Kapitelergebnis}{92}{section.9.3}\protected@file@percent }
+\newlabel{sec:kapitelergebnis_nutzenbewertung}{{9.3}{92}{Kapitelergebnis}{section.9.3}{}}
+\newlabel{sec:kapitelergebnis_nutzenbewertung@cref}{{[section][3][9]9.3}{[1][91][]92}{}{}{}}
+\BKM@entry{id=96,dest={636861707465722E3130},srcline={2},srcfile={2E2F30315F6B61706974656C2F31305F66617A69745F756E645F617573626C69636B2E746578}}{5C3337365C3337375C303030465C303030615C3030307A5C303030695C303030745C3030305C3034305C303030755C3030306E5C303030645C3030305C3034305C303030415C303030755C303030735C303030625C3030306C5C303030695C303030635C3030306B}
+\BKM@entry{id=97,dest={73756273656374696F6E2E31302E302E31},srcline={8},srcfile={2E2F30315F6B61706974656C2F31305F66617A69745F756E645F617573626C69636B2E746578}}{5C3337365C3337375C303030425C303030655C303030615C3030306E5C303030745C303030775C3030306F5C303030725C303030745C303030755C3030306E5C303030675C3030305C3034305C303030645C303030655C303030725C3030305C3034305C303030545C303030655C303030695C3030306C5C303030665C3030306F5C303030725C303030735C303030635C303030685C303030755C3030306E5C303030675C303030735C303030665C303030725C303030615C303030675C303030655C3030306E}
+\@writefile{toc}{\contentsline {chapter}{\numberline {10}Fazit und Ausblick}{93}{chapter.10}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
 \@writefile{lol}{\addvspace {10\p@ }}
-\newlabel{refsegment:011}{{10}{84}{Grenzen und Ausblick}{chapter.10}{}}
-\newlabel{refsegment:011@cref}{{[chapter][10][]10}{[1][84][]84}{}{}{}}
-\newlabel{chap:grenzen_und_ausblick}{{10}{84}{Grenzen und Ausblick}{chapter.10}{}}
-\newlabel{chap:grenzen_und_ausblick@cref}{{[chapter][10][]10}{[1][84][]84}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {10.1}Grenzen des aktuellen Systems}{84}{section.10.1}\protected@file@percent }
-\abx@aux@backref{64}{LTR_Configuration_Test_Series}{0}{84}{84}
-\abx@aux@page{64}{84}
-\@writefile{lot}{\contentsline {table}{\numberline {10.1}{\ignorespaces Übersicht der zentralen Grenzen und Ansatzpunkte}}{84}{table.caption.44}\protected@file@percent }
-\newlabel{tab:grenzen_uebersicht}{{10.1}{84}{Übersicht der zentralen Grenzen und Ansatzpunkte}{table.caption.44}{}}
-\newlabel{tab:grenzen_uebersicht@cref}{{[table][1][10]10.1}{[1][84][]84}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {10.1.1}Geringer Support von Ziel-Makros}{84}{subsection.10.1.1}\protected@file@percent }
-\abx@aux@backref{65}{EPLAN-Makros}{0}{84}{84}
-\abx@aux@page{65}{84}
-\abx@aux@cite{0}{EPLAN-Makros}
-\abx@aux@segm{0}{11}{EPLAN-Makros}
-\abx@aux@cite{0}{LTR_Configuration_Test_Series}
-\abx@aux@segm{0}{11}{LTR_Configuration_Test_Series}
-\BKM@entry{id=99,dest={73756273656374696F6E2E31302E312E33},srcline={63},srcfile={2E2F30315F6B61706974656C2F30395F6469736B757373696F6E2E746578}}{5C3337365C3337375C303030535C303030755C303030705C303030705C3030306F5C303030725C303030745C3030302D5C303030425C303030695C303030615C303030735C3030305C3034305C303030685C3030305C3334345C303030755C303030665C303030695C303030675C303030655C303030725C3030305C3034305C3030305A5C303030695C303030655C3030306C5C3030302D5C3030304D5C303030615C3030306B5C303030725C3030306F5C30303073}
-\abx@aux@cite{0}{EPLAN-Makros}
-\abx@aux@segm{0}{11}{EPLAN-Makros}
-\abx@aux@cite{0}{EPLAN-Makros}
-\abx@aux@segm{0}{11}{EPLAN-Makros}
-\abx@aux@cite{0}{LTR_Configuration_Test_Series}
-\abx@aux@segm{0}{11}{LTR_Configuration_Test_Series}
-\abx@aux@cite{0}{EPLAN-Makros}
-\abx@aux@segm{0}{11}{EPLAN-Makros}
-\BKM@entry{id=100,dest={73656374696F6E2E31302E32},srcline={74},srcfile={2E2F30315F6B61706974656C2F30395F6469736B757373696F6E2E746578}}{5C3337365C3337375C3030304B5C303030725C303030695C303030745C303030695C303030735C303030635C303030685C303030655C3030305C3034305C303030525C303030655C303030665C3030306C5C303030655C303030785C303030695C3030306F5C3030306E}
-\BKM@entry{id=101,dest={73656374696F6E2E31302E33},srcline={112},srcfile={2E2F30315F6B61706974656C2F30395F6469736B757373696F6E2E746578}}{5C3337365C3337375C303030495C3030306E5C303030745C303030655C303030725C303030705C303030725C303030655C303030745C303030615C303030745C303030695C3030306F5C3030306E5C3030305C3034305C303030645C303030655C303030725C3030305C3034305C303030455C303030725C303030675C303030655C303030625C3030306E5C303030695C303030735C303030735C30303065}
-\@writefile{toc}{\contentsline {subsection}{\numberline {10.1.2}Variantenauflösung innerhalb einer Makrofamilie}{85}{subsection.10.1.2}\protected@file@percent }
-\abx@aux@backref{66}{EPLAN-Makros}{0}{85}{85}
-\abx@aux@page{66}{85}
-\abx@aux@backref{67}{EPLAN-Makros}{0}{85}{85}
-\abx@aux@page{67}{85}
-\abx@aux@backref{68}{LTR_Configuration_Test_Series}{0}{85}{85}
-\abx@aux@page{68}{85}
-\@writefile{toc}{\contentsline {subsection}{\numberline {10.1.3}Support-Bias häufiger Ziel-Makros}{85}{subsection.10.1.3}\protected@file@percent }
-\abx@aux@backref{69}{EPLAN-Makros}{0}{85}{85}
-\abx@aux@page{69}{85}
-\abx@aux@backref{70}{EPLAN-Makros}{0}{85}{85}
-\abx@aux@page{70}{85}
-\abx@aux@backref{71}{LTR_Configuration_Test_Series}{0}{85}{85}
-\abx@aux@page{71}{85}
-\abx@aux@backref{72}{EPLAN-Makros}{0}{85}{85}
-\abx@aux@page{72}{85}
-\@writefile{toc}{\contentsline {section}{\numberline {10.2}Kritische Reflexion}{85}{section.10.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {10.3}Interpretation der Ergebnisse}{85}{section.10.3}\protected@file@percent }
-\abx@aux@cite{0}{EPLAN-Makros}
-\abx@aux@segm{0}{11}{EPLAN-Makros}
-\abx@aux@cite{0}{LTR_Configuration_Test_Series}
-\abx@aux@segm{0}{11}{LTR_Configuration_Test_Series}
-\BKM@entry{id=102,dest={73656374696F6E2E31302E34},srcline={141},srcfile={2E2F30315F6B61706974656C2F30395F6469736B757373696F6E2E746578}}{5C3337365C3337375C303030555C303030725C303030735C303030615C303030635C303030685C303030655C3030306E5C303030615C3030306E5C303030615C3030306C5C303030795C303030735C303030655C3030305C3034305C303030645C303030655C303030725C3030305C3034305C303030525C303030615C3030306E5C3030306B5C303030695C3030306E5C303030675C303030665C303030655C303030685C3030306C5C303030655C30303072}
-\abx@aux@cite{0}{EPLAN-Makros}
-\abx@aux@segm{0}{11}{EPLAN-Makros}
-\abx@aux@cite{0}{EPLAN-Makros}
-\abx@aux@segm{0}{11}{EPLAN-Makros}
-\abx@aux@cite{0}{LTR_Configuration_Test_Series}
-\abx@aux@segm{0}{11}{LTR_Configuration_Test_Series}
-\@writefile{lot}{\contentsline {table}{\numberline {10.2}{\ignorespaces Ergebnisse des Referenzlaufs A08 auf dem Testsplit}}{86}{table.caption.45}\protected@file@percent }
-\newlabel{tab:test_ergebnisse}{{10.2}{86}{Ergebnisse des Referenzlaufs A08 auf dem Testsplit}{table.caption.45}{}}
-\newlabel{tab:test_ergebnisse@cref}{{[table][2][10]10.2}{[1][85][]86}{}{}{}}
-\abx@aux@backref{73}{EPLAN-Makros}{0}{86}{86}
-\abx@aux@page{73}{86}
-\abx@aux@backref{74}{LTR_Configuration_Test_Series}{0}{86}{86}
-\abx@aux@page{74}{86}
-\@writefile{toc}{\contentsline {section}{\numberline {10.4}Ursachenanalyse der Rankingfehler}{86}{section.10.4}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {10.3}{\ignorespaces Top-1-Analyse der Vorhersagen auf dem Testdatensatz}}{86}{table.caption.46}\protected@file@percent }
-\newlabel{tab:fehleranalyse_top1}{{10.3}{86}{Top-1-Analyse der Vorhersagen auf dem Testdatensatz}{table.caption.46}{}}
-\newlabel{tab:fehleranalyse_top1@cref}{{[table][3][10]10.3}{[1][86][]86}{}{}{}}
-\abx@aux@backref{75}{EPLAN-Makros}{0}{86}{86}
-\abx@aux@backref{76}{EPLAN-Makros}{0}{87}{87}
-\abx@aux@page{76}{87}
-\abx@aux@backref{77}{LTR_Configuration_Test_Series}{0}{87}{87}
-\abx@aux@page{77}{87}
-\BKM@entry{id=103,dest={636861707465722E3131},srcline={2},srcfile={2E2F30315F6B61706974656C2F31305F66617A69745F756E645F617573626C69636B2E746578}}{5C3337365C3337375C303030465C303030615C3030307A5C303030695C303030745C3030305C3034305C303030755C3030306E5C303030645C3030305C3034305C303030415C303030755C303030735C303030625C3030306C5C303030695C303030635C3030306B}
-\BKM@entry{id=104,dest={73656374696F6E2E31312E31},srcline={5},srcfile={2E2F30315F6B61706974656C2F31305F66617A69745F756E645F617573626C69636B2E746578}}{5C3337365C3337375C303030525C303030515C303030315C3030305C3034305C303030625C303030655C303030615C3030306E5C303030745C303030775C3030306F5C303030725C303030745C303030655C3030306E}
-\BKM@entry{id=105,dest={73656374696F6E2E31312E32},srcline={7},srcfile={2E2F30315F6B61706974656C2F31305F66617A69745F756E645F617573626C69636B2E746578}}{5C3337365C3337375C303030525C303030515C303030325C3030305C3034305C303030625C303030655C303030615C3030306E5C303030745C303030775C3030306F5C303030725C303030745C303030655C3030306E}
-\BKM@entry{id=106,dest={73656374696F6E2E31312E33},srcline={9},srcfile={2E2F30315F6B61706974656C2F31305F66617A69745F756E645F617573626C69636B2E746578}}{5C3337365C3337375C303030525C303030515C303030335C3030305C3034305C303030625C303030655C303030615C3030306E5C303030745C303030775C3030306F5C303030725C303030745C303030655C3030306E}
-\BKM@entry{id=107,dest={73656374696F6E2E31312E34},srcline={11},srcfile={2E2F30315F6B61706974656C2F31305F66617A69745F756E645F617573626C69636B2E746578}}{5C3337365C3337375C303030525C303030515C303030345C3030305C3034305C303030625C303030655C303030615C3030306E5C303030745C303030775C3030306F5C303030725C303030745C303030655C3030306E}
-\BKM@entry{id=108,dest={73656374696F6E2E31312E35},srcline={13},srcfile={2E2F30315F6B61706974656C2F31305F66617A69745F756E645F617573626C69636B2E746578}}{5C3337365C3337375C303030525C303030515C303030305C3030305C3034305C303030625C303030655C303030615C3030306E5C303030745C303030775C3030306F5C303030725C303030745C303030655C3030306E}
-\@writefile{toc}{\contentsline {chapter}{\numberline {11}Fazit und Ausblick}{88}{chapter.11}\protected@file@percent }
-\@writefile{lof}{\addvspace {10\p@ }}
-\@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{lol}{\addvspace {10\p@ }}
-\newlabel{refsegment:012}{{11}{88}{Fazit und Ausblick}{chapter.11}{}}
-\newlabel{refsegment:012@cref}{{[chapter][11][]11}{[1][88][]88}{}{}{}}
-\newlabel{chap:fazit_und_ausblick}{{11}{88}{Fazit und Ausblick}{chapter.11}{}}
-\newlabel{chap:fazit_und_ausblick@cref}{{[chapter][11][]11}{[1][88][]88}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {11.1}RQ1 beantworten}{88}{section.11.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {11.2}RQ2 beantworten}{88}{section.11.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {11.3}RQ3 beantworten}{88}{section.11.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {11.4}RQ4 beantworten}{88}{section.11.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {11.5}RQ0 beantworten}{88}{section.11.5}\protected@file@percent }
+\newlabel{refsegment:011}{{10}{93}{Fazit und Ausblick}{chapter.10}{}}
+\newlabel{refsegment:011@cref}{{[chapter][10][]10}{[1][93][]93}{}{}{}}
+\newlabel{chap:fazit_und_ausblick}{{10}{93}{Fazit und Ausblick}{chapter.10}{}}
+\newlabel{chap:fazit_und_ausblick@cref}{{[chapter][10][]10}{[1][93][]93}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.0.1}Beantwortung der Teilforschungsfragen}{93}{subsection.10.0.1}\protected@file@percent }
+\newlabel{sec:beantwortung_der_teilforschungsfragen}{{10.0.1}{93}{Beantwortung der Teilforschungsfragen}{subsection.10.0.1}{}}
+\newlabel{sec:beantwortung_der_teilforschungsfragen@cref}{{[subsection][1][10,0]10.0.1}{[1][93][]93}{}{}{}}
+\BKM@entry{id=98,dest={73756273656374696F6E2E31302E302E32},srcline={36},srcfile={2E2F30315F6B61706974656C2F31305F66617A69745F756E645F617573626C69636B2E746578}}{5C3337365C3337375C303030425C303030655C303030615C3030306E5C303030745C303030775C3030306F5C303030725C303030745C303030755C3030306E5C303030675C3030305C3034305C303030645C303030655C303030725C3030305C3034305C3030305C3337345C303030625C303030655C303030725C303030675C303030655C3030306F5C303030725C303030645C3030306E5C303030655C303030745C303030655C3030306E5C3030305C3034305C303030465C3030306F5C303030725C303030735C303030635C303030685C303030755C3030306E5C303030675C303030735C303030665C303030725C303030615C303030675C30303065}
+\BKM@entry{id=99,dest={73656374696F6E2E31302E31},srcline={49},srcfile={2E2F30315F6B61706974656C2F31305F66617A69745F756E645F617573626C69636B2E746578}}{5C3337365C3337375C303030475C303030655C303030735C303030615C3030306D5C303030745C303030625C303030655C303030775C303030655C303030725C303030745C303030755C3030306E5C30303067}
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.0.2}Beantwortung der übergeordneten Forschungsfrage}{94}{subsection.10.0.2}\protected@file@percent }
+\newlabel{sec:beantwortung_der_uebergeordneten_forschungsfrage}{{10.0.2}{94}{Beantwortung der übergeordneten Forschungsfrage}{subsection.10.0.2}{}}
+\newlabel{sec:beantwortung_der_uebergeordneten_forschungsfrage@cref}{{[subsection][2][10,0]10.0.2}{[1][94][]94}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {10.1}Gesamtbewertung}{94}{section.10.1}\protected@file@percent }
+\newlabel{sec:gesamtbewertung}{{10.1}{94}{Gesamtbewertung}{section.10.1}{}}
+\newlabel{sec:gesamtbewertung@cref}{{[section][1][10]10.1}{[1][94][]94}{}{}{}}
+\BKM@entry{id=100,dest={73656374696F6E2E31302E32},srcline={67},srcfile={2E2F30315F6B61706974656C2F31305F66617A69745F756E645F617573626C69636B2E746578}}{5C3337365C3337375C303030415C303030755C303030735C303030625C3030306C5C303030695C303030635C3030306B}
+\@writefile{toc}{\contentsline {section}{\numberline {10.2}Ausblick}{95}{section.10.2}\protected@file@percent }
+\newlabel{sec:ausblick}{{10.2}{95}{Ausblick}{section.10.2}{}}
+\newlabel{sec:ausblick@cref}{{[section][2][10]10.2}{[1][95][]95}{}{}{}}
+\BKM@entry{id=101,dest={73656374696F6E2E31302E33},srcline={93},srcfile={2E2F30315F6B61706974656C2F31305F66617A69745F756E645F617573626C69636B2E746578}}{5C3337365C3337375C3030304B5C303030615C303030705C303030695C303030745C303030655C3030306C5C303030655C303030725C303030675C303030655C303030625C3030306E5C303030695C30303073}
+\@writefile{toc}{\contentsline {section}{\numberline {10.3}Kapitelergebnis}{96}{section.10.3}\protected@file@percent }
+\newlabel{sec:kapitelergebnis_fazit}{{10.3}{96}{Kapitelergebnis}{section.10.3}{}}
+\newlabel{sec:kapitelergebnis_fazit@cref}{{[section][3][10]10.3}{[1][96][]96}{}{}{}}
 \@writefile{toc}{\def \@chapapp {\appendixname }}
 \@writefile{lof}{\def \@chapapp {\appendixname }}
 \@writefile{lot}{\def \@chapapp {\appendixname }}
 \@writefile{lol}{\def \@chapapp {\appendixname }}
-\newlabel{refsegment:013}{{11.5}{89}{RQ0 beantworten}{chapter*.47}{}}
-\newlabel{refsegment:013@cref}{{[section][0][0].0}{[1][89][]89}{}{}{}}
-\newlabel{refsegment:014}{{11.5}{93}{RQ0 beantworten}{chapter*.48}{}}
-\newlabel{refsegment:014@cref}{{[section][0][0].0}{[1][93][]93}{}{}{}}
-\BKM@entry{id=109,dest={636861707465722A2E3439},srcline={104},srcfile={633A2F55736572732F616C737465747465722F4F6E654472697665202D2047524F4247726F75702F446F63756D656E74732F5379735F456E67696E656572696E672F42616368656C6F726172626569742F646F63732F7468657369735F322E302F42616368656C6F726172626569742E746578}}{5C3337365C3337375C3030304C5C303030695C303030745C303030655C303030725C303030615C303030745C303030755C303030725C303030765C303030655C303030725C3030307A5C303030655C303030695C303030635C303030685C3030306E5C303030695C30303073}
-\@writefile{toc}{\contentsline {chapter}{\nonumberline Literaturverzeichnis}{94}{chapter*.49}\protected@file@percent }
+\newlabel{refsegment:012}{{10.3}{97}{Kapitelergebnis}{chapter*.52}{}}
+\newlabel{refsegment:012@cref}{{[section][0][0].0}{[1][97][]97}{}{}{}}
+\newlabel{refsegment:013}{{10.3}{101}{Kapitelergebnis}{chapter*.53}{}}
+\newlabel{refsegment:013@cref}{{[section][0][0].0}{[1][101][]101}{}{}{}}
+\BKM@entry{id=102,dest={636861707465722A2E3534},srcline={104},srcfile={633A2F55736572732F616C737465747465722F4F6E654472697665202D2047524F4247726F75702F446F63756D656E74732F5379735F456E67696E656572696E672F42616368656C6F726172626569742F646F63732F7468657369735F322E302F42616368656C6F726172626569742E746578}}{5C3337365C3337375C3030304C5C303030695C303030745C303030655C303030725C303030615C303030745C303030755C303030725C303030765C303030655C303030725C3030307A5C303030655C303030695C303030635C303030685C3030306E5C303030695C30303073}
+\@writefile{toc}{\contentsline {chapter}{\nonumberline Literaturverzeichnis}{102}{chapter*.54}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
 \@writefile{lol}{\addvspace {10\p@ }}
-\abx@aux@page{79}{94}
-\abx@aux@page{80}{94}
-\abx@aux@page{81}{94}
-\abx@aux@page{82}{94}
-\abx@aux@page{83}{94}
-\abx@aux@page{84}{94}
-\abx@aux@page{85}{94}
-\abx@aux@page{86}{94}
-\abx@aux@page{87}{94}
-\abx@aux@page{88}{94}
-\abx@aux@page{89}{94}
-\abx@aux@page{90}{94}
-\abx@aux@page{91}{94}
-\abx@aux@page{92}{94}
-\abx@aux@page{93}{94}
-\abx@aux@page{94}{94}
-\abx@aux@page{95}{94}
-\abx@aux@page{96}{94}
-\abx@aux@page{97}{95}
-\abx@aux@page{98}{95}
-\abx@aux@page{99}{95}
-\abx@aux@page{100}{95}
-\abx@aux@page{101}{95}
-\abx@aux@page{102}{95}
-\abx@aux@page{103}{95}
-\abx@aux@page{104}{95}
-\abx@aux@page{105}{95}
-\abx@aux@page{106}{95}
-\abx@aux@page{107}{95}
-\abx@aux@page{108}{95}
-\abx@aux@page{109}{95}
-\abx@aux@page{110}{95}
-\abx@aux@page{111}{95}
-\abx@aux@page{112}{95}
-\abx@aux@page{113}{95}
-\abx@aux@page{114}{95}
-\abx@aux@page{115}{96}
-\abx@aux@page{116}{96}
-\abx@aux@page{117}{96}
-\abx@aux@page{118}{96}
-\abx@aux@page{119}{96}
-\abx@aux@page{120}{96}
-\abx@aux@number{78}{LTR_Configuration_Test_Series}{0}{nyt/global//global/global/global}{1}
-\abx@aux@number{79}{AltiumComponentSearch2026}{0}{nyt/global//global/global/global}{2}
-\abx@aux@number{80}{bray2008xml}{0}{nyt/global//global/global/global}{3}
-\abx@aux@number{81}{burges2010lambdamart}{0}{nyt/global//global/global/global}{4}
-\abx@aux@number{82}{Burges2006LambdaRank}{0}{nyt/global//global/global/global}{5}
-\abx@aux@number{83}{chen2016xgboost}{0}{nyt/global//global/global/global}{6}
-\abx@aux@number{84}{emmanuel2021missing}{0}{nyt/global//global/global/global}{7}
-\abx@aux@number{85}{EPLAN2022Makrobibliotheken}{0}{nyt/global//global/global/global}{8}
-\abx@aux@number{86}{EPLAN2023Artikelverwaltung}{0}{nyt/global//global/global/global}{9}
-\abx@aux@number{87}{EPLAN-Makros}{0}{nyt/global//global/global/global}{10}
-\abx@aux@number{88}{fayyad1993discretization}{0}{nyt/global//global/global/global}{11}
-\abx@aux@number{89}{Goodfellow2016DeepLearning}{0}{nyt/global//global/global/global}{12}
-\abx@aux@number{90}{Hagan2014NeuralNetworkDesign}{0}{nyt/global//global/global/global}{13}
-\abx@aux@number{91}{hastie2009elements}{0}{nyt/global//global/global/global}{14}
-\abx@aux@number{92}{jarvelin2002dcg}{0}{nyt/global//global/global/global}{15}
-\abx@aux@number{93}{ke2017lightgbm}{0}{nyt/global//global/global/global}{16}
-\abx@aux@number{94}{kohavi1995cv}{0}{nyt/global//global/global/global}{17}
-\abx@aux@number{95}{LeCun2015}{0}{nyt/global//global/global/global}{18}
-\abx@aux@number{96}{liu2009learning}{0}{nyt/global//global/global/global}{19}
-\abx@aux@number{97}{manning2008ir}{0}{nyt/global//global/global/global}{20}
-\abx@aux@number{98}{Mikolov2013}{0}{nyt/global//global/global/global}{21}
-\abx@aux@number{99}{molnar2022interpretable}{0}{nyt/global//global/global/global}{22}
-\abx@aux@number{100}{OECD2024}{0}{nyt/global//global/global/global}{23}
-\abx@aux@number{101}{peffers2007dsrm}{0}{nyt/global//global/global/global}{24}
-\abx@aux@number{102}{Reimers2019SBERT}{0}{nyt/global//global/global/global}{25}
-\abx@aux@number{103}{Reimers2019SentenceBERT}{0}{nyt/global//global/global/global}{26}
-\abx@aux@number{104}{MiniLM2021}{0}{nyt/global//global/global/global}{27}
-\abx@aux@number{105}{sabzekar2021noiseaware}{0}{nyt/global//global/global/global}{28}
-\abx@aux@number{106}{Schroff2015}{0}{nyt/global//global/global/global}{29}
-\abx@aux@number{107}{schroff2015facenet}{0}{nyt/global//global/global/global}{30}
-\abx@aux@number{108}{sein2011adr}{0}{nyt/global//global/global/global}{31}
-\abx@aux@number{109}{SiemensCapitalCopilot2026}{0}{nyt/global//global/global/global}{32}
-\abx@aux@number{110}{Vaswani2017}{0}{nyt/global//global/global/global}{33}
-\abx@aux@number{111}{voorhees1999mrr}{0}{nyt/global//global/global/global}{34}
-\abx@aux@number{112}{Wang2022E5}{0}{nyt/global//global/global/global}{35}
-\abx@aux@number{113}{Wei2022}{0}{nyt/global//global/global/global}{36}
-\abx@aux@number{114}{WEF2026}{0}{nyt/global//global/global/global}{37}
-\abx@aux@number{115}{WEF2023AIRevolution}{0}{nyt/global//global/global/global}{38}
-\abx@aux@number{116}{Zhang2023InstructionTuning}{0}{nyt/global//global/global/global}{39}
-\abx@aux@number{117}{Zhao2023}{0}{nyt/global//global/global/global}{40}
-\abx@aux@number{118}{zhao2023llmsurvey}{0}{nyt/global//global/global/global}{41}
-\abx@aux@number{119}{zhu2024llmirsurvey}{0}{nyt/global//global/global/global}{42}
-\abx@aux@read@bbl@mdfivesum{31A9713D920524E1BBB1023009FE4B71}
-\abx@aux@defaultrefcontext{0}{LTR_Configuration_Test_Series}{nyt/global//global/global/global}
+\abx@aux@page{65}{102}
+\abx@aux@page{66}{102}
+\abx@aux@page{67}{102}
+\abx@aux@page{68}{102}
+\abx@aux@page{69}{102}
+\abx@aux@page{70}{102}
+\abx@aux@page{71}{102}
+\abx@aux@page{72}{102}
+\abx@aux@page{73}{102}
+\abx@aux@page{74}{102}
+\abx@aux@page{75}{102}
+\abx@aux@page{76}{102}
+\abx@aux@page{77}{102}
+\abx@aux@page{78}{102}
+\abx@aux@page{79}{102}
+\abx@aux@page{80}{102}
+\abx@aux@page{81}{102}
+\abx@aux@page{82}{103}
+\abx@aux@page{83}{103}
+\abx@aux@page{84}{103}
+\abx@aux@page{85}{103}
+\abx@aux@page{86}{103}
+\abx@aux@page{87}{103}
+\abx@aux@page{88}{103}
+\abx@aux@page{89}{103}
+\abx@aux@page{90}{103}
+\abx@aux@page{91}{103}
+\abx@aux@page{92}{103}
+\abx@aux@page{93}{103}
+\abx@aux@page{94}{103}
+\abx@aux@page{95}{103}
+\abx@aux@page{96}{103}
+\abx@aux@page{97}{103}
+\abx@aux@page{98}{103}
+\abx@aux@page{99}{103}
+\abx@aux@page{100}{104}
+\abx@aux@page{101}{104}
+\abx@aux@page{102}{104}
+\abx@aux@page{103}{104}
+\abx@aux@page{104}{104}
+\abx@aux@number{64}{AltiumComponentSearch2026}{0}{nyt/global//global/global/global}{1}
+\abx@aux@number{65}{bray2008xml}{0}{nyt/global//global/global/global}{2}
+\abx@aux@number{66}{burges2010lambdamart}{0}{nyt/global//global/global/global}{3}
+\abx@aux@number{67}{Burges2006LambdaRank}{0}{nyt/global//global/global/global}{4}
+\abx@aux@number{68}{chen2016xgboost}{0}{nyt/global//global/global/global}{5}
+\abx@aux@number{69}{emmanuel2021missing}{0}{nyt/global//global/global/global}{6}
+\abx@aux@number{70}{EPLAN2022Makrobibliotheken}{0}{nyt/global//global/global/global}{7}
+\abx@aux@number{71}{EPLAN2023Artikelverwaltung}{0}{nyt/global//global/global/global}{8}
+\abx@aux@number{72}{fayyad1993discretization}{0}{nyt/global//global/global/global}{9}
+\abx@aux@number{73}{Goodfellow2016DeepLearning}{0}{nyt/global//global/global/global}{10}
+\abx@aux@number{74}{Hagan2014NeuralNetworkDesign}{0}{nyt/global//global/global/global}{11}
+\abx@aux@number{75}{hastie2009elements}{0}{nyt/global//global/global/global}{12}
+\abx@aux@number{76}{jarvelin2002dcg}{0}{nyt/global//global/global/global}{13}
+\abx@aux@number{77}{ke2017lightgbm}{0}{nyt/global//global/global/global}{14}
+\abx@aux@number{78}{kohavi1995cv}{0}{nyt/global//global/global/global}{15}
+\abx@aux@number{79}{LeCun2015}{0}{nyt/global//global/global/global}{16}
+\abx@aux@number{80}{liu2009learning}{0}{nyt/global//global/global/global}{17}
+\abx@aux@number{81}{manning2008ir}{0}{nyt/global//global/global/global}{18}
+\abx@aux@number{82}{Mikolov2013}{0}{nyt/global//global/global/global}{19}
+\abx@aux@number{83}{molnar2022interpretable}{0}{nyt/global//global/global/global}{20}
+\abx@aux@number{84}{OECD2024}{0}{nyt/global//global/global/global}{21}
+\abx@aux@number{85}{peffers2007dsrm}{0}{nyt/global//global/global/global}{22}
+\abx@aux@number{86}{Reimers2019SBERT}{0}{nyt/global//global/global/global}{23}
+\abx@aux@number{87}{Reimers2019SentenceBERT}{0}{nyt/global//global/global/global}{24}
+\abx@aux@number{88}{MiniLM2021}{0}{nyt/global//global/global/global}{25}
+\abx@aux@number{89}{sabzekar2021noiseaware}{0}{nyt/global//global/global/global}{26}
+\abx@aux@number{90}{Schroff2015}{0}{nyt/global//global/global/global}{27}
+\abx@aux@number{91}{schroff2015facenet}{0}{nyt/global//global/global/global}{28}
+\abx@aux@number{92}{sein2011adr}{0}{nyt/global//global/global/global}{29}
+\abx@aux@number{93}{SiemensCapitalCopilot2026}{0}{nyt/global//global/global/global}{30}
+\abx@aux@number{94}{Vaswani2017}{0}{nyt/global//global/global/global}{31}
+\abx@aux@number{95}{voorhees1999mrr}{0}{nyt/global//global/global/global}{32}
+\abx@aux@number{96}{Wang2022E5}{0}{nyt/global//global/global/global}{33}
+\abx@aux@number{97}{Wei2022}{0}{nyt/global//global/global/global}{34}
+\abx@aux@number{98}{WEF2026}{0}{nyt/global//global/global/global}{35}
+\abx@aux@number{99}{WEF2023AIRevolution}{0}{nyt/global//global/global/global}{36}
+\abx@aux@number{100}{Zhang2023InstructionTuning}{0}{nyt/global//global/global/global}{37}
+\abx@aux@number{101}{Zhao2023}{0}{nyt/global//global/global/global}{38}
+\abx@aux@number{102}{zhao2023llmsurvey}{0}{nyt/global//global/global/global}{39}
+\abx@aux@number{103}{zhu2024llmirsurvey}{0}{nyt/global//global/global/global}{40}
+\abx@aux@read@bbl@mdfivesum{187DACCE027014E50CB40ADE04738557}
 \abx@aux@defaultrefcontext{0}{AltiumComponentSearch2026}{nyt/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{bray2008xml}{nyt/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{burges2010lambdamart}{nyt/global//global/global/global}
@@ -987,7 +937,6 @@
 \abx@aux@defaultrefcontext{0}{emmanuel2021missing}{nyt/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{EPLAN2022Makrobibliotheken}{nyt/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{EPLAN2023Artikelverwaltung}{nyt/global//global/global/global}
-\abx@aux@defaultrefcontext{0}{EPLAN-Makros}{nyt/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{fayyad1993discretization}{nyt/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{Goodfellow2016DeepLearning}{nyt/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{Hagan2014NeuralNetworkDesign}{nyt/global//global/global/global}
@@ -1023,9 +972,9 @@
 \global\@namedef{scr@dte@chapter@lastmaxnumwidth}{16.55994pt}
 \global\@namedef{scr@dte@section@lastmaxnumwidth}{25.70395pt}
 \global\@namedef{scr@dte@subsection@lastmaxnumwidth}{34.84796pt}
-\global\@namedef{scr@dte@table@lastmaxnumwidth}{25.79993pt}
+\global\@namedef{scr@dte@table@lastmaxnumwidth}{19.79993pt}
 \global\@namedef{scr@dte@figure@lastmaxnumwidth}{25.79993pt}
 \@writefile{toc}{\providecommand\tocbasic@end@toc@file{}\tocbasic@end@toc@file}
 \@writefile{lof}{\providecommand\tocbasic@end@toc@file{}\tocbasic@end@toc@file}
 \@writefile{lot}{\providecommand\tocbasic@end@toc@file{}\tocbasic@end@toc@file}
-\gdef \@abspage@last{100}
+\gdef \@abspage@last{108}

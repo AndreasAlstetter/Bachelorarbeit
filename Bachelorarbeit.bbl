@@ -19,34 +19,6 @@
 
 \refsection{0}
   \datalist[entry]{nyt/global//global/global/global}
-    \entry{LTR_Configuration_Test_Series}{misc}{}{}
-      \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=696af597b47fbc9d6218a97d8879bd63}{%
-           family={Alstetter},
-           familyi={A\bibinitperiod},
-           given={Andreas},
-           giveni={A\bibinitperiod},
-           givenun=0}}%
-      }
-      \strng{namehash}{696af597b47fbc9d6218a97d8879bd63}
-      \strng{fullhash}{696af597b47fbc9d6218a97d8879bd63}
-      \strng{fullhashraw}{696af597b47fbc9d6218a97d8879bd63}
-      \strng{bibnamehash}{696af597b47fbc9d6218a97d8879bd63}
-      \strng{authorbibnamehash}{696af597b47fbc9d6218a97d8879bd63}
-      \strng{authornamehash}{696af597b47fbc9d6218a97d8879bd63}
-      \strng{authorfullhash}{696af597b47fbc9d6218a97d8879bd63}
-      \strng{authorfullhashraw}{696af597b47fbc9d6218a97d8879bd63}
-      \field{sortinit}{A}
-      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{howpublished}{Eigene Untersuchung}
-      \field{note}{Interne Konfigurationsanalyse der LTR-Modelle}
-      \field{title}{LTR Configuration Test Series}
-      \field{year}{2026}
-    \endentry
     \entry{AltiumComponentSearch2026}{misc}{}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=1ba7008bb3db3642bcf4e2feae38fb57}{%
@@ -377,42 +349,6 @@
       \endverb
       \verb{url}
       \verb https://www.eplan.help/de-DE/Infoportal/Content/Plattform/2023/Content/htm/articlesgui_k_grundlagen.htm
-      \endverb
-    \endentry
-    \entry{EPLAN-Makros}{misc}{}{}
-      \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=2d35a1714a0ec7130c424fb4e8e52d8c}{%
-           family={{EPLAN GmbH \& Co. KG}},
-           familyi={E\bibinitperiod}}}%
-      }
-      \list{organization}{1}{%
-        {EPLAN-Plattform Infoportal}%
-      }
-      \strng{namehash}{2d35a1714a0ec7130c424fb4e8e52d8c}
-      \strng{fullhash}{2d35a1714a0ec7130c424fb4e8e52d8c}
-      \strng{fullhashraw}{2d35a1714a0ec7130c424fb4e8e52d8c}
-      \strng{bibnamehash}{2d35a1714a0ec7130c424fb4e8e52d8c}
-      \strng{authorbibnamehash}{2d35a1714a0ec7130c424fb4e8e52d8c}
-      \strng{authornamehash}{2d35a1714a0ec7130c424fb4e8e52d8c}
-      \strng{authorfullhash}{2d35a1714a0ec7130c424fb4e8e52d8c}
-      \strng{authorfullhashraw}{2d35a1714a0ec7130c424fb4e8e52d8c}
-      \field{sortinit}{E}
-      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{Makros}
-      \field{urlday}{31}
-      \field{urlmonth}{8}
-      \field{urlyear}{2026}
-      \field{year}{2025}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://www.eplan.help/de-de/Infoportal/Content/Plattform/2025/Content/htm/macrosgui_k_start.htm
-      \endverb
-      \verb{url}
-      \verb https://www.eplan.help/de-de/Infoportal/Content/Plattform/2025/Content/htm/macrosgui_k_start.htm
       \endverb
     \endentry
     \entry{fayyad1993discretization}{inproceedings}{}{}

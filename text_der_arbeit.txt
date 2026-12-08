@@ -3801,3 +3801,642 @@ Aus diesem Kapitel ergibt sich folgendes Artefakt A4, das als Ergebnis an die n�
     \item Testprozess zur Bewertung der Modellleistung auf bisher unbekannten Anfragen, 
     \item Anwendungsprozess zur Erzeugung einer Makro-Rangliste. 
 \end{itemize}
+
+
+
+
+\chapter{Evaluation des Empfehlungssystems} 
+\label{chap:evaluation_des_empfehlungssystems} 
+
+In Kapitel~\ref{chap:technische_umsetzung} wurde mit Artefakt A4 die technische Umsetzung des Empfehlungssystems beschrieben.
+In diesem Kapitel werden die Ergebnisse des Trainings-, Validierungs- und Testprozesses untersucht.
+Die Bewertung erfolgt anhand der in Abschnitt~\ref{sec:validierungsansätze} erläuterten Metriken Recall@1, Recall@10, MRR und nDCG@10
+
+
+\section{Evaluationsgrundlage} 
+\label{sec:evaluationsgrundlage} 
+
+Die Evaluation wird anhand einer Experimentserie durchgeführt. Diese bildet die Grundlage für die Analyse und Bewertung der Ergebnisse in diesem Kapitel. 
+Innerhalb der Experimentserie wurden zwei aufeinander aufbauende Grid Searches durchgeführt. Die erste Grid Search umfasst 162 Modellkonfigurationen. 
+Darauf aufbauend erweitert die zweite Grid Search die untersuchten Bereiche der Hyperparameter auf 1.600 Modellkonfigurationen.
+Durch diese Trennung lassen sich mit der ersten Grid Search Modellkonfigurationen identifizieren, welche der Eingrenzung der zu untersuchenden Bereiche der Hyperparameter dienen.
+Im zweiten Grid Search werden die ausgewählten Modellkonfigurationen anschließend detaillierter untersucht.
+
+Diese Ergebnisse Beruhen auf den in Kapitel\ref{chap:datenaufbereitung_und_datensplit} beschriebenen Trainings-, Validierungs- und Testdatensätzen sowie den in Kapitel\ref{chap:technische_umsetzung} erläuterten Modellkonfigurationen.
+
+\section{Ergebnisse des Validierungs- und Testprozesses} 
+\label{sec:ergebnisse_des_hyperparameteroptimierung} 
+
+\subsection{Ausprägungen der Hyperparameter}
+\label{sec:ausprägungen_der_hyperparameter}
+
+Jeder Hyperparameter besitzt mehrere untersuchte Werte. Diese Werte werden im Folgenden als \textit{Hyperparameterausprägungen} bezeichnet. 
+Beispielsweise bildet \texttt{max\_depth = 7} eine Ausprägung des Hyperparameters \texttt{max\_depth}. Jede Hyperparameterausprägung wird mit den Ausprägungen der übrigen Hyperparameter kombiniert. 
+Dadurch ist eine Hyperparameterausprägung Bestandteil mehrerer Modellkonfigurationen und besitzt entsprechend mehrere Validierungsscores.
+
+Zur Auswertung dieser Validierungsscores werden folgende Werte verwendet: 
+\begin{itemize} 
+    \item Der \textit{Validierungsscore einer Modellkonfiguration} bewertet eine vollständige Kombination aller Hyperparameter. 
+    \item Der \textit{Mittelwert} beschreibt den durchschnittlichen Validierungsscore aller Modellkonfigurationen, in denen eine bestimmte Hyperparameterausprägung enthalten ist. 
+    \item Der \textit{Median} bezeichnet den mittleren Wert der nach Größe sortierten Validierungsscores. Eine Hälfte der Ergebnisse liegt auf oder über diesem Wert, die andere Hälfte darunter. 
+    \item Das \textit{Maximum} zeigt den höchsten Validierungsscore, der mit einer Hyperparameterausprägung erreicht wird. 
+    \item Das \textit{Minimum} zeigt den niedrigsten Validierungsscore, der mit einer Hyperparameterausprägung erreicht wird. 
+    \item Die \textit{Standardabweichung} beschreibt, wie stark die Validierungsscores einer Hyperparameterausprägung bei einer Veränderung der übrigen Hyperparameter um ihren Mittelwert schwanken. 
+\end{itemize}
+
+\subsection{Konfiguration der ersten Grid Search} 
+\label{sec:konfiguration_der_ersten_grid_search} 
+
+Die folgende Tabelle \ref{tab:konfiguration_ersten_grid_search} stellt die untersuchten Bereiche der Hyperparameter des ersten Grid Searches dar.
+Die Erklärung der einzelnen Hyperparameter erfolgte in Kapitel\ref{sec:hyperparameter_xgbranker}.
+
+\begin{table}[H] 
+    \centering 
+    \caption{Untersuchte Hyperparameterbereiche} 
+    \label{tab:konfiguration_ersten_grid_search} 
+    \begin{tabular}{lll} 
+        \hline \textbf{Hyperparameter} & \textbf{Erste Grid Search}\\ 
+        \hline 
+        \texttt{max\_depth} & 3, 5, 7 \\ 
+        \texttt{learning\_rate} & 0,02; 0,03; 0,05 \\ 
+        \texttt{min\_child\_weight} & 1, 3, 5 \\ 
+        \texttt{colsample\_bytree} & 0,8; 1,0 \\ 
+        \texttt{reg\_lambda} & 0,2; 1,0; 2,0 \\ 
+        \hline 
+    \end{tabular} 
+\end{table} 
+
+In der ersten Grid Search werden begrenzte Bereiche der Hyperparameter untersucht um die Auswirkungen unterschiedlicher Modellkonfigurationen zu analysieren und dabei den Traingisaufwand gering zu halten.
+Die einzelnen Bereiche wurden wie folgt festgelegt:
+
+    \begin{itemize}
+        \item Für \texttt{max\_depth} werden die Werte 3, 5 und 7 verwendet. Der Wert 3 bildet kurze Entscheidungswege und damit eine geringe Baumkomplexität ab. 
+        Der Wert 5 erweitert die Entscheidungswege für den Bereich zwischen 3 und 7 abzudecken um damit eine mittlere Baumkomplexität zu ermöglichen. 
+        Der Wert 7 prüft, ob zur Unterscheidung ähnlicher Makro-Varianten längere Entscheidungswege und größere Baumkomplexität erforderlich sind. 
+        Noch größere Werte werden zunächst nicht verwendet, da viele Makroprofile nur auf einem oder wenigen Trainingsartikeln beruhen und mit zunehmender Baumtiefe das Risiko einer Anpassung an einzelne Trainingsanfragen steigt.
+        \item \texttt{learning\_rate}: Für \texttt{learning\_rate} werden die Werte 0,02, 0,03 und 0,05 untersucht. Die Werte 0,02 und 0,03 bilden kleine Korrekturschritte zwischen den aufeinanderfolgenden Entscheidungsbäumen ab. 
+        Der Wert 0,05 prüft eine schnellere Lernrate. Kleinere Werte würden eine größere Anzahl an Entscheidungsbäumen und eine längere Trainingsdauer erfordern. 
+        Höhere Werte werden zunächst nicht verwendet, da größere Korrekturschritte die Unterschiede zwischen ähnlichen Anfrage-Kandidat-Paaren übergehen können.
+        \item Für \texttt{min\_child\_weight} werden die Werte 1, 3 und 5 verwendet. Der Wert 1 erlaubt Blattaufteilungen auf Grundlage geringer Trainingsinformationen. 
+        Die Werte 3 und 5 erhöhen schrittweise die erforderliche Trainingsinformation für eine weitere Blattaufteilung. 
+        Dieser Bereich berücksichtigt den Konflikt zwischen der Abbildung der technischen Artikel- und Makroeigenschaften von Makroprofilen mit wenigen Trainingsartikeln 
+        und der Begrenzung von Entscheidungsregeln um das Auswendiglernen einzelner Trainingsartikel zu vermeiden.
+        \item Für \texttt{colsample\_bytree} werden die Werte 0,8 und 1,0 verglichen. Der Wert 1,0 stellt jedem Entscheidungsbaum alle Vergleichsmerkmale zur Verfügung. Der Wert 0,8 begrenzt die Anzahl der Vergleichsmerkmale auf 80 Prozent und prüft, 
+        ob dadurch die Abhängigikeit von einzelnen Vergleichsmerkmalen verringert wird. Ein noch kleinerer Anteil wird zunächst nicht verwendet, da dadurch wichtige Kombinationen technischer Vergleichsmerkmale fehlen können.
+        \item \texttt{reg\_lambda}: Für \texttt{reg\_lambda} werden die Werte 0,2, 1,0 und 2,0 untersucht. Der Wert 0,2 bildet eine geringe, der Wert 1,0 eine mittlere und der Wert 2,0 eine stärkere L2-Regularisierung ab. 
+        Damit wird geprüft, in welchem Umfang starke Blattwerte begrenzt werden müssen. Der Wert 0,0 wird zunächst nicht verwendet, da der begrenzte und ungleich verteilte Datenbestand eine Begrenzung der Modellkomplexität erfordern kann. 
+        Werte oberhalb von 2,0 werden zunächst ausgeschlossen, da eine zu starke Regularisierung die zur Unterscheidung ähnlicher Makro-Varianten abschwächen kann.
+    \end{itemize}
+
+Aus diesen Ausprägungen entstehen insgesamt 
+
+\[ 3 \cdot 3 \cdot 3 \cdot 2 \cdot 3 = 162 \]
+
+Modellkonfigurationen.
+
+\subsection{Ergebnisse der ersten Grid Search} 
+\label{sec:ergebnisse_der_ersten_grid_search} 
+
+
+Die Tabelle \ref{tab:ergebnisse_erste_grid_search} stellt die Ergebnisse der ersten Grid Search gegenüber. 
+Für die Herleitung der zweiten Grid Search werden der Mittelwert, der Median und das Maximum verwendet.
+
+\begin{table}[H] 
+    \centering \small \caption{Ergebnisse der ersten Grid Search} 
+    \label{tab:ergebnisse_erste_grid_search} 
+    \begin{tabular}{lrrrrr} 
+        \hline \textbf{Hyperparameter} & \textbf{Wert} & \textbf{Anzahl} & \textbf{Mittel} & \textbf{Median} & \textbf{Maximum} \\ 
+        \hline \texttt{max\_depth} & 3 & 54 & 0,395 & 0,390 & 0,457 \\ & 5 & 54 & 0,428 & 0,425 & 0,478 \\ & 7 & 54 & 0,443 & 0,444 & 0,478 \\ 
+        \hline \texttt{learning\_rate} & 0,02 & 54 & 0,405 & 0,414 & 0,460 \\ & 0,03 & 54 & 0,423 & 0,427 & 0,477 \\ & 0,05 & 54 & 0,438 & 0,437 & 0,478 \\ 
+        \hline \texttt{min\_child\_weight} & 1 & 54 & 0,421 & 0,426 & 0,464 \\ & 3 & 54 & 0,424 & 0,428 & 0,478 \\ & 5 & 54 & 0,421 & 0,424 & 0,478 \\ 
+        \hline \texttt{colsample\_bytree} & 0,8 & 81 & 0,428 & 0,429 & 0,478 \\ & 1,0 & 81 & 0,416 & 0,418 & 0,478 \\ 
+        \hline \texttt{reg\_lambda} & 0,2 & 54 & 0,422 & 0,425 & 0,478 \\ & 1,0 & 54 & 0,425 & 0,429 & 0,478 \\ & 2,0 & 54 & 0,419 & 0,424 & 0,471 \\ 
+        \hline \end{tabular} 
+    \end{table} 
+        
+Bei \texttt{max\_depth} steigen Mittelwert und Median mit zunehmender Baumtiefe. Der mittlere Validierungsscore erhöht sich von 0,395 bei einer Baumtiefe von 3 auf 0,443 bei einer Baumtiefe von 7. 
+Der höchste untersuchte Wert liegt damit am Rand des ersten Wertebereichs. Für die zweite Grid Search wird der Bereich deshalb mit den Werten 6, 8 und 9 erweitert und verdichtet. Der Wert 7 wird beibehalten, 
+um einen Referenzpunkt zur ersten Grid Search zu behalten.
+
+Bei der \texttt{learning\_rate} steigt der mittlere Validierungsscore von 0,405 bei 0,02 auf 0,438 bei 0,05. Auch hier liegt der höchste Mittelwert am oberen Rand. 
+Die zweite Grid Search untersucht deshalb mit 0,04 und 0,06 zusätzliche Zwischenwerte und erweitert den Bereich mit 0,08 nach oben. Auch hier wird der Wert 0,05 beibehalten, 
+um einen Referenzpunkt zur ersten Grid Search zu behalten.
+
+Für \texttt{min\_child\_weight} unterscheiden sich die Mittelwerte nur gering. Der Wert 3 erreicht mit 0,424 den höchsten Mittelwert, während die höchsten Einzelergebnisse mit den Werten 3 und 5 erzielt werden. 
+Da die vorhandene Datengrundlage viele Makroprofile mit nur einem oder wenigen Trainingsartikeln enthält, wird in der zweiten Grid Search geprüft, ob eine stärkere Begrenzung mit den Werten 7 und 10 die Generalisierungsfähigkeit verbessert. 
+Die Werte 2 und 4 verdichten zusätzlich den bisherigen Bereich. Hier wird der Wert 5 als Referenzpunkt zur ersten Grid Search beibehalten.
+
+Bei \texttt{colsample\_bytree} erreicht die Verwendung von 80 Prozent der Vergleichsmerkmale einen mittleren Validierungsscore von 0,428. Bei der Verwendung aller Vergleichsmerkmale sinkt dieser auf 0,416. 
+Die zweite Grid Search untersucht deshalb mit 0,6, 0,7, und 0,9 Teilmengen der Vergleichsmerkmale. Der Wert 0,8 wird dabei als Referenzpunkt zur ersten Grid Search beibehalten.
+
+Für \texttt{reg\_lambda} erreicht der Wert 1,0 mit 0,425 den höchsten Mittelwert. Das höchste Einzelergebnis liegt jedoch bereits bei der geringeren Regularisierung von 0,2. 
+Der Wert 2,0 erzielt sowohl einen niedrigeren Mittelwert als auch ein niedrigeres Maximum. Die zweite Grid Search erweitert den Bereich deshalb mit 0,0 und 0,1 nach unten und ergänzt mit 0,5 und 1,5 zusätzliche Zwischenwerte. 
+Der Wert 0,2 wird dabei als Referenzpunkt zur ersten Grid Search beibehalten.
+    
+Die optimalen Einzelwerte der Hyperparameterausprägungen ergeben nicht automatisch die beste Modellkonfiguration. 
+Die dargestellten Mittelwerte werden jeweils über alle Modellkonfigurationen berechnet, in denen eine bestimmte Hyperparameterausprägung enthalten ist. 
+Sie zeigen damit die durchschnittliche Wirkung eines Wertes, nicht die Leistung einer gemeinsamen Kombination. 
+Die Wirkung eines Hyperparameters hängt jedoch von den übrigen Hyperparametern ab. 
+So kann eine größere Baumtiefe nur dann vorteilhaft sein, wenn \texttt{min\_child\_weight} die Aufteilungen ausreichend begrenzt und \texttt{colsample\_bytree} eine geeignete Auswahl der Vergleichsmerkmale ermöglicht. 
+Die optimale Modellkonfiguration wird anhand des höchsten Validierungsscores bestimmt. Der Validierungsscore beträgt bei der ersten Grid Search 0,521 und dient als Referenz für die zweite Grid Search.
+Die folgende in der Tabelle \ref{tab:ausgewaehlte_modellkonfiguration_grid1} dargestellte Modellkonfiguration ergibt den Validierungsscore von 0,521.
+
+    \begin{table}[H] \centering \caption{Ausgewählte Modellkonfiguration der ersten Grid Search} 
+    \label{tab:ausgewaehlte_modellkonfiguration_grid1} 
+    \begin{tabular}{lr} 
+        \hline \textbf{Hyperparameter} & \textbf{Wert} \\ 
+        \hline \texttt{max\_depth} & 7 \\ \texttt{learning\_rate} & 0,05 \\ \texttt{min\_child\_weight} & 5 \\ \texttt{colsample\_bytree} & 0,8 \\ \texttt{reg\_lambda} & 0,2 \\ 
+        \hline \end{tabular} 
+    \end{table} 
+    
+\subsection{Konfiguration der zweiten Grid Search}
+
+Die Konfiguration der zweiten Grid Search wurde anhand der Ergebnisse der ersten Grid Search festgelegt. 
+Die folgende Tabelle \ref{tab:konfiguration_zweiten_grid_search} zeigt die in Kapitel \ref{sec:ergebnisse_der_ersten_grid_search} festgelegten Bereiche der Hyperparameter für die zweite Grid Search.
+
+\begin{table}[H] 
+    \centering 
+    \caption{Untersuchte Hyperparameterbereiche} 
+    \label{tab:konfiguration_zweiten_grid_search} 
+    \begin{tabular}{lll} 
+        \hline \textbf{Hyperparameter} & \textbf{Zweite Grid Search} \\ 
+        \hline 
+        \texttt{max\_depth} & 6, 7, 8, 9 \\ 
+        \texttt{learning\_rate} & 0,04; 0,05; 0,06; 0,08 \\ 
+        \texttt{min\_child\_weight} & 2, 4, 5, 7, 10 \\ 
+        \texttt{colsample\_bytree} & 0,6; 0,7; 0,8; 0,9 \\ 
+        \texttt{reg\_lambda} & 0,0; 0,1; 0,2; 0,5; 1,5 \\ 
+        \hline 
+    \end{tabular} 
+\end{table} 
+
+Aus den vier Werten für \texttt{max\_depth}, vier Werten für \texttt{learning\_rate}, fünf Werten für \texttt{min\_child\_weight}, 
+vier Werten für \texttt{colsample\_bytree} und fünf Werten für \texttt{reg\_lambda} ergeben sich insgesamt 
+
+\[ 4 \cdot 4 \cdot 5 \cdot 4 \cdot 5 = 1.600 \] 
+
+Modellkonfigurationen.
+
+
+\subsection{Ergebnisse der zweiten Grid Search} 
+\label{sec:ergebnisse_der_zweiten_grid_search} 
+
+Die Konfiguration der zweiten Grid Search ergibt die folgenden Ergbnisse der Hyperparameterausprägungen, welche in 
+Tabelle~\ref{tab:ergebnisse_zweite_grid_search} dargestellt sind. 
+
+
+\begin{table}[H] \centering \small \caption{Ergebnisse der zweiten Grid Search} 
+    \label{tab:ergebnisse_zweite_grid_search} 
+    
+    \begin{tabular}{lrrrrrr} \hline \textbf{Hyperparameter} & \textbf{Wert} & \textbf{Mittel} & \textbf{Median} & \textbf{Maximum} & \textbf{Minimum} & \textbf{Standardabweichung} \\ 
+        \hline \texttt{max\_depth} & 6 & 0,494 & 0,497 & 0,529 & 0,437 & 0,015 \\ & 7 & 0,497 & 0,498 & 0,527 & 0,443 & 0,013 \\ & 8 & 0,496 & 0,497 & 0,530 & 0,436 & 0,016 \\ & 9 & 0,493 & 0,498 & 0,525 & 0,424 & 0,018 \\ 
+        \hline \texttt{learning\_rate} & 0,04 & 0,488 & 0,495 & 0,523 & 0,424 & 0,021 \\ & 0,05 & 0,495 & 0,498 & 0,521 & 0,438 & 0,014 \\ & 0,06 & 0,497 & 0,498 & 0,529 & 0,444 & 0,013 \\ & 0,08 & 0,499 & 0,499 & 0,530 & 0,470 & 0,010 \\ 
+        \hline \texttt{min\_child\_weight} & 2 & 0,489 & 0,494 & 0,523 & 0,424 & 0,017 \\ & 4 & 0,494 & 0,497 & 0,522 & 0,436 & 0,014 \\ & 5 & 0,495 & 0,498 & 0,526 & 0,433 & 0,015 \\ & 7 & 0,498 & 0,500 & 0,530 & 0,433 & 0,015 \\ & 10 & 0,499 & 0,501 & 0,529 & 0,437 & 0,014 \\ 
+        \hline \texttt{colsample\_bytree} & 0,6 & 0,496 & 0,499 & 0,524 & 0,438 & 0,013 \\ & 0,7 & 0,494 & 0,498 & 0,530 & 0,433 & 0,017 \\ & 0,8 & 0,497 & 0,499 & 0,526 & 0,435 & 0,016 \\ & 0,9 & 0,493 & 0,495 & 0,527 & 0,424 & 0,016 \\ 
+        \hline \texttt{reg\_lambda} & 0,0 & 0,496 & 0,498 & 0,530 & 0,436 & 0,015 \\ & 0,1 & 0,496 & 0,498 & 0,529 & 0,424 & 0,016 \\ & 0,2 & 0,495 & 0,497 & 0,525 & 0,435 & 0,014 \\ & 0,5 & 0,494 & 0,497 & 0,525 & 0,436 & 0,016 \\ & 1,5 & 0,495 & 0,499 & 0,526 & 0,438 & 0,017 \\ 
+        \hline 
+    \end{tabular} 
+\end{table}
+
+Bei \texttt{max\_depth} erreicht der Wert 7 mit 0,497 den höchsten Mittelwert und mit 0,013 die geringste Standardabweichung. 
+Der Median steigt zwischen den Werten 6 und 9 nur gering von 0,497 auf 0,498. Das höchste Maximum von 0,530 wird bei einer Baumtiefe von 8 erreicht. 
+Das höchste Minimum von 0,443 liegt dagegen bei einer Baumtiefe von 7. Bei einer Erhöhung auf 9 sinken Mittelwert, Maximum und Minimum auf 0,493, 0,525 und 0,424, während die Standardabweichung auf 0,018 steigt. 
+Die Ergebnisse zeigen damit, dass die Baumtiefen 7 und 8 insgesamt die höchsten und stabilsten Ergebnisse erzeugen, während eine weitere Erhöhung auf 9 die Ergebnisqualität verschlechtert.
+
+Bei der \texttt{learning\_rate} steigen der Mittelwert von 0,488 und der Median von 0,495 bei 0,04 auf jeweils 0,499 bei 0,08. Gleichzeitig erhöht sich das Minimum von 0,424 auf 0,470 und das Maximum von 0,523 auf 0,530. 
+Die Standardabweichung sinkt innerhalb desselben Bereichs von 0,021 auf 0,010. Damit verbessern sich bei steigender Lernrate sowohl der Median und der Mittelwert als auch das Minimum, während deren Streuung abnimmt. 
+Die Lernrate 0,08 zeigt innerhalb des untersuchten Bereichs somit die besten Ergebnisse.
+
+Für \texttt{min\_child\_weight} steigen der Mittelwert von 0,489 und der Median von 0,494 bei einem Wert von 2 auf 0,499 beziehungsweise 0,501 bei einem Wert von 10. 
+Das Maximum erreicht bei 7 mit 0,530 seinen höchsten Wert und sinkt bei 10 geringfügig auf 0,529. Das Minimum steigt insgesamt von 0,424 bei 2 auf 0,437 bei 10, während die Standardabweichungen zwischen 0,014 und 0,017 liegen. 
+Die Werte bis 7 führen damit zu besseren Ergebnissen. Zwischen 7 und 10 ist jedoch keine weitere Verbesserung des höchsten Einzelergebnisses erkennbar.
+
+Bei \texttt{colsample\_bytree} erreicht der Wert 0,8 mit 0,497 den höchsten Mittelwert. Die höchsten Mediane von jeweils 0,499 werden bei 0,6 und 0,8 erreicht. 
+Der Wert 0,6 besitzt außerdem mit 0,438 das höchste Minimum und mit 0,013 die geringste Standardabweichung. Das höchste Maximum von 0,530 entsteht dagegen bei 0,7, dessen Standardabweichung mit 0,017 zugleich am höchsten ist. 
+Bei 0,9 sinken Mittelwert, Median und Minimum auf 0,493, 0,495 und 0,424. Die Ergebnisse zeigen damit, dass 0,6 und 0,8 über unterschiedliche Modellkonfigurationen hinweg stabiler sind.
+
+Bei \texttt{reg\_lambda} liegen die Mittelwerte mit 0,494 bis 0,496 und die Mediane mit 0,497 bis 0,499 eng beieinander. Das höchste Maximum von 0,530 wird bei 0,0 erreicht, während 0,1 mit 0,529 nur geringfügig darunter liegt. 
+Das höchste Minimum von 0,438 tritt bei 1,5 auf. Die geringste Standardabweichung von 0,014 wird bei 0,2 erreicht, während sie bei 1,5 mit 0,017 am höchsten ist. 
+Die geringe Abweichung der Mittelwerte zeigt, dass \texttt{reg\_lambda} innerhalb des untersuchten Bereichs einen geringeren Einfluss auf den Validierungsscore besitzt als die übrigen Hyperparameter. 
+Eine einheitliche Verbesserung durch eine stärkere L2-Regularisierung ist nicht erkennbar.
+
+Der höchste Validierungsscore der zweiten Grid Search beträgt 0,530 und wird durch die in Tabelle \ref{tab:ausgewaehlte_modellkonfiguration_grid2} dargestellte Modellkonfiguration erreicht.
+
+\begin{table}[H] \centering \caption{Ausgewählte Modellkonfiguration der zweiten Grid Search} 
+    \label{tab:ausgewaehlte_modellkonfiguration_grid2} 
+    \begin{tabular}{lr} 
+        \hline \textbf{Hyperparameter} & \textbf{Wert} \\ 
+        \hline \texttt{max\_depth} & 8 \\ \texttt{learning\_rate} & 0,08 \\ \texttt{min\_child\_weight} & 7 \\ \texttt{colsample\_bytree} & 0,7 \\ \texttt{reg\_lambda} & 0,0 \\ 
+        \hline \end{tabular} 
+    \end{table} 
+    
+Diese Modellkonfiguration erreicht auf den 88 Validierungsanfragen einen Recall@1 von 0,352, einen Recall@10 von 0,648, einen MRR von 0,446 und ein nDCG@10 von 0,643. 
+Die Ergebnisse zeigen, dass der vorhandene Datenbestand eine höhere Baumkomplexität und Lernrate zur Unterscheidung ähnlicher Makro-Varianten benötigt. 
+Gleichzeitig begrenzen \texttt{min\_child\_weight = 7} und \texttt{colsample\_bytree = 0,7} die Abhängigkeit von einzelnen Trainingsinformationen und Vergleichsmerkmalen. 
+
+\subsection{Grenzen des Validierungs- und Testprozesses} 
+\label{sec:grenzen_validierung_test} 
+
+Die zweite Grid Search erhöht den Validierungsscore gegenüber der ersten Grid Search von 0,521 auf 0,530. 
+Dies entspricht einer absoluten Verbesserung von 0,009. Was zeigt, dass die zweite Grid Search keinen signifikanten Vorteil gegenüber der ersten Grid Search bietet.
+Um die Aussagekraft der Validierungsergebnisse beider Grid Searches zu überprüfen, werden die ausgewählten Modellkonfigurationen anschließend auf einem separaten Testdatensatz evaluiert.
+
+Tabelle~\ref{tab:vergleich_grid_searches_test} stellt die Testergebnisse der ausgewählten Modellkonfigurationen beider Grid Searches gegenüber.
+\begin{table}[H] 
+    \centering \caption{Testergebnisse der beiden Grid Searches} 
+    \label{tab:vergleich_grid_searches_test} 
+    \begin{tabular}{lrrr} 
+        
+        \hline \textbf{Metrik} & \textbf{Erste Grid Search} & \textbf{Zweite Grid Search} & \textbf{Differenz} \\ 
+        \hline Recall@1 & 0,2653 & 0,2721 & +0,0068 \\ Recall@10 & 0,5238 & 0,5306 & +0,0068 \\ MRR & 0,3647 & 0,3627 & -0,0019 \\ nDCG@10 & 0,5506 & 0,5478 & -0,0028 \\ Testscore & 0,4366 & 0,4373 & +0,0007 \\ 
+        \hline \end{tabular} 
+\end{table}
+
+
+Recall@1 und Recall@10 steigen im Test jeweils um 0,0068. Gleichzeitig sinkt der MRR um 0,0019 und das nDCG@10 um 0,0028. Der Testscore verbessert sich dadurch trotz der Erweiterung von 162 auf 1.600 Modellkonfigurationen von 0,4366 auf 0,4373. 
+Die absolute Verbesserung beträgt damit 0,0007.
+
+Zusätzlich besteht bei der zweiten Grid Search ein deutlicher Unterschied zwischen Validation und Test. Tabelle~\ref{tab:validation_test_grid2} stellt die Ergebnisse gegenüber.
+
+\begin{table}[H] \centering \caption{Validierungs- und Testergebnisse der zweiten Grid Search} 
+    \label{tab:validation_test_grid2} \begin{tabular}{lrrr} 
+        \hline \textbf{Metrik} & \textbf{Validation} & \textbf{Test} & \textbf{Differenz} \\ 
+        \hline Recall@1 & 0,3523 & 0,2721 & -0,0802 \\ Recall@10 & 0,6477 & 0,5306 & -0,1171 \\ MRR & 0,4456 & 0,3627 & -0,0828 \\ nDCG@10 & 0,6430 & 0,5478 & -0,0952 \\ Test0,5295 & 0,4373 & -0,0922 \\ 
+        \hline \end{tabular} 
+    \end{table}
+
+
+Alle Testmetriken liegen unter den entsprechenden Validierungsergebnissen. Der größte Unterschied besteht bei Recall@10 mit 0,1171. Der Testscore sinkt um 0,0922. 
+Die Ergebnisse zeigen, dass die zweite Grid Search die Modellkonfiguration genauer an die Validierungsanfragen anpasst, ohne die Generalisierungsfähigkeit zu verbessern. 
+Eine weitere Erweiterung der Hyperparameterbereiche würde mehr Modellkonfigurationen anhand derselben 88 Validierungsanfragen vergleichen. 
+Dadurch steigt das Risiko, eine Konfiguration auszuwählen, deren Vorteil nur für diese Validierungsanfragen besteht. Diese Effekte werden als Overfitting auf die Validierungsanfragen bezeichnet.
+
+
+\section{Fehleranalyse des Grid Search} 
+\label{sec:fehleranalyse_grid_search} 
+
+Um die Ursachen für das Overfitting auf die Validierungsanfragen zu verstehen, ist eine Fehleranalyse erforderlich, die die Schwachstellen des Modells aufzeigt.
+Zur Einordnung werden die auf Rang 1 vorhergesagten Makros anhand ihrer Beziehung zum Zielmakro in vier Gruppen unterteilt: 
+
+\begin{itemize} 
+    \item exaktes Zielmakro, 
+    \item andere Makro-Variante derselben Makro-Familie, 
+    \item andere Makro-Familie derselben Makro-Klasse, 
+    \item nicht verwandtes Makro. 
+\end{itemize} 
+
+Tabelle \ref{tab:top1_fehlerarten} stellt die Verteilung der Ergebnisse der Fehleranalyse für Validation und Test dar. 
+
+\begin{table}[H]
+    \centering 
+    \caption{Verteilung der vorhergesagten Makros auf Rang 1} 
+    \label{tab:top1_fehlerarten} 
+    \begin{tabular}{lrrrr} 
+        \hline \textbf{Ergebnis auf Rang 1} & \multicolumn{2}{c}{\textbf{Validation}} & \multicolumn{2}{c}{\textbf{Test}} \\ & \textbf{Anzahl} & \textbf{Anteil} & \textbf{Anzahl} & \textbf{Anteil} \\
+        \hline exaktes Zielmakro & 31 & 0,352 & 40 & 0,272 \\ gleiche Makro-Familie & 44 & 0,500 & 75 & 0,510 \\ gleiche Makro-Klasse & 7 & 0,080 & 12 & 0,082 \\ nicht verwandtes Makro & 6 & 0,068 & 20 & 0,136 \\ 
+        \hline Gesamt & 88 & 1,000 & 147 & 1,000 \\ 
+        \hline 
+    \end{tabular} 
+\end{table} 
+
+Bei der Validation steht das exakte Zielmakro bei 31 von 88 Anfragen auf Rang 1. Bei weiteren 44 Anfragen wird die korrekte Makro-Familie erkannt, jedoch eine andere Makro-Variante ausgewählt. 
+Damit betreffen 44 der 57 falschen Rang-1-Ergebnisse eine Verwechslung innerhalb derselben Makro-Familie. Auf den Testdaten zeigt sich dieselbe Fehlerstruktur. Bei 40 von 147 Testanfragen wird das exakte Zielmakro auf Rang 1 eingeordnet. 
+Bei weiteren 75 Anfragen steht eine andere Variante derselben Makro-Familie auf Rang 1. Damit entstehen 75 der 107 falschen Rang-1-Ergebnisse innerhalb der korrekten Makro-Familie. 
+Der \texttt{XGBRanker} erkennt damit die übergeordnete Makro-Familie deutlich zuverlässiger als die exakte Makro-Variante. 
+
+\subsection{Verwechslung ähnlicher Makro-Varianten} 
+\label{sec:verwechslung_aehnlicher_makrovarianten} 
+
+Die häufigste Fehlerart ist die Auswahl einer falschen Makro-Variante innerhalb der korrekten Makro-Familie. Ursache hierfür ist die hohe technische Ähnlichkeit der zugehörigen Makroprofile. 
+Mehrere Varianten können bei Hersteller, Spannung, Strom, Leistung und technischen Hinweisen gleiche Vergleichsmerkmale besitzen. 
+Fehlt eine technische Eigenschaft, welche die Varianten eindeutig unterscheidet, erhalten ihre Anfrage-Kandidat-Paare identische Merkmalsvektoren. 
+Der \texttt{XGBRanker} kann die gewünschte Rangfolge in diesem Fall nicht zuverlässig aus den vorhandenen Vergleichsmerkmalen ableiten. 
+
+Dies lässt sich am Beispiel zweier Elektromotoren verdeutlichen. EM1 und EM2 besitzen jeweils die folgenden Eigenschaften: Hersteller Siemens, Spannung 400 V, 10 A, 4000 W und den Hinweis \textit{Mit Kühlung}. 
+EM1 verwendet jedoch Luftkühlung, während EM2 eine Ölkühlung besitzt. Sind in den Trainingsartikeln nur die gemeinsamen technischen Artikeleigenschaften enthalten und es fehlt die Angabe zur Kühlungsart, 
+erscheinen die Makroprofile \texttt{M1\_F1\_V1} und \texttt{M1\_F1\_V2} für den XGBRanker als gleichwertige Kandidaten. Das Modell kann in diesem Fall die gemeinsame Makro-Familie erkennen, die beiden Makro-Varianten jedoch nicht eindeutig unterscheiden. 
+Eine Veränderung der Hyperparameter kann diese fehlende technische Information nicht ersetzen. 
+
+\subsection{Unvollständige Trainingsabdeckung} 
+\label{sec:unvollstaendige_trainingsabdeckung} 
+
+Eine weitere Grenze entsteht durch die in Kapitel \ref{chap:datenaufbereitung_und_datensplit} beschriebene ungleiche Verteilung der Trainingsartikel auf die Makros. 
+Ein Makroprofil mit nur einem zugeordneten Trainingsartikel bildet ausschließlich die technischen Artikeleigenschaften dieses Artikels ab. Weicht eine Validierungs- oder Testanfrage von diesen technischen Artikeleigenschaften ab, 
+entsteht eine geringere Übereinstimmung mit der Anfrage. Gleichzeitig können Makroprofile mit mehreren Trainingsartikeln eine größere technische Vielfalt enthalten und dadurch häufiger Übereinstimmungen mit einer Anfrage erreichen. 
+Dies führt dazu, dass der XGBRanker bei seltenen Makro-Varianten die Entscheidungsregeln nur auf Basis eines Traingsartikels bildet und dadurch Abweichungen in den technischen Artikeleigenschaften nicht zuverlässig berücksichtigt werden.
+
+\subsection{Zielmakro außerhalb des Top-10-Bereichs} 
+\label{sec:zielmakro_ausserhalb_top10} 
+
+Neben den Rang-1-Verwechslungen befindet sich das Zielmakro bei einem Teil der Anfragen außerhalb der ersten zehn Positionen. 
+Der \textit{Zielmakrorang} bezeichnet dabei die Position des exakten Zielmakros innerhalb der absteigend sortierten Kandidatenrangliste. 
+Ein Zielmakrorang von 1 entspricht der direkten Empfehlung. Ein Zielmakrorang von 10 bezeichnet die letzte Position des betrachteten Top-10-Bereichs. 
+
+Der Recall@10 beträgt in der Validation 0,648 und im Test 0,531. Damit befindet sich das Zielmakro bei 57 der 88 Validierungsanfragen und bei 78 der 147 Testanfragen innerhalb der ersten zehn Positionen. 
+Entsprechend liegt es bei 31 Validierungsanfragen und bei 69 Testanfragen außerhalb des Top-10-Bereichs. 
+
+Zur Auswertung der Zielmakroränge werden folgende Werte verwendet: 
+
+\begin{itemize} 
+    \item Der \textit{Median des Zielmakrorangs} bezeichnet den mittleren Wert der sortierten Zielmakroränge. Eine Hälfte der Zielmakroränge liegt auf oder vor diesem Wert, die andere Hälfte dahinter. 
+    \item Der \textit{mittlere Zielmakrorang} ist der Mittelwert der Zielmakroränge aller ausgewerteten Anfragen. Einzelne sehr weit hinten eingeordnete Zielmakros können diesen Wert deutlich erhöhen. 
+    \item Der \textit{90-Prozent-Rang} bezeichnet die Ranggrenze, auf oder vor der 90 Prozent der Zielmakros eingeordnet werden. Die übrigen 10 Prozent liegen hinter dieser Ranggrenze. 
+    \item Der \textit{maximale Zielmakrorang} ist die höchste und damit schlechteste beobachtete Position eines Zielmakros. 
+\end{itemize} 
+
+Der Median des Zielmakrorangs beträgt in der Validation 4,5 und im Test 8. Damit liegt das Zielmakro bei der Hälfte der Validierungsanfragen zwischen Rang 4 und 5 und bei der Hälfte der Testanfragen auf Rang 8. 
+Der mittlere Zielmakrorang beträgt in der Validation 33,7 und im Test 49,8. Er liegt damit deutlich über dem jeweiligen Median. Diese Abweichung zeigt, dass ein Teil der Zielmakros sehr weit hinten eingeordnet wird und dadurch den Mittelwert erhöht.
+Der 90-Prozent-Rang beträgt in der Validation 106,9 und im Test 208. Damit befinden sich 90 Prozent der Zielmakros auf oder vor Rang 107 beziehungsweise Rang 208. Die übrigen 10 Prozent werden noch weiter hinten eingeordnet. 
+Die maximalen Zielmakroränge betragen 324 in der Validation und 309 im Test. Dies ist auf die begrenzte Trennschärfe der Vergleichsmerkmale und die unzureichende Trainingsabdeckung der Makroprofile zurückzuführen. 
+Der XGBRanker ist dadurch nicht in der Lage für alle Anfragen das passende Zielmakro innerhalb der ersten zehn Positionen zu platzieren.
+
+
+\subsection{Bewertung der Fehlerursachen} 
+\label{sec:bewertung_der_fehlerursachen} 
+
+Die Fehleranalyse zeigt drei zentrale Grenzen des aktuellen Empfehlungssystems: 
+
+\begin{enumerate} 
+    \item Ähnliche Makro-Varianten derselben Makro-Familie besitzen teilweise keine ausreichend trennenden Vergleichsmerkmale. 
+    \item Makroprofile mit wenigen Trainingsartikeln bilden einen begrenzten Ausschnitt der technischen Artikel- und Makroeigenschaften ab. 
+    \item Bei einzelnen Anfragen reichen die Vergleichsmerkmale nicht aus, um das Zielmakro innerhalb der ersten zehn Positionen einzuordnen. 
+\end{enumerate} 
+
+
+Die Ergebnisse der Fehleranalyse bestätigen damit die in Abschnitt \ref{sec:begrenzung_der_weiteren_hyperparameteroptimierung} getroffene Begrenzung der Hyperparameteroptimierung. 
+Weitere Modellkonfigurationen können fehlende technische Eigenschaften und eine geringe Trainingsabdeckung nicht ausgleichen. 
+Eine Verbesserung erfordert vorrangig zusätzliche trennende technische Eigenschaften sowie weitere Trainingsartikel für gering unterstützte Makroprofile.
+
+
+\section{Kapitelergebnis} 
+\label{sec:kapitelergebnis_evaluation}
+
+
+Ziel dieses Kapitels war die Evaluation des in Artefakt A4 implementierten Empfehlungssystems. 
+Hierzu wurden die Ergebnisse des Validierungs- und Testprozesses untersucht und die Auswirkungen der verwendeten Hyperparameter auf die Modellleistung bewertet.
+
+Aus diesem Kapitel ergibt sich folgendes Artefakt A5, das als Ergebnis an die nachfolgenden Kapitel übergeben wird: 
+
+\begin{quote} \textbf{Artefakt A5: Evaluationsergebnisse} 
+\end{quote} 
+\begin{itemize} 
+    \item zwei vollständig durchgeführte Grid Searches mit 162 und 1.600 Modellkonfigurationen, 
+    \item ausgewählte Modellkonfiguration: 
+    \begin{itemize} 
+        \item \texttt{max\_depth = 8}, 
+        \item \texttt{learning\_rate = 0,08}, 
+        \item \texttt{min\_child\_weight = 7}, 
+        \item \texttt{colsample\_bytree = 0,7}, 
+        \item \texttt{reg\_lambda = 0,0}, 
+    \end{itemize} 
+    \item Validierungsergebnis: 
+    \begin{itemize} 
+        \item Recall@1: 0,352, 
+        \item Recall@10: 0,648, 
+        \item MRR: 0,446, 
+        \item nDCG@10: 0,643, 
+        \item Validierungsscore: 0,530, 
+    \end{itemize} 
+    \item Testergebnis: 
+    \begin{itemize} 
+        \item Recall@1: 0,272, 
+        \item Recall@10: 0,531, 
+        \item MRR: 0,363, 
+        \item nDCG@10: 0,548, 
+        \item Testscore: 0,437, 
+    \end{itemize} 
+    \item Fehleranalyse der vorhergesagten Makros auf Rang 1, 
+    \item Identifikation der Verwechslung ähnlicher Makro-Varianten innerhalb derselben Makro-Familie, 
+    \item Identifikation der unvollständigen Trainingsabdeckung einzelner Makroprofile.
+\end{itemize}
+
+
+
+
+\chapter{Nutzen- und Wirtschaftlichkeitsbewertung}
+\label{chap:nutzen_und_wirtschaftlichkeitsbewertung}
+
+In Kapitel \ref{chap:evaluation_des_empfehlungssystems} wurde die
+Empfehlungsqualität des entwickelten Systems bewertet.
+
+In diesem Kapitel wird untersucht, welchen Einfluss das
+Empfehlungssystem auf den Suchaufwand und die Wiederverwendung
+bestehender Makros besitzt. Darauf aufbauend werden die möglichen
+wirtschaftlichen Auswirkungen mit der Ausgangsbetrachtung aus
+Kapitel \ref{sec:wirtschaftliche_auswirkungen} verglichen.
+
+Die Bewertung erfolgt anhand von Anwendungsszenarien, da die
+tatsächliche Suchzeit und Wiederverwendung innerhalb dieser Arbeit
+nicht praktisch gemessen wurden.
+
+
+\section{Nutzen für die Elektrokonstruktion}
+\label{sec:nutzen_fuer_die_elektrokonstruktion}
+
+Der Nutzen des Empfehlungssystems ergibt sich aus der Eingrenzung und Sortierung der vorhandenen Makros. Anstatt alle Makros gleichwertig zu betrachten, erhalten die Elektrokonstrukteure eine nach dem
+Relevanzscore geordnete Makro-Rangliste und können die fachliche Prüfung bei den vorderen Positionen beginnen.
+
+Im Anwendungsprozess ist das Zielmakro nicht bekannt. Deshalb kann der Nutzer nicht erkennen, ob das auf Rang 1 vorgeschlagene Makro tatsächlich der Anwendungsanfrage entspricht. Der Rang beschreibt nur
+die vom Modell geschätzte Kandidatenrelevanz und stellt keine Bestätigung der fachlichen Richtigkeit dar. Jedes vorgeschlagene Makro muss daher anhand des Datenblatts und der Anforderungen der
+Elektrokonstruktionsaufgabe geprüft werden.
+
+Die Testergebnisse aus Kapitel \ref{chap:evaluation_des_empfehlungssystems} zeigen, dass das Zielmakro bei 40 der 147 Testanfragen auf Rang 1 und bei weiteren 38 Testanfragen auf den Rängen 2 bis 10 steht. Damit
+befindet sich das Zielmakro bei insgesamt 78 Testanfragen beziehungsweise 53,1\,\% innerhalb des Top-10-Bereichs. 
+
+Der mögliche Nutzen liegt deshalb nicht in einer automatischen Übernahme des erstplatzierten Makros, sondern in einer priorisierten Vorauswahl. Befindet sich ein geeignetes Makro auf einer vorderen
+Position, kann es von den Elektrokonstrukteuren früher gefunden werden. Die Makro-Rangliste kann außerdem die Sichtbarkeit bereits vorhandener
+Makros erhöhen und dadurch deren Wiederverwendung unterstützen. Ob sich die Suchzeit oder die Wiederverwendungsquote dadurch tatsächlich verbessert, wurde innerhalb dieser Arbeit nicht praktisch gemessen.
+Der mögliche Nutzen wird deshalb im Folgenden anhand von Anwendungsszenarien bewertet.
+
+\subsection{Bewertung anhand von Anwendungsszenarien} 
+\label{sec:bewertung_anhand_anwendungsszenarien} 
+
+Um den möglichen Einfluss auf die Suchzeit abzuschätzen, werden drei Anwendungsszenarien gebildet. Die Szenarien unterscheiden sich in der angenommenen Dauer der fachlichen Prüfung und der weiterführenden
+Makrosuche. Die in Abschnitt~\ref{sec:wirtschaftliche_auswirkungen} angenommene Suchzeit von fünf Minuten bildet dabei den Ausgangswert ohne Empfehlungssystem.
+
+Tabelle~\ref{tab:anwendungsszenarien_suchzeit} stellt die verwendeten Annahmen dar.
+
+\begin{table}[H]
+    \centering
+    \caption{Annahmen der Anwendungsszenarien}
+    \label{tab:anwendungsszenarien_suchzeit}
+    \begin{tabular}{lrrr}
+        \hline
+        \textbf{Szenario}
+        & \textbf{Rang 1}
+        & \textbf{Rang 2--10}
+        & \textbf{außerhalb Top 10} \\
+        \hline
+        konservativ
+        & 1,5 min
+        & 4,0 min
+        & 5,5 min \\
+
+        realistisch
+        & 1,0 min
+        & 3,0 min
+        & 5,0 min \\
+
+        optimistisch
+        & 0,5 min
+        & 2,0 min
+        & 5,0 min \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Im konservativen Szenario wird auch bei einer vorderen Platzierung eine ausführliche fachliche Prüfung angenommen. Liegt das Zielmakro außerhalb der Top 10, entsteht durch die zusätzliche Prüfung der
+Vorschläge ein höherer Aufwand als bei der bisherigen Suche.
+
+Das realistische Szenario nimmt für Rang 1 eine kurze Prüfung und für die Ränge 2 bis 10 den Vergleich mehrerer vorgeschlagener Makros an. Liegt das Zielmakro außerhalb der Top 10, entsteht gegenüber der
+bisherigen Suchzeit keine Veränderung.
+
+Im optimistischen Szenario können die vorderen Vorschläge besonders schnell geprüft werden. Außerhalb der Top 10 wird weiterhin die bisherige Suchzeit angesetzt.
+
+Die Einteilung der Testanfragen erfolgt nachträglich anhand der bekannten Zielmakros. Von den 147 Testanfragen steht das Zielmakro bei  40 Anfragen auf Rang 1, bei 38 Anfragen auf den Rängen 2 bis 10 und
+bei 69 Anfragen außerhalb der Top 10. Die mittlere Suchzeit eines Szenarios ergibt sich damit aus:
+
+\[
+\overline{t}
+=
+\frac{
+40 \cdot t_{Rang\,1}
++
+38 \cdot t_{Rang\,2-10}
++
+69 \cdot t_{außerhalb}
+}{147}.
+\]
+
+Tabelle \ref{tab:ergebnisse_anwendungsszenarien} stellt die daraus berechneten Suchzeiten gegenüber.
+
+\begin{table}[H]
+    \centering
+    \caption{Ergebnisse der Anwendungsszenarien}
+    \label{tab:ergebnisse_anwendungsszenarien}
+    \begin{tabular}{lrr}
+        \hline
+        \textbf{Szenario}
+        & \textbf{mittlere Suchzeit}
+        & \textbf{Zeitersparnis} \\
+        \hline
+        konservativ
+        & 4,02 min
+        & 0,98 min \\
+
+        realistisch
+        & 3,39 min
+        & 1,61 min \\
+
+        optimistisch
+        & 3,00 min
+        & 2,00 min \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Die mögliche Verringerung der mittleren Suchzeit liegt damit zwischen 0,98 und 2,00 Minuten je Anfrage. Im realistischen Szenario sinkt die angenommene Suchzeit von fünf Minuten auf 3,39 Minuten. Dies entspricht
+einer Verringerung um 1,61 Minuten beziehungsweise 32,1\,\%.
+
+\section{Wirtschaftliche Betrachtung}
+\label{sec:wirtschaftliche_betrachtung}
+
+Die wirtschaftliche Ausgangsbetrachtung aus Abschnitt \ref{sec:wirtschaftliche_auswirkungen} nimmt eine Suchzeit von fünf Minuten je Makro an. Bei 100 Makros je Projekt und
+50 Projekten je Jahr ergeben sich 5.000 Makrosuchen. Mit einem Stundensatz von 80~Euro entstehen dadurch jährliche Personalkosten von rund 33.333 Euro.
+
+Die in Abschnitt \ref{sec:bewertung_anhand_anwendungsszenarien} berechneten Suchzeiten werden verwendet, um diese Ausgangsbetrachtung an die Testergebnisse des Empfehlungssystems
+anzupassen. Die jährlichen Personalkosten ergeben sich aus:
+
+\[
+K_{\mathrm{Personal}}
+=
+N_{\mathrm{Suchen}}
+\cdot
+\frac{\overline{t}}{60}
+\cdot
+K_{\mathrm{Stunde}}.
+\]
+
+Dabei bezeichnet \(N_{\mathrm{Suchen}}\) die Anzahl der Makrosuchen pro Jahr, \(\overline{t}\) die mittlere Suchzeit je Makro und \(K_{\mathrm{Stunde}}\) den verwendeten Stundensatz.
+
+Von der möglichen Verringerung der Personalkosten werden anschließend die in Abschnitt \ref{sec:wirtschaftliche_auswirkungen} angenommenen
+jährlichen Betriebs- und Wartungskosten von 4.000 Euro abgezogen. Die Amortisationsdauer ergibt sich aus dem Verhältnis der angenommenen Entwicklungskosten von 40.000 Euro zur jährlichen Nettoeinsparung.
+
+Tabelle \ref{tab:wirtschaftliche_bewertung} stellt die Ergebnisse der Anwendungsszenarien gegenüber.
+
+\begin{table}[H]
+    \centering
+    \caption{Wirtschaftliche Bewertung der Anwendungsszenarien}
+    \label{tab:wirtschaftliche_bewertung}
+    \begin{tabular}{lrrrr}
+        \hline
+        \textbf{Szenario}
+        & \textbf{Suchzeit}
+        & \textbf{Personalkosten}
+        & \textbf{Nettoeinsparung}
+        & \textbf{Amortisation} \\
+        & \textbf{je Makro}
+        & \textbf{je Jahr}
+        & \textbf{je Jahr}
+        & \\
+        \hline
+        ohne Empfehlungssystem
+        & 5,00 min
+        & 33.333 Euro
+        & -- & -- \\
+
+        konservativ
+        & 4,02 min
+        & 26.825 Euro
+        & 2.508 Euro
+        & 15,9 Jahre \\
+
+        realistisch
+        & 3,39 min
+        & 22.630 Euro
+        & 6.703 Euro
+        & 6,0 Jahre \\
+
+        optimistisch
+        & 3,00 min
+        & 20.000 Euro
+        & 9.333 Euro
+        & 4,3 Jahre \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Im konservativen Szenario sinken die jährlichen Personalkosten um 6.508 Euro. Nach Abzug der Betriebs- und Wartungskosten verbleibt eine Nettoeinsparung von 2.508 Euro. Die Entwicklungskosten würden sich damit nach rund 15,9 Jahren ausgleichen.
+
+Im realistischen Szenario sinkt die mittlere Suchzeit auf 3,39 Minuten. Daraus ergeben sich Personalkosten von rund 22.630 Euro und eine Nettoeinsparung von 6.703 Euro pro Jahr. Die Amortisationsdauer beträgt damit rund 6,0 Jahre.
+
+Im optimistischen Szenario sinkt die mittlere Suchzeit auf 3,00 Minuten. Nach Abzug der jährlichen Betriebs- und Wartungskosten verbleibt eine Nettoeinsparung von 9.333 Euro. 
+Die Entwicklungskosten würden sich in diesem Fall nach rund 4,3 Jahrenausgleichen.
+
+
+\section{Kapitelergebnis} 
+\label{sec:kapitelergebnis_nutzenbewertung}
+
+In diesem Kapitel wurde der mögliche Nutzen des Empfehlungssystems für die Elektrokonstruktion bewertet. Die Makro-Rangliste stellt keine automatische Auswahl des richtigen Makros dar, 
+sondern eine priorisierte Vorauswahl für die anschließende fachliche Prüfung.
+
+Aus diesem Kapitel ergibt sich folgendes Artefakt, das als Ergebnis an
+das nachfolgenden Kapitel übergeben wird:
+
+\begin{quote}
+    \textbf{Artefakt A6: Nutzen- und Wirtschaftlichkeitsbewertung}
+\end{quote}
+
+\begin{itemize}
+    \item priorisierte Vorauswahl vorhandener Makros als möglicher
+          Nutzen für die Elektrokonstruktion,
+    \item Zielmakro bei 53,1\,\% der Testanfragen innerhalb der
+          ersten zehn Positionen,
+    \item mögliche Verringerung der mittleren Suchzeit um 0,98 bis
+          2,00 Minuten je Makro,
+    \item mögliche jährliche Nettoeinsparung zwischen 2.508 und
+          9.333 Euro,
+    \item mögliche Amortisationsdauer zwischen 4,3 und 15,9 Jahren,
+    \item Unterstützung der Wiederverwendung durch eine höhere
+          Sichtbarkeit vorhandener Makros
+\end{itemize}
