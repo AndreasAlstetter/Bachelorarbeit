@@ -842,6 +842,36 @@
       \field{pages}{746\bibrangedash 751}
       \range{pages}{6}
     \endentry
+    \entry{Mitchell1997}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=d331eeb7f00e650950ccadcb9c47efec}{%
+           family={Mitchell},
+           familyi={M\bibinitperiod},
+           given={Tom\bibnamedelima M.},
+           giveni={T\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {McGraw-Hill}%
+      }
+      \strng{namehash}{d331eeb7f00e650950ccadcb9c47efec}
+      \strng{fullhash}{d331eeb7f00e650950ccadcb9c47efec}
+      \strng{fullhashraw}{d331eeb7f00e650950ccadcb9c47efec}
+      \strng{bibnamehash}{d331eeb7f00e650950ccadcb9c47efec}
+      \strng{authorbibnamehash}{d331eeb7f00e650950ccadcb9c47efec}
+      \strng{authornamehash}{d331eeb7f00e650950ccadcb9c47efec}
+      \strng{authorfullhash}{d331eeb7f00e650950ccadcb9c47efec}
+      \strng{authorfullhashraw}{d331eeb7f00e650950ccadcb9c47efec}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{9780070428072}
+      \field{title}{Machine Learning}
+      \field{year}{1997}
+    \endentry
     \entry{molnar2022interpretable}{book}{}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=1519de263bd388a2ce312e7171b96d0d}{%
@@ -1087,6 +1117,51 @@
       \endverb
       \verb{url}
       \verb https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
+      \endverb
+    \endentry
+    \entry{Ricci2022}{book}{}{}
+      \name{editor}{3}{}{%
+        {{un=0,uniquepart=base,hash=5abb1d77d80f46918651a5bbc5ee8371}{%
+           family={Ricci},
+           familyi={R\bibinitperiod},
+           given={Francesco},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e583bae19511d6aca7ecc9e44953ed07}{%
+           family={Rokach},
+           familyi={R\bibinitperiod},
+           given={Lior},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4610f4e9c8ec107e9ad7dfe04a1d7c30}{%
+           family={Shapira},
+           familyi={S\bibinitperiod},
+           given={Bracha},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{634300cd49419dfc9d76cdc3fd4ecce2}
+      \strng{fullhash}{525613e36e598515af20951b79d373e1}
+      \strng{fullhashraw}{525613e36e598515af20951b79d373e1}
+      \strng{bibnamehash}{525613e36e598515af20951b79d373e1}
+      \strng{editorbibnamehash}{525613e36e598515af20951b79d373e1}
+      \strng{editornamehash}{634300cd49419dfc9d76cdc3fd4ecce2}
+      \strng{editorfullhash}{525613e36e598515af20951b79d373e1}
+      \strng{editorfullhashraw}{525613e36e598515af20951b79d373e1}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{editor}
+      \field{labeltitlesource}{title}
+      \field{edition}{3}
+      \field{title}{Recommender Systems Handbook}
+      \field{year}{2022}
+      \verb{doi}
+      \verb 10.1007/978-1-0716-2197-4
       \endverb
     \endentry
     \entry{sabzekar2021noiseaware}{article}{}{}

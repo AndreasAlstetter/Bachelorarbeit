@@ -4,26 +4,26 @@
 \contentsline {table}{\numberline {1.1}{\ignorespaces Beispielhafte Wirtschaftlichkeitsbetrachtung des Empfehlungssystems}}{7}{table.caption.5}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Zuordnung von Forschungsfragen, DSRM-Phasen, Artefakten und Kapiteln}}{26}{table.caption.19}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Zuordnung von Forschungsfragen, DSRM-Phasen, Artefakten und Kapiteln}}{29}{table.caption.19}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {5.1}{\ignorespaces Eignungsbewertung der betrachteten Modellansätze}}{46}{table.caption.29}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces Eignungsbewertung der betrachteten Modellansätze}}{49}{table.caption.29}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {8.1}{\ignorespaces Untersuchte Hyperparameterbereiche}}{79}{table.caption.40}%
-\contentsline {table}{\numberline {8.2}{\ignorespaces Ergebnisse der ersten Grid Search}}{81}{table.caption.41}%
-\contentsline {table}{\numberline {8.3}{\ignorespaces Ausgewählte Modellkonfiguration der ersten Grid Search}}{82}{table.caption.42}%
-\contentsline {table}{\numberline {8.4}{\ignorespaces Untersuchte Hyperparameterbereiche}}{82}{table.caption.43}%
-\contentsline {table}{\numberline {8.5}{\ignorespaces Ergebnisse der zweiten Grid Search}}{83}{table.caption.44}%
-\contentsline {table}{\numberline {8.6}{\ignorespaces Ausgewählte Modellkonfiguration der zweiten Grid Search}}{84}{table.caption.45}%
-\contentsline {table}{\numberline {8.7}{\ignorespaces Testergebnisse der beiden Grid Searches}}{85}{table.caption.46}%
-\contentsline {table}{\numberline {8.8}{\ignorespaces Validierungs- und Testergebnisse der zweiten Grid Search}}{85}{table.caption.47}%
-\contentsline {table}{\numberline {8.9}{\ignorespaces Verteilung der vorhergesagten Makros auf Rang 1}}{86}{table.caption.48}%
+\contentsline {table}{\numberline {8.1}{\ignorespaces Untersuchte Hyperparameterbereiche}}{82}{table.caption.40}%
+\contentsline {table}{\numberline {8.2}{\ignorespaces Ergebnisse der ersten Grid Search}}{84}{table.caption.41}%
+\contentsline {table}{\numberline {8.3}{\ignorespaces Ausgewählte Modellkonfiguration der ersten Grid Search}}{85}{table.caption.42}%
+\contentsline {table}{\numberline {8.4}{\ignorespaces Untersuchte Hyperparameterbereiche}}{85}{table.caption.43}%
+\contentsline {table}{\numberline {8.5}{\ignorespaces Ergebnisse der zweiten Grid Search}}{86}{table.caption.44}%
+\contentsline {table}{\numberline {8.6}{\ignorespaces Ausgewählte Modellkonfiguration der zweiten Grid Search}}{87}{table.caption.45}%
+\contentsline {table}{\numberline {8.7}{\ignorespaces Testergebnisse der beiden Grid Searches}}{88}{table.caption.46}%
+\contentsline {table}{\numberline {8.8}{\ignorespaces Validierungs- und Testergebnisse der zweiten Grid Search}}{88}{table.caption.47}%
+\contentsline {table}{\numberline {8.9}{\ignorespaces Verteilung der vorhergesagten Makros auf Rang 1}}{89}{table.caption.48}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {9.1}{\ignorespaces Annahmen der Anwendungsszenarien}}{91}{table.caption.49}%
-\contentsline {table}{\numberline {9.2}{\ignorespaces Ergebnisse der Anwendungsszenarien}}{91}{table.caption.50}%
-\contentsline {table}{\numberline {9.3}{\ignorespaces Wirtschaftliche Bewertung der Anwendungsszenarien}}{92}{table.caption.51}%
+\contentsline {table}{\numberline {9.1}{\ignorespaces Annahmen der Anwendungsszenarien}}{94}{table.caption.49}%
+\contentsline {table}{\numberline {9.2}{\ignorespaces Ergebnisse der Anwendungsszenarien}}{94}{table.caption.50}%
+\contentsline {table}{\numberline {9.3}{\ignorespaces Wirtschaftliche Bewertung der Anwendungsszenarien}}{95}{table.caption.51}%
 \addvspace {10\p@ }
 \def \@chapapp {\appendixname }
 \addvspace {10\p@ }

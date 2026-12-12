@@ -7,17 +7,25 @@
 Die zunehmende Digitalisierung in der Industrie führt zu einer wachsenden Menge an Daten sowie Datenquellen.
 Diese Daten und Datenquellen können genutzt werden, um daraus Informationen und Wissen abzuleiten. \parencite{OECD2024}.
 Mit der steigenden Anzahl an Datenquellen und der wachsenden Datenmenge wächst auch die Herausforderung, relevante Informationen effizient zu identifizieren, zu analysieren und in fundierte Entscheidungen zu überführen.
+
+Künstliche Intelligenz (KI) bietet das Potenzial, diese Herausforderung zu bewältigen, indem sie große Datenmengen analysiert sowie Muster, 
+Zusammenhängen und Abhängigkeiten erkennt die für einen Menschen nur schwer oder nicht in Echtzeit identifizierbar sind. 
+Darüber hinaus kann KI dazu beitragen, Entscheidungsprozesse sowie die Optimierung industrieller Systeme durch Prognosen
+Handlungsempfehlungen und Automatisierungen zu unterstützen, was dazu beiträgt, 
+die Effizienz, die Qualität und die Flexibilität industrieller Systeme zu steigern und gleichzeitig die Komplexität beherrschbarer zu machen \parencite{WEF2026}.
+
 Insbesondere in komplexen industriellen Umgebungen wie der Konstruktion und des Engineerings müssen Mitarbeiter eine Vielzahl an Informationen gleichzeitig berücksichtigen, wie zum Beispiel Konstruktionsrichtlinien, Normen und Datenblätter.
 Die hierfür erforderliche Informationsverarbeitung übersteigt häufig die kognitiven Kapazitäten einzelner Mitarbeiter, was zu Ineffizienzen, Fehlern und Verzögerungen in den Entscheidungsprozessen führen kann \parencite{WEF2023AIRevolution}.
-Hierzu ein Beispiel: Ein Konstrukteur muss bei der Planung eines neuen Elektrobauteils wie einem Elektromotor zunächst die Konstruktionsrichtlinien der Firma in der er arbeitet, sowie die Konstruktionsrichtlinien des Kunden der Firma berücksichtigen
-Desweiteren gibt es zahlreiche Normen wie die DIN und VDE die zur Einhaltung von Sicherheits- und Qualitätsstandards beachtet werden müssen. Im Anschluss muss der Konstrukteur die Datenblätter der verwendeten Bauteile des Elektromotors prüfen und in die Konstruktion einbeziehen.
-Hieraus ergeben sich folgende Herausforderungen für Konstrukteure in der Elektrokonstruktion:
+Hierzu ein beispielhaftes Szenario: Ein Konstrukteur muss bei der Planung eines neuen Elektrobauteils wie einem Elektromotor zunächst die Konstruktionsrichtlinien der Firma in der er arbeitet, sowie die Konstruktionsrichtlinien des Kunden der Firma berücksichtigen
+Desweiteren gibt es zahlreiche Normen wie die DIN und VDE die zur Einhaltung von Sicherheits- und Qualitätsstandards beachtet werden müssen. 
+Im Anschluss muss der Konstrukteur die Datenblätter der verwendeten Bauteile des Elektromotors prüfen und in die Konstruktion mit einbeziehen.
+% Hieraus ergeben sich folgende Herausforderungen für Konstrukteure in der Elektrokonstruktion:
 
-\begin{itemize}
-    \item Die Notwendigkeit, eine Vielzahl an Informationen aus unterschiedlichen Quellen zu recherchieren und zu berücksichtigen.
-    \item Die Komplexität der Integration von Konstruktionsrichtlinien, Normen und Datenblättern in die eigentliche Konstruktion.
-    \item Das Risiko von Fehlern und Ineffizienzen aufgrund der hohen Informationsdichte und der begrenzten kognitiven Kapazitäten einzelner Mitarbeiter.
-\end{itemize}
+% \begin{itemize}
+%     \item Die Notwendigkeit, eine Vielzahl an Informationen aus unterschiedlichen Quellen zu recherchieren und zu berücksichtigen.
+%     \item Die Komplexität der Integration von Konstruktionsrichtlinien, Normen und Datenblättern in die eigentliche Konstruktion.
+%     \item Das Risiko von Fehlern und Ineffizienzen aufgrund der hohen Informationsdichte und der begrenzten kognitiven Kapazitäten einzelner Mitarbeiter.
+% \end{itemize}
 
 
 % Die steigende Komplexität industrieller Systeme wirkt sich nicht nur auf den Betrieb von Produktionsanlagen aus, sondern beeinflusst auch die Planung, Konstruktion und das Engineering dieser Systeme.
@@ -25,7 +33,7 @@ Hieraus ergeben sich folgende Herausforderungen für Konstrukteure in der Elektr
 % In der Elektrokonstruktion gehört es zu den zentralen Aufgaben Elektroschaltpläne über Projekte hinweg zu planen, zu dokumentieren, anzupassen und wiederzuverwenden.
 % Gleichzeitig steigen die Anforderungen an Standardisierung, Qualität und Effizienz in der Elektrokonstruktion um die steigende Komplexität industrieller Systeme zu bewältigen \parencite{EPLAN2022Makrobibliotheken}.
 
-Einen etablierten Ansatz zur Bewältigung dieser Herausforderungen stellen Makros in EPLAN dar. 
+Einen etablierten Ansatz zur Unterstützung dieses Szenarios stellen Makros in EPLAN dar. 
 EPLAN ist eine Softwarelösung für die Elektrokonstruktion, die die Planung, den Entwurf und die Dokumentation elektrischer Systeme durch Elektroschaltpläne unterstützt.
 Makros ermöglichen dabei die Speicherung sowie die projektübergreifende Wiederverwendung von standardisierten Baugruppen, Funktionen und Seiten aus Elektroschaltplänen.
 Eine vereinfachte Darstellung eines Makros für einen Elektromotor ist in Abbildung \ref{fig:elektromotor} dargestellt. Diese Makros lassen sich nach deren Erstellung in Makrobibliotheken speichern und organisieren.
@@ -134,123 +142,459 @@ Dies führt zu einem erhöten Zeitaufwand sowie der Nutzung suboptimaler oder re
 
 Künstlichen Intelligenz (KI) stellt eine vielversprechende Möglichkeit dar, Elektrokonstrukteure bei der Auswahl geeigneter Makros zu unterstützen,
 indem sie die Zusammenhänge und Abhängigkeiten zwischen Makros und Artikeln erkennt, die für einen Menschen nur schwer oder nicht in Echtzeit identifizierbar sind. 
-Auf diese Weise kann KI dazu beitragen, die Effizienz, die Qualität und gleichzeitig die Komplexität der Herausforderung aus Kapitel \ref{sec:herausforderung} beherrschbarer zu machen \parencite{WEF2026}.
+Auf diese Weise kann KI dazu beitragen, die Komplexität der Herausforderung aus Kapitel \ref{sec:herausforderung} beherrschbarer zu machen \parencite{WEF2026}.
 
 Die Vision besteht darin, ein KI-basiertes Empfehlungssystem zu entwickeln, um damit geeignete Makros für eine konkrete Elektrokonstruktionsaufgabe vorzuschlagen.
-Dabei werden Informationen wie Hersteller, Spannung, Strom Leistung aus einem Datenblatt mit der gleichen Art von Informationen der Artikel (vergleiche Kapitel \ref{sec:herleitung}) abgeglichen.
-Beispielsweise enthält das Datenblatt folgende Informationen: Hersteller: Siemens, Spannung: 400 Volt, Strom: 10 Ampere, Leistung: 4000 Watt und den Hinweis zur Kühlung.
-Die Artikel in der Artikelver
+Dabei soll ein Datenblatt mit den enthaltenen Informationen wie Hersteller, Spannung, Strom, Leistung und technischen Hinweisen als Eingabe für das Empfehlungssystem dienen.
+Die Informationen aus dem Datenblatt werden mit denselben Informationen der Artikel in der Artikelverwaltung abgeglichen.
+Bei diesem Abgleich werden die Artikel nach ihrer Ähnlichkeit zu den Informationen im Datenblatt bewertet.
 Die ähnlichsten Artikel aus dem Abgleich werden dann genutzt, um die entsprechenden Makros hinter den Artikeln zu identifizieren.
-Im Anschluss sollen Makros entsprechend ihrer geschätzten Eignung für die jeweilige Elektrokonstruktionsaufgabe in einer Makro-Rangliste sortiert werden. 
+Im Anschluss sollen Makros entsprechend ihrer geschätzten Eignung für die jeweilige Elektrokonstruktionsaufgabe in einer Makro-Rangliste sortiert und vom Empfehlungssystem ausgegeben werden. 
 Dabei repräsentiert Platz 1 aus Sicht des Empfehlungssystems die vielversprechendste Empfehlung. Um die Anzahl der Vorschläge auf einen für den Anwender überschaubaren und praktisch nutzbaren Umfang zu begrenzen, 
 sollen ausschließlich die zehn bestbewerteten Makros ausgegeben werden.
 
 Die folgende Abbildung \ref{fig:vision} veranschaulicht die Vision des KI-basierten Makroempfehlungssystems. 
 
-\begin{figure}[H] 
-    \centering 
-    \begin{tikzpicture}[ scale=0.9, transform shape, >=stealth, font=\small, 
-        article/.style={ draw=blue!60!black, rounded corners, fill=blue!8, text width=4.3cm, minimum height=4.8cm, align=left, inner sep=7pt }, 
-        property/.style={ draw, rounded corners, fill=gray!8, text width=3.5cm, minimum height=0.55cm, align=left, inner sep=3pt }, 
-        model/.style={ draw=green!50!black, rounded corners, fill=green!12, text width=3.2cm, minimum height=2.4cm, align=center, inner sep=5pt },
-        macro/.style={ draw=orange!70!black, rounded corners, fill=orange!12, minimum width=4.2cm, minimum height=3.8cm, align=center }, 
-        ranking/.style={ draw=orange!70!black, rounded corners, fill=orange!10, text width=4.1cm, minimum height=3.6cm, align=left, inner sep=7pt }, 
-        interface/.style={ draw, rounded corners, minimum width=1.8cm, minimum height=0.75cm, align=center, font=\bfseries\footnotesize, inner sep=4pt },
-        phase/.style={ draw, rounded corners, fill=yellow!15, minimum width=3.2cm, minimum height=0.7cm, align=center, font=\bfseries } ]
 
-        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Titel %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        
-        \node[font=\bfseries\large] at (0,8.0) {Vision des KI-basierten Makroempfehlungssystems}; 
-        
-        % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % OBEN: TRAININGSBASIS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        
-        % \node[phase] at (0,9.1) {1. Vorhandenes Wissen und Training}; 
-        
-        % % Artikel 
-        
-        % \node[article] (trainingArticle) at (-5.5,6.0) {}; 
-        % \node[ font=\bfseries, text=blue!60!black ] at (-5.5,7.95) {Artikel: Elektromotor}; 
-        % \node[property] at (-5.5,7.15) {\textbf{Hersteller:} Siemens}; 
-        % \node[property] at (-5.5,6.35) {\textbf{Spannung:} 400 V}; 
-        % \node[property] at (-5.5,5.55) {\textbf{Strom:} 10 A}; 
-        % \node[property] at (-5.5,4.75) {\textbf{Leistung:} 4000 W}; 
-        % \node[property] at (-5.5,3.95) {\textbf{Makro:} M1\_F1\_V1}; 
-        
-        % % Motor-Makro 
-        
-        % \node[macro] (trainingMacro) at (5.5,6.0) {}; 
-        % \node[ circle, draw=gray!70!black, fill=white, minimum size=2.2cm, align=center ] (motorSymbol) at (5.5,5.8) {\textbf{M}}; 
-        % \node[ circle, draw=red!60!black, fill=red!15, minimum size=0.65cm, inner sep=0pt ] (plus) at (4.9,7.45) {$+$}; 
-        % \node[ circle, draw=blue!60!black, fill=blue!15, minimum size=0.65cm, inner sep=0pt ] (minus) at (6.1,7.45) {$-$}; \draw (plus.south) -- (4.9,6.9); \draw (minus.south) -- (6.1,6.9); 
-        % \node[font=\bfseries] at (5.5,4.4) {Makro: M1\_F1\_V1}; 
-        
-        % % Artikel-Makro-Zuordnung 
-        
-        % \draw[<->,very thick] (trainingArticle.east) -- (trainingMacro.west) node[ midway, above, fill=white, align=center, inner sep=4pt ] { Artikel-Makro-Zuordnung }; 
-        
-        % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        % % TRENNLINIE 
-        % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        
-        % \draw[ dashed, gray!70!black, line width=0.9pt ] (-8.2,3.35) -- (8.2,3.35); 
-        
-        % % Training nach unten 
-        
-        % \draw[->,very thick,green!50!black] (0,4.5) -- (0,2.35) node[ midway, right, fill=white, align=left, inner sep=3pt ] { Training mit \\ Artikel-Makro-Zuordnungen }; 
-        
-        % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        % % UNTEN: ANWENDUNG 
-        % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        
-        % \node[phase] at (0,2.0) {2. Anwendung des Empfehlungssystems}; 
-        
-        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Datenblatt als Eingabe %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        
-        \node[ article, fill=blue!5, minimum height=7.0cm ] (query) at (-6.6,-1.2) {}; 
-        \node[ font=\bfseries, text=blue!60!black ] at (-6.6,0.85) {Datenblatt: Elektromotor}; 
-        \node[ draw=blue!60!black, rounded corners, fill=blue!15, minimum width=1.2cm, minimum height=0.5cm, align=center, font=\bfseries\footnotesize ] at (-6.6,0.25) {PDF}; 
-        \node[property] at (-6.6,-0.45) { \textbf{Hersteller:} Siemens }; 
-        \node[property] at (-6.6,-1.20) { \textbf{Spannung:} 400 V }; 
-        \node[property] at (-6.6,-1.95) { \textbf{Strom:} 10 A }; 
-        \node[property] at (-6.6,-2.70) { \textbf{Leistung:} 4000 W };
-        \node[property] at (-6.6,-3.45) { \textbf{Hinweis:} mit Kühlung };
+\begin{figure}[H]
+    \centering
 
-        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        % KI-Empfehlungssystem 
-        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    \begin{adjustbox}{
+        max width=\textwidth,
+        max totalheight=0.78\textheight,
+        keepaspectratio,
+        center
+    }
 
-        \node[model] (ai) at (0,-1.2) { \textbf{KI-basiertes}\\ \textbf{Empfehlungssystem}};
+    \begin{tikzpicture}[
+        >=Stealth,
+        font=\normalsize,
+        flow/.style={
+            ->,
+            thick,
+            rounded corners=2pt
+        },
+        article/.style={
+            draw=blue!60!black,
+            rounded corners,
+            fill=blue!5,
+            minimum width=10.0cm,
+            minimum height=4.2cm,
+            align=center,
+            inner sep=8pt
+        },
+        property/.style={
+            draw,
+            rounded corners,
+            fill=gray!8,
+            minimum width=4.2cm,
+            minimum height=0.55cm,
+            align=left,
+            inner sep=4pt
+        },
+        model/.style={
+            draw=green!50!black,
+            very thick,
+            rounded corners,
+            fill=green!12,
+            minimum width=10.0cm,
+            minimum height=6.5cm,
+            align=center,
+            inner sep=10pt
+        },
+        process/.style={
+            draw=green!50!black,
+            rounded corners,
+            fill=white,
+            minimum width=8.5cm,
+            minimum height=1.0cm,
+            align=center,
+            inner sep=6pt
+        },
+        ranking/.style={
+            draw=orange!70!black,
+            very thick,
+            rounded corners,
+            fill=orange!10,
+            minimum width=10.0cm,
+            minimum height=4.2cm,
+            align=center,
+            inner sep=9pt
+        },
+        interface/.style={
+            draw,
+            rounded corners,
+            minimum width=2.5cm,
+            minimum height=0.7cm,
+            align=center,
+            font=\bfseries\footnotesize,
+            inner sep=5pt
+        }
+    ]
 
-        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        % Makro-Rangliste 
-        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    % TITEL
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-        \node[ranking] (ranking) at (6.6,-1.2) { \centering \textbf{Makro-Rangliste}\\[2mm] \raggedright \textbf{1. Makro 1}\\ \hspace*{4mm}höchste Eignung\\[1mm] 2. Makro 2\\[1mm] 3. Makro 3\\[1mm] ... \\ [1mm] 10. Makro 10}; 
+    \node[
+        font=\bfseries\large,
+        align=center
+    ] at (0,12.2)
+    {
+        Vision des KI-basierten Makroempfehlungssystems
+    };
 
-        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        % Eingabeschnittstelle 
-        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    % 1. DATENBLATT ALS EINGABE
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-        % \node[ interface, draw=blue!60!black, fill=blue!5, text=blue!60!black ] (input) at (-3.0,-1.2) {Eingabe}; 
-        % Anfrage -> Eingabeschnittstelle 
-        % \draw[ ->, thick, blue!60!black ] (query.east) -- (input.west); 
-        % Eingabeschnittstelle -> KI-System 
-        \draw[ ->, thick, blue!60!black ] (query.east) -- (ai.west); 
+    \node[article] (query) at (0,9.3) {};
 
-        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        % Ausgabeschnittstelle 
-        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+    \node[
+        font=\bfseries,
+        text=blue!60!black
+    ] at (0,10.95)
+    {
+        Datenblatt: Elektromotor
+    };
 
-        % \node[ interface, draw=orange!70!black, fill=orange!5, text=orange!70!black ] (output) at (3.0,-1.2) {Ausgabe}; 
-        % KI-System -> Ausgabeschnittstelle 
-        % \draw[ ->, thick, orange!70!black ] (ai.east) -- (output.west); 
-        % Ausgabeschnittstelle -> Rangliste 
-        \draw[ ->, thick, orange!70!black ] (ai.east) -- (ranking.west);
+    \node[
+        draw=blue!60!black,
+        rounded corners,
+        fill=blue!15,
+        minimum width=1.3cm,
+        minimum height=0.5cm,
+        align=center,
+        font=\bfseries\footnotesize
+    ] at (0,10.35)
+    {
+        PDF
+    };
 
-        \end{tikzpicture} 
-        \caption{Vision des KI-basierten Empfehlungssystems. Aus einer Anfrage per Datenblatt werden die Top 10 Makros vorgeschlagen.} 
-        \label{fig:vision} 
-        \end{figure}
+    % Linke Spalte
+    \node[property] at (-2.3,9.55)
+    {
+        \textbf{Hersteller:} Siemens
+    };
+
+    \node[property] at (-2.3,8.75)
+    {
+        \textbf{Spannung:} 400 V
+    };
+
+    % Rechte Spalte
+    \node[property] at (2.3,9.55)
+    {
+        \textbf{Strom:} 10 A
+    };
+
+    \node[property] at (2.3,8.75)
+    {
+        \textbf{Leistung:} 4000 W
+    };
+
+    % Technischer Hinweis
+    \node[
+        property,
+        minimum width=8.8cm
+    ] at (0,7.95)
+    {
+        \textbf{Technischer Hinweis:} mit Kühlung
+    };
+
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    % EINGABESCHNITTSTELLE
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    \node[
+        interface,
+        draw=blue!60!black,
+        fill=blue!5,
+        text=blue!60!black
+    ] (input) at (0,6.5)
+    {
+        Eingabe
+    };
+
+    \draw[
+        flow,
+        blue!60!black
+    ]
+        (query.south)
+        -- (input.north);
+
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    % 2. KI-BASIERTES EMPFEHLUNGSSYSTEM
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    \node[model] (ai) at (0,2.5) {};
+
+    \node[
+        font=\bfseries,
+        text=green!40!black,
+        align=center
+    ] at (0,5.3)
+    {
+        KI-basiertes Empfehlungssystem
+    };
+
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    % SCHRITT 1: ARTIKELABGLEICH
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    \node[process] (articleComparison) at (0,4.0)
+    {
+        \textbf{1. Artikelabgleich}\\[1mm]
+        Ähnlichkeit zwischen Datenblatt und
+        Artikeln bewerten
+    };
+
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    % SCHRITT 2: MAKROZUORDNUNG
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    \node[process] (macroMapping) at (0,2.1)
+    {
+        \textbf{2. Makrozuordnung}\\[1mm]
+        Makros der ähnlichsten
+        Artikel identifizieren
+    };
+
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    % SCHRITT 3: MAKROBEWERTUNG
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    \node[process] (macroEvaluation) at (0,0.2)
+    {
+        \textbf{3. Makrobewertung}\\[1mm]
+        Eignung der Makros schätzen
+        und absteigend sortieren
+    };
+
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    % VERBINDUNGEN INNERHALB DES KI-SYSTEMS
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    \draw[
+        flow,
+        green!50!black
+    ]
+        (articleComparison.south)
+        -- (macroMapping.north);
+
+    \draw[
+        flow,
+        green!50!black
+    ]
+        (macroMapping.south)
+        -- (macroEvaluation.north);
+
+    % Eingabe -> KI-System
+    \draw[
+        flow,
+        blue!60!black
+    ]
+        (input.south)
+        -- (ai.north);
+
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    % AUSGABESCHNITTSTELLE
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    \node[
+        interface,
+        draw=orange!70!black,
+        fill=orange!5,
+        text=orange!70!black
+    ] (output) at (0,-1.5)
+    {
+        Ausgabe
+    };
+
+    \draw[
+        flow,
+        orange!70!black
+    ]
+        (ai.south)
+        -- (output.north);
+
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    % 3. MAKRO-RANGLISTE
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    \node[ranking] (ranking) at (0,-6.5)
+    {
+        \textbf{Makro-Rangliste}\\[3mm]
+
+        \renewcommand{\arraystretch}{1.2}
+        \begin{tabular}{@{}cl@{}}
+            \textbf{1.} & \textbf{Makro 1}\\
+            2. & Makro 2\\
+            3. & Makro 3\\
+            4. & Makro 4\\
+            5. & Makro 5\\
+            6. & Makro 6\\
+            7. & Makro 7\\
+            8. & Makro 8\\
+            9. & Makro 9\\
+            10. & Makro 10
+        \end{tabular}
+        \\[2mm]
+
+        \textbf{Platz 1: höchste geschätzte Eignung}
+    };
+
+    \draw[
+        flow,
+        orange!70!black
+    ]
+        (output.south)
+        -- (ranking.north);
+
+    \end{tikzpicture}
+
+    \end{adjustbox}
+
+    \caption{
+        Vision des KI-basierten Makroempfehlungssystems.
+        Die Informationen eines Datenblatts werden mit den
+        vorhandenen Artikeln der Artikelverwaltung verglichen.
+        Über Zusammenhänge zwischen Artikeln und Makros werden geeignete
+        Makros identifiziert, nach ihrer geschätzten Eignung
+        sortiert und als Top-10-Rangliste ausgegeben.
+    }
+
+    \label{fig:vision}
+\end{figure}
+
+% \begin{figure}[H] 
+%     \centering 
+%     \begin{tikzpicture}[ scale=0.9, transform shape, >=stealth, font=\small, 
+%         article/.style={ draw=blue!60!black, rounded corners, fill=blue!8, text width=4.3cm, minimum height=4.8cm, align=left, inner sep=7pt }, 
+%         property/.style={ draw, rounded corners, fill=gray!8, text width=3.5cm, minimum height=0.55cm, align=left, inner sep=3pt }, 
+%         model/.style={ draw=green!50!black, rounded corners, fill=green!12, text width=3.2cm, minimum height=2.4cm, align=center, inner sep=5pt },
+%         macro/.style={ draw=orange!70!black, rounded corners, fill=orange!12, minimum width=4.2cm, minimum height=3.8cm, align=center }, 
+%         ranking/.style={ draw=orange!70!black, rounded corners, fill=orange!10, text width=4.1cm, minimum height=3.6cm, align=left, inner sep=7pt }, 
+%         interface/.style={ draw, rounded corners, minimum width=1.8cm, minimum height=0.75cm, align=center, font=\bfseries\footnotesize, inner sep=4pt },
+%         phase/.style={ draw, rounded corners, fill=yellow!15, minimum width=3.2cm, minimum height=0.7cm, align=center, font=\bfseries } ]
+
+%         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Titel %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+        
+%         \node[font=\bfseries\large] at (0,8.0) {Vision des KI-basierten Makroempfehlungssystems}; 
+        
+%         % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % OBEN: TRAININGSBASIS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+        
+%         % \node[phase] at (0,9.1) {1. Vorhandenes Wissen und Training}; 
+        
+%         % % Artikel 
+        
+%         % \node[article] (trainingArticle) at (-5.5,6.0) {}; 
+%         % \node[ font=\bfseries, text=blue!60!black ] at (-5.5,7.95) {Artikel: Elektromotor}; 
+%         % \node[property] at (-5.5,7.15) {\textbf{Hersteller:} Siemens}; 
+%         % \node[property] at (-5.5,6.35) {\textbf{Spannung:} 400 V}; 
+%         % \node[property] at (-5.5,5.55) {\textbf{Strom:} 10 A}; 
+%         % \node[property] at (-5.5,4.75) {\textbf{Leistung:} 4000 W}; 
+%         % \node[property] at (-5.5,3.95) {\textbf{Makro:} M1\_F1\_V1}; 
+        
+%         % % Motor-Makro 
+        
+%         % \node[macro] (trainingMacro) at (5.5,6.0) {}; 
+%         % \node[ circle, draw=gray!70!black, fill=white, minimum size=2.2cm, align=center ] (motorSymbol) at (5.5,5.8) {\textbf{M}}; 
+%         % \node[ circle, draw=red!60!black, fill=red!15, minimum size=0.65cm, inner sep=0pt ] (plus) at (4.9,7.45) {$+$}; 
+%         % \node[ circle, draw=blue!60!black, fill=blue!15, minimum size=0.65cm, inner sep=0pt ] (minus) at (6.1,7.45) {$-$}; \draw (plus.south) -- (4.9,6.9); \draw (minus.south) -- (6.1,6.9); 
+%         % \node[font=\bfseries] at (5.5,4.4) {Makro: M1\_F1\_V1}; 
+        
+%         % % Artikel-Makro-Zuordnung 
+        
+%         % \draw[<->,very thick] (trainingArticle.east) -- (trainingMacro.west) node[ midway, above, fill=white, align=center, inner sep=4pt ] { Artikel-Makro-Zuordnung }; 
+        
+%         % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%         % % TRENNLINIE 
+%         % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+        
+%         % \draw[ dashed, gray!70!black, line width=0.9pt ] (-8.2,3.35) -- (8.2,3.35); 
+        
+%         % % Training nach unten 
+        
+%         % \draw[->,very thick,green!50!black] (0,4.5) -- (0,2.35) node[ midway, right, fill=white, align=left, inner sep=3pt ] { Training mit \\ Artikel-Makro-Zuordnungen }; 
+        
+%         % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%         % % UNTEN: ANWENDUNG 
+%         % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+        
+%         % \node[phase] at (0,2.0) {2. Anwendung des Empfehlungssystems}; 
+        
+%         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Datenblatt als Eingabe %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+        
+%         \node[ article, fill=blue!5, minimum height=7.0cm ] (query) at (-6.6,-1.2) {}; 
+%         \node[ font=\bfseries, text=blue!60!black ] at (-6.6,0.85) {Datenblatt: Elektromotor}; 
+%         \node[ draw=blue!60!black, rounded corners, fill=blue!15, minimum width=1.2cm, minimum height=0.5cm, align=center, font=\bfseries\footnotesize ] at (-6.6,0.25) {PDF}; 
+%         \node[property] at (-6.6,-0.45) { \textbf{Hersteller:} Siemens }; 
+%         \node[property] at (-6.6,-1.20) { \textbf{Spannung:} 400 V }; 
+%         \node[property] at (-6.6,-1.95) { \textbf{Strom:} 10 A }; 
+%         \node[property] at (-6.6,-2.70) { \textbf{Leistung:} 4000 W };
+%         \node[property] at (-6.6,-3.45) { \textbf{Hinweis:} mit Kühlung };
+
+%         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%         % KI-Empfehlungssystem 
+%         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+%         \node[
+%             model,
+%             text width=4.2cm,
+%             minimum height=3.8cm
+%         ] (ai) at (0,-1.2)
+%         {
+%             \textbf{KI-basiertes}\\
+%             \textbf{Empfehlungssystem}\\[3mm]
+
+%             \textbf{1. Artikelabgleich}\\
+%             Ähnlichkeit zwischen Datenblatt
+%             und Artikeln bewerten\\[2mm]
+
+%             $\downarrow$\\[1mm]
+
+%             \textbf{2. Makrozuordnung}\\
+%             Zugehörige Makros der
+%             ähnlichsten Artikel identifizieren\\[2mm]
+
+%             $\downarrow$\\[1mm]
+
+%             \textbf{3. Makrobewertung}\\
+%             Eignung der Makros schätzen
+%             und absteigend sortieren
+%         };
+
+%         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%         % Makro-Rangliste 
+%         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+%         \node[ranking] (ranking) at (6.6,-1.2) { \centering \textbf{Makro-Rangliste}\\[2mm] \raggedright \textbf{1. Makro 1}\\ \hspace*{4mm}höchste Eignung\\[1mm] 2. Makro 2\\[1mm] 3. Makro 3\\[1mm] ... \\ [1mm] 10. Makro 10}; 
+
+%         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%         % Eingabeschnittstelle 
+%         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+%          \node[ interface, draw=blue!60!black, fill=blue!5, text=blue!60!black ] (input) at (-3.0,-1.2) {Eingabe}; 
+%         % Anfrage -> Eingabeschnittstelle 
+%         \draw[ ->, thick, blue!60!black ] (query.east) -- (input.west); 
+%         % Eingabeschnittstelle -> KI-System 
+%         \draw[ ->, thick, blue!60!black ] (input.east) -- (ai.west); 
+
+%         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%         % Ausgabeschnittstelle 
+%         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+%          \node[ interface, draw=orange!70!black, fill=orange!5, text=orange!70!black ] (output) at (3.0,-1.2) {Ausgabe}; 
+%         % KI-System -> Ausgabeschnittstelle 
+%         \draw[ ->, thick, orange!70!black ] (ai.east) -- (output.west); 
+%         % Ausgabeschnittstelle -> Rangliste 
+%         \draw[ ->, thick, orange!70!black ] (output.east) -- (ranking.west);
+
+%         \end{tikzpicture} 
+%         \caption{Vision des KI-basierten Empfehlungssystems. Aus einer Anfrage per Datenblatt werden die Top 10 Makros vorgeschlagen.} 
+%         \label{fig:vision} 
+%         \end{figure}
 
 
 Durch die Nutzung eines solchen Empfehlungssystems soll es möglich werden, den Suchaufwand für geeignete Makros aus einem bestehenden Makrobestand zu reduzieren,
