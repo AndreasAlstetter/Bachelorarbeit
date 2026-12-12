@@ -86,6 +86,7 @@ Während dem Lernprozess, dem sogenannten Training werden die Gewichte der Verbi
   \label{fig:neuronales_netz} 
 \end{figure}
 
+\newpage
 
 \subsection{Vom Vektor zum Embedding-Raum}
 \label{sec:vom_vektor_zum_embedding}
@@ -137,6 +138,8 @@ Um die Funktionalität von Embeddings weiter zu verdeutlichen, sollen hier mehre
   0.70 
 \end{bmatrix} 
 \]
+
+\newpage
 
 Abbildung \ref{fig:embedding3d} zeigt die Position dieser Endpunkte in einem vereinfachten dreidimensionalen Embedding-Raum. 
 Da die Koordinaten der Wörter „Katze“ und „Hund“ sehr ähnlich sind, liegen ihre Positionen nahe beieinander. 
@@ -277,6 +280,8 @@ Zunächst wird das Skalarprodukt beider Vektoren berechnet,:
 (-0.15 \cdot -0.12) + 
 (0.47 \cdot 0.51) \] 
 \[ = 0.6478 + 0.0180 + 0.2397 = 0.9055 \] 
+
+\newpage
 
 Anschließend werden die Längen der beiden Vektoren bestimmt: 
 
@@ -510,6 +515,8 @@ Die Architektur hinter einem LLM basiert auf dem Transformer-Modell. Ein Transfo
 Ein Beispiel hierfür ist folgender Satz: „Anna trinkt Kaffee am Morgen.“ Der Attention-Mechanismus bewertet die Bedeutung jedes Wortes im Zusammenhang mit den anderen Wörtern des Satzes. 
 Dabei erkennt das Transformer-Modell, dass die Wörter „Anna“, „trinkt“ und „Kaffee“ stärker miteinander in Beziehung stehen als häufig vorkommende Wörter wie „am“ oder „der“. 
 
+\newpage
+
 \subsection{Fine-Tuning}
 \label{sec:fine_tuning}
 Large Language Models werden auf allgemeine Textsammlungen wie z. B. Wikipedia oder Nachrichtenartikel vortrainiert, um ein umfangreiches sprachliches und sachliches Wissen zu erwerben.
@@ -534,6 +541,8 @@ Embedding-Modelle bauen auf dem Grundpinzip aus Kapitel \ref{sec:vom_vektor_zum_
 Es handelt sich um Modelle, welche jegliche Arte von Eingaben wie Wörter, Sätze, Bilder oder Audioinhalte in Embeddings überführen und diese Eingaben dann in einem Embedding-Raum abbilden.
 Dadurch ist es möglich, die semantische Ähnlichkeit zwischen verschiedenen Eingaben zu bestimmen, indem die Winkel ihrer Embeddings im Embedding-Raum betrachtet werden. 
 Hierfür wird typischerweise die Cosine Similarity (vergleiche Abschnitt \ref{sec:cosine_similarity}) zwischen den Embeddings berechnet.
+
+\newpage
 
 \subsection{Sentence Transformers}
 \label{sec:sentence_transformers}
@@ -673,6 +682,8 @@ Die folgende Abbildung \ref{fig:sentence_transformer} veranschaulicht, wie Sente
     \label{fig:sentence_transformer} 
 \end{figure}
 
+\newpage
+
 \subsection{Triplet Loss}
 \label{sec:triplet_loss}
 
@@ -714,7 +725,7 @@ Die folgende Abbildung \ref{fig:triplet_loss} veranschaulicht die Funktionsweise
   \label{fig:triplet_loss} 
 \end{figure}
 
-
+\newpage
 
 \subsection{Learning-to-Rank}
 \label{sec:learning_to_rank}
@@ -768,9 +779,10 @@ Die folgende Abbildung \ref{fig:ltr_ansaetze} veranschaulicht die Unterschiede z
   \caption{Vergleich der Learning-to-Rank-Ansätze. Pointwise bewertet Dokumente einzeln, Pairwise vergleicht Dokumentenpaare miteinander und Listwise optimiert die vollständige Rangliste.} \label{fig:ltr_ansaetze} 
 \end{figure}
 
+\newpage
+
 \subsection{LambdaRank}
 \label{sec:lambdarank}
-
 
 LambdaRank ist eine Weiterentwicklung des zuvor beschriebenen Pairwise-Ansatzes des Learning-to-Rank-Verfahrens.
 Wie beim Pairwise-Ranking vergleicht das Modell jeweils zwei Ergebnisse gleichzeitig und lernt, welches Ergebnis für eine Anfrage relevanter ist. 
@@ -808,6 +820,8 @@ Dadurch lernt das Modell insbesondere Fehler auf den oberen Rangpositionen zu ko
   \caption{Prinzip von LambdaRank. Vergleiche, deren Vertauschung die Rangliste stark verändert, erhalten eine höhere Gewichtung als Vergleiche mit geringem Einfluss auf die Rangfolge \parencite{Burges2006LambdaRank}.} 
   \label{fig:lambdarank_prinzip} 
 \end{figure}
+
+\newpage
 
 \subsection{LambdaMART}
 \label{sec:lambdamart}
@@ -852,8 +866,13 @@ Die folgende Abbildung \ref{fig:lambdamart_prinzip} fasst das Prinzip von Lambda
   \label{fig:lambdamart_prinzip} 
 \end{figure}
 
+\newpage
+
 \section{Evaluationsmetriken}
 \label{sec:evaluationsmetriken}
+
+Die Bewertung eines Empfehlungssystems erfordert geeignete Evaluationsmetriken, um dessen Empfehlungsqualität bestimmen zu können. 
+Hierzu werden im folgenden Abschnitt Metriken betrachtet, die sowohl das Auffinden relevanter Ergebnisse als auch deren Position und Relevanz innerhalb einer Rangliste berücksichtigen.
 
 \subsection{Recall@k} 
 
@@ -886,6 +905,8 @@ Abbildung \ref{fig:recall_at_3} veranschaulicht das Prinzip von Recall@k an eine
 
 Bei der Berechnung von Recall@k werden alle Anfragen an ein Modell betrachtet. Es wird überprüft, ob für jede Anfrage mindestens ein relevantes Ergebnis innerhalb der ersten $k$ Positionen der Rangliste erscheint.
 Der Wertebereich der Berechnung liegt zwischen 0 und 1. Ein Wert von 1 bedeutet, dass für jede Anfrage an das Modell mindestens ein relevantes Ergebnis innerhalb der ersten $k$ Positionen gefunden wurde. 
+
+\newpage
 
 \subsection{Mean Reciprocal Rank} 
 
@@ -924,6 +945,8 @@ Im Beispiel aus Abbildung \ref{fig:mrr_beispiel} befindet sich das relevante Erg
 
 Der Wertebereich liegt auch hier zwischen 0 und 1. Ein Wert nahe 1zeigt an, dass die relevanten Ergebnisse für alle Anfragen an das Modell bereits auf den vorderen Positionen der Rangliste erscheinen. 
 
+\newpage
+
 \subsection{Normalized Discounted Cumulative Gain}
 \label{sec:ndcg} 
 
@@ -957,6 +980,8 @@ Zur Veranschaulichung wird in Abbildung \ref{fig:ndcg_beispiel} eine Rangliste m
 \end{figure}
 
 Der Wertebereich liegt zwischen 0 und 1. Ein Wert von 1 bedeutet, dass die Ergebnisse entsprechend der idealen Rangliste sortiert wurden. 
+
+\newpage
 
 \section{Handlungsbedarf und Forschungsfragen}
 \label{sec:handlungsbedarf_und_forschungsfragen} 

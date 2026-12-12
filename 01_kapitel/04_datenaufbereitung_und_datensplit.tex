@@ -1,31 +1,42 @@
 \chapter{Datenaufbereitung und Datensplit} 
 \label{chap:datenaufbereitung_und_datensplit} 
 
+Im folgenden Kapitel werden zunächst die Struktur und Inhalte der Artikel und Makros untersucht. 
+Anschließend erfolgt die Aufbereitung der der Artikel und Makros, um die darin enthaltenen Informationen für das Empfehlungssystem nutzbar zu machen.
+
 \section{Datenbasis} 
+\label{sec:datenbasis}
+
+Im folgenden Abschnitt werden die Struktur und die enthaltenen Informationen der Artikel und Makros betrachtet.
 
 \subsection{Artikeldaten}
 \label{sec:artikeldaten} 
 
-Die Artikeldaten haben im Empfehlungssystem 2 Funktionen. Die erste Funktion besteht darin, die Wissensbasis für ein späteres Modell bereitzustellen. 
-Die zweite Funktion besteht darin, Eingabedaten für das Empfehlungssystem bereitzustellen, da diese dieselben Artikelstammdaten wie ein Datenblatt enthalten.
-Dabei liegen die Artikeldaten in XML-Dateien vor. 
-XML (\textit{Extensible Markup Language}) ist ein standardisiertes Format zur hierarchischen Speicherung und Beschreibung von Informationen, die einem wiederkehrenden Schema folgen \cite{bray2008xml}.
+Die Artikeldaten erfüllen für das Empfehlungssystem zwei Funktionen. Zum einen stellen sie durch Zusammenhänge zwischen Artikeln und Makros die Wissensbasis für das spätere Modell bereit.
+Zum anderen enthalten sie technische Eigenschaften, die auch in den Datenblättern von Elektrobauteilen vorhanden sind. Dadurch können die Artikeldaten als Eingabedaten für den Lernprozess verwendet werden, 
+während für die spätere Anwendung die Informationen aus einem Datenblatt vorgesehen sind. Die technischen Eigenschaften in Artikeln und Datenblättern können unterschiedlich bezeichnet
+oder dargestellt sein, deswegen müssen diese für einen späteren Vergleich vereinheitlicht werden. 
+Die Vereinheitlichung soll ermöglichen, dass die aus den Artikeldaten erlernten Zusammenhänge auch für Anfragen mit technischen Datenblättern verwendet werden können.
+
+Die \textit{Extensible Markup Language (XML)} ist ein standardisiertes Format zur hierarchischen Speicherung und Beschreibung von Informationen \parencite{bray2008xml}.
 Durch die hierarchische Organisation von XML-Dokumenten können sowohl einfache Stammdaten wie Herstellerinformationen als auch komplexe technische Informationen wie Spannungen, 
-Ströme oder Leistungen strukturiert abgebildet werden \cite{bray2008xml}.
-Die in den Artikeldaten enthaltenen Informationen, werden im folgenden als \textit{technische Artikeleigenschaften} bezeichnet. 
-Zu diesen gehören unter anderen:
+Ströme oder Leistungen strukturiert abgebildet werden \cite{bray2008xml}. 
+Die Artikeldaten liegen bereits im XML-Format vor. Für die spätere Anwendung sollen ebenfalls eine XML-Struktur verwendet werden. 
+Hierzu werden die PDF-Datenblätter während der Anwendung in eine XML-Struktur überführt. Die vorhandene XML-Struktur der Artikeldaten dient dabei als Schablone.
+Diese Schablone wird dann mit den entsprechenden technischen Informationen aus den Datenblättern befüllt.
+
+Um die technischen Informationen in den Artikeldaten zu kennzeichnen, wird der Begriff \textit{technische Artikeleigenschaften} im Folgenden verwendet.
+Zu den technischen Artikeleigenschaften gehören unter anderen:
 
 \begin{itemize} 
-    \item Herstellerinformationen, 
-    \item Typnummern, 
+    \item Hersteller, 
     \item Spannungen, 
     \item Ströme, 
     \item Leistungen,  
-    \item technische Hinweise, 
-    \item Referenzen auf zugehörige Makros. 
+    \item Referenzen auf zugehörige Makros.
 \end{itemize} 
 
-Um diese \textit{technische Artikeleigenschaften} anhand des Motorbeispiels aus Kapitel \ref{sec:herleitung} zu veranschaulichen, soll hierfür ein Motor von SEW betrachtet werden.
+Anhand des Motorbeispiels aus Kapitel \ref{sec:herleitung} sollen die technischen Artikeleigenschaften veranschaulicht werden. Hierfür wird ein Motor von Siemens betrachtet.
 Abbildung \ref{fig:xml_artikel_motor} zeigt die beispielhafte Struktur eines XML-Artikels für diesen Motor.
 
 \begin{figure}[H] 
@@ -39,15 +50,15 @@ Abbildung \ref{fig:xml_artikel_motor} zeigt die beispielhafte Struktur eines XML
         % Wurzel 
         \node[root] (article) at (0,5) {XML-Artikel\\ Elektromotor}; 
         % Kategorien 
-        \node[category] (master) at (-4.5,2.5) {Stammdaten}; 
+        \node[category] (master) at (-4.5,2.5) {Herstellerinformationen}; 
         \node[category] (electrical) at (0,2.5) {Elektrische Informationen}; 
-        \node[category] (technical) at (4.5,2.5) {Referenzen};
+        \node[category] (technical) at (4.5,2.5) {Makroreferenzen};
         % Verbindungen 
         \draw[->] (article) -- (master); 
         \draw[->] (article) -- (electrical); 
         \draw[->] (article) -- (technical); 
         % Stammdaten 
-        \node[feature] (manu) at (-7.5,0) {Hersteller\\SEW}; 
+        \node[feature] (manu) at (-7.5,0) {Hersteller\\Siemens}; 
         \node[feature] (type) at (-5.0,0) {Typnummer\\S123}; 
         \draw[->] (master) -- (manu); 
         \draw[->] (master) -- (type);
@@ -59,45 +70,43 @@ Abbildung \ref{fig:xml_artikel_motor} zeigt die beispielhafte Struktur eines XML
         \draw[->] (electrical) -- (current); 
         \draw[->] (electrical) -- (power); 
         % Technische Informationen 
-        \node[feature] (ip) at (5.0,0) {Hinweis\\MIT\\GEHÄUSE}; 
+        % \node[feature] (ip) at (5.0,0) {Hinweis\\Mit Gehäuse}; 
         \node[feature] (com) at (7.5,0) {Makro\\M1\_F1\_V1};
         \draw[->] (technical) -- (com); 
-        \draw[->] (technical) -- (ip); 
+        % \draw[->] (technical) -- (ip); 
         % Makro
         %\draw[ decorate, decoration={brace,mirror,amplitude=10pt}, thick ] (-8.25,-0.8) -- (8.25,-0.8) node[midway,yshift=-1cm] { \fbox{\strut Zugeordnetes Motor-Makro} };
     \end{tikzpicture} 
-    \caption{Beispielhafte Struktur eines XML-Artikels für einen Elektromotor. Die hierarchische Organisation ermöglicht die strukturierte Speicherung von \textit{technischen Artikeleigenschaften} eines Motors nach einem vorgegebenen Schema.} 
+    \caption{Beispielhafte Struktur eines XML-Artikels für einen Elektromotor. Die hierarchische Organisation ermöglicht die strukturierte Speicherung von \textit{technischen Artikeleigenschaften} eines Motors nach einer vorgegebenen Schablone.} 
     \label{fig:xml_artikel_motor}
 \end{figure}
 
+\newpage
+
 \subsection{Makrodaten} 
 
-Neben den Artikeln werden die zugehörigen Makros analysiert. Die Makros sind im .ema-Format gespeichert. 
-Dieses Format entspricht ebenfalls einem XML-Schema, das Informationen über die Makros in einem einheitlichen Schema strukturiert abbildet.
-
+Neben den Artikeln werden die zugehörigen Makros analysiert. Die Informationen zu dem Makros sind ebenfalls im in einem XML-Format gespeichert.
 Diese Informationen werden im folgenden als \textit{technische Makroeigenschaften} bezeichnet. 
 
 Hierzu zählen: 
 
 \begin{itemize} 
     \item Anschlussstrukturen,  
-    \item Makrotyp,
     \item Makrovarianten, 
     \item Bezeichnungen. 
 \end{itemize} 
 
-
-Die Bezeichnung eines Makros wird dabei nach folgendem Muster aufgebaut: Klasse-Familie-Variante (z.\,B. M1\_F1\_V1)
+Die Bezeichnung eines Makros wird dabei nach folgendem Muster aufgebaut: Klasse-Familie-Variante.
 Die Klasse gibt die Art des Makros selbst an, die Familie beschreibt eine Unterkategorie des Makros und die Variante kennzeichnet unterschiedliche Ausführungen innerhalb dieser Familie.
-Im Fall des Motorbeispiels aus Kapitel \ref{sec:herleitung} lässt sich die Bezeichnung M1\_F1\_V1 wie folgt interpretieren:
+Im Fall des Motorbeispiels aus Kapitel \ref{sec:herleitung} lässt sich die beispielhafte Bezeichnung M1\_F1\_V1 wie folgt interpretieren:
 
 \begin{itemize}
-    \item  M1: Motor
-    \item  F1: Gleichstrommotor
-    \item  V1: Mit Kühlung
+    \item  M1: Motor (Klasse)
+    \item  F1: Gleichstrommotor (Familie)
+    \item  V1: Mit Kühlung (Variante)
 \end{itemize}
 
-Die Abbildung \ref{fig:ema_motor_macro} gibt die Struktur eines Motor-Makros im .ema-Format wieder.
+Die Abbildung \ref{fig:ema_motor_macro} gibt die Struktur des Motor-Makros aus dem Kapitel \ref{sec:herleitung} im XML-Format wieder.
 
 \begin{figure}[H] 
     \centering 
@@ -118,11 +127,9 @@ Die Abbildung \ref{fig:ema_motor_macro} gibt die Struktur eines Motor-Makros im 
         \draw[->] (macro) -- (function); 
         \draw[->] (macro) -- (variant); 
         % Anschlussstruktur 
-        \node[feature] (u1) at (-7.5,0) {Klemme\\U1}; 
-        \node[feature] (v1) at (-5.0,0) {Klemme\\V1}; 
-        \node[feature] (w1) at (-2.5,0) {Klemme\\W1}; 
+        \node[feature] (u1) at (-7.5,0) {positiver\\Anschluss}; 
+        \node[feature] (w1) at (-2.5,0) {negativer\\Anschluss}; 
         \draw[->] (terminal) -- (u1); 
-        \draw[->] (terminal) -- (v1); 
         \draw[->] (terminal) -- (w1); 
         % Bezeichnung 
         \node[feature] (motor) at (0,0) {M1\_F1\_V1}; 
@@ -133,15 +140,18 @@ Die Abbildung \ref{fig:ema_motor_macro} gibt die Struktur eines Motor-Makros im 
         \draw[->] (variant) -- (left); 
         \draw[->] (variant) -- (right); 
     \end{tikzpicture} 
-    \caption{Beispielhafte Struktur eines Motor-Makros im .ema-Format. Das Makro beschreibt die technische Umsetzung eines Elektromotors im Schaltplan und enthält Informationen zu Anschlussstrukturen, Bezeichnungen und Makrovarianten.} 
+    \caption{Beispielhafte Struktur eines Motor-Makros im XML-Format. Das Makro beschreibt die technische Umsetzung eines Elektromotors im Schaltplan und enthält Informationen zu Anschlussstrukturen, Bezeichnungen und Makrovarianten.} 
     \label{fig:ema_motor_macro} 
 \end{figure}
+
+
+\newpage
 
 \subsection{Artikel-Makro-Zuordnungen}
 \label{sec:artikel_macro_zuordnungen}
 
-Die Zuordnung von Artikel zu Makro erfolgt durch die Referenzierung des Makros über die \textit{technische Artikeleigenschaft} \texttt{P\_ARTICLE\_MACRO}.
-Diese Zuordnung kann als n zu 1 Beziehung betrachtet werden, da mehrere Artikel auf dasselbe Makro verweisen können. Mehrer Artikel welche im Schaltplan dasselbe Makro repräsentieren, werden im folgenden als \textit{Artikelgruppe} bezeichnet.
+Die Zuordnung von Artikel zu Makro erfolgt durch die \textit{technische Artikeleigenschaft} \texttt{P\_ARTICLE\_MACRO}.
+Diese Zuordnung kann als n zu 1 Beziehung betrachtet werden, da mehrere Artikel auf dasselbe Makro verweisen können. Mehrere Artikel, die demselben Makro zugeordnet sind, werden im Folgenden als \textit{Artikelgruppe} bezeichnet.
 Beispielsweise können einem Makro eines Motors mehrere Artikel unterschiedlicher Hersteller zugeordnet werden.
 
 Bildlich kann dies durch folgende Abbildung \ref{fig:artikel_macro_n_zu_1} dargestellt werden: 
@@ -171,25 +181,21 @@ Bildlich kann dies durch folgende Abbildung \ref{fig:artikel_macro_n_zu_1} darge
     \label{fig:artikel_macro_n_zu_1} 
 \end{figure}
 
+\newpage
 
 \section{Datenaufbereitung} 
 \label{sec:datenaufbereitung}
 
-Die vorliegende Struktur der Daten im XML-Format hat den Vorteil, dass Informationen nicht manuell ausgelesen und weiterverarbeitet werden müssen.
-Die Vorbereitung der Daten kann somit automatisiert erfolgen, sodass eine nachvollziehbare und reproduzierbare Vorbereitung der Daten gewährleistet werden kann.
-Diese Vorbereitung der Daten wird im weiteren Verlauf als \textit{Datenaufbereitung} bezeichnet. 
-
-Die in Kapitel \ref{sec:modellansätze} beschriebenen Modellansätze lernen statistische Zusammenhänge zwischen den Eingabedaten (Artikel) und den Ausgabedaten (Makros).
-Enthalten diese Daten fehlerhafte, unvollständige oder widersprüchliche Informationen, 
+Die Datenaufbereitung umfasst Maßnahmen, die notwendig sind, um die Artikel- und Makrodaten für den Lernprozess eines Modells vorzubereiten.
+Enthalten die Artikel- und Makrodaten fehlerhafte, unvollständige oder widersprüchliche Informationen, 
 werden diese vom Modell während des Lernprozesses übernommen und können die Qualität des Modells negativ beeinflussen \cite{emmanuel2021missing,hastie2009elements}. 
-Das Ziel der \textit{Datenaufbereitung} besteht daher darin, die Qualität der Datenbasis zu erhöhen und gleichzeitig Störeinflüsse zu reduzieren, um eine zuverlässige Grundlage für den Lernprozess eines Modells zu schaffen.
+Das Ziel der Datenaufbereitung besteht daher darin, die Qualität der Datenbasis zu erhöhen und gleichzeitig Störeinflüsse zu reduzieren, um eine zuverlässige Grundlage für den Lernprozess eines Modells zu schaffen.
 
-\subsection{Entfernung unvollständiger Artikel- und Makrodaten}
-\label{sec:entfernen_unvollständiger_artikel_und_makrodaten}
+\subsection{Entfernung unvollständiger Artikeldaten}
+\label{sec:entfernen_unvollständiger_artikeldaten}
 
-In diesem Schritt werden alle Artikel entfernt, die unvollständige Informationen enthalten. 
-Fehlende \textit{technischen Artikeleigenschaften} sind Informationslücken, welche die Vollständigkeit der Daten beeinträchtigen. 
-Dies kann zu einer Verschlechterung der Modellleistung führen und muss daher bereits während der \textit{Datenaufbereitung} behandelt werden \cite{emmanuel2021missing}.
+In diesem Schritt werden Artikel entfernt, bei denen für den Lernprozess erforderliche Informationen fehlen. Fehlende technische Artikeleigenschaften können die Vergleichbarkeit der Artikel beeinträchtigen.
+Diese Beeinträchtigung kann zu einer Verschlechterung der Modellleistung führen und muss daher bereits während der Datenaufbereitung behandelt werden \cite{emmanuel2021missing}.
 Angenommen, ein unvollständiger Motor-Artikel enthält keine Angaben zur Spannung, dann wird bei einem späteren Lernprozess diese Informationslücke vom Modell übernommen. 
 Wenn dann eine Anfrage an das Modell gestellt wird, welche diesem "spannungslosen" Motor-Artikel entspricht, kann das Modell diesen Artikel nicht korrekt zuordnen, 
 da die notwendigen Informationen "Spannung" zum Erkennen dieses Artikels fehlt.
