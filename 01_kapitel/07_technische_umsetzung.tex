@@ -137,7 +137,7 @@ Die Anwendungsmatrix wird ohne zugehörigen Labelvektor gebildet, da dieser zum 
 
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % LEGENDE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
 
-    \node[ draw, rounded corners, fill=yellow!10, align=left ] at (-7,-5) { \textbf{Vergleichsmerkmale}\\[1mm] {\color{red}$x_U$} Spannungsübereinstimmung\\ {\color{blue}$x_I$} Stromübereinstimmung\\ {\color{green!60!black}$x_H$} Hinweisübereinstimmung }; 
+    \node[ draw, rounded corners, fill=yellow!10, align=left ] at (-7,-5) { \textbf{Vergleichsmerkmale}\\[1mm] {\color{red}$x_U$} Spannungsübereinstimmung\\ {\color{blue}$x_I$} Stromstärkeübereinstimmung\\ {\color{green!60!black}$x_H$} Hinweisübereinstimmung }; 
     \node[ draw, rounded corners, fill=yellow!10, align=left ] at (-7,-8.0) { \textbf{Kandidatenrelevanz}\\[1mm] 4 = Exakte Makroübereinstimmung\\ 2 = Gleiche Makrofamilie\\ 1 = Gleiche Makroklasse\\ 0 = Keine Übereinstimmung };
 
     \end{tikzpicture} } 
@@ -309,10 +309,10 @@ Für den nächsten Entscheidungsbaum würde erneut eine zufällige Auswahl von 9
 
 \item \texttt{reg\_lambda}: Der Parameter \texttt{reg\_lambda} steuert die L2-Regularisierung der einzelnen Blätter eines Entscheidungsbaums.
 Die L2-Regularisierung kann unerwünschte Gewichtungen von einzelnen Übereinstimmungen zwischen Anfrageprofil und Makroprofil verhindern.
-Beispielsweise enthält ein Makroprofil M1 folgende Werte: Spannung 400V, Strom 10A, Leistung 4000W. Ein Makroprofil M2 enthält die Werte: Spannung 200V, Strom 20A, Leistung 4000W. 
-Eine Anfrage enthält die Werte: Spannung 400V, Strom 20A, Leistung 8000W. 
-In diesem Fall würde das Makroprofil M1 teilweise mit der Anfrage übereinstimmen (Spannung 400V), während M2 ebenfalls teilweise übereinstimmt (Strom 20A). 
-Die L2-Regularisierung sorgt dafür, dass keine der einzelnen Übereinstimmungen bevorzugt gewichtet werden, sodass zum Beispiel die Spannung wichitger als der Strom oder die Leistung wird.
+Beispielsweise enthält ein Makroprofil M1 folgende Werte: Spannung 400V, Stromstärke 10A, Leistung 4000W. Ein Makroprofil M2 enthält die Werte: Spannung 200V, Stromstärke 20A, Leistung 4000W. 
+Eine Anfrage enthält die Werte: Spannung 400V, Stromstärke 20A, Leistung 8000W. 
+In diesem Fall würde das Makroprofil M1 teilweise mit der Anfrage übereinstimmen (Spannung 400V), während M2 ebenfalls teilweise übereinstimmt (Stromstärke 20A). 
+Die L2-Regularisierung sorgt dafür, dass keine der einzelnen Übereinstimmungen bevorzugt gewichtet werden, sodass zum Beispiel die Spannung wichitger als die Stromstärke oder die Leistung wird.
 
 % \item \texttt{random\_state}: Dieser Parameter legt den Startwert für den Zufallszahlengenerator während des Trainings fest. 
 % Durch die Festlegung eines festen Wertes kann das Training reproduzierbar gemacht werden, da dann das zufällige Auswählen von Lernbeispielen wie es bei den Parametern \texttt{subsample} und \texttt{colsample\_bytree} passiert immer gleich ablaufen.
@@ -353,8 +353,8 @@ Diese Modellkonfiguration wird anschließend an den \texttt{XGBRanker} übergebe
 Eine Modellkonfiguration umfasst eine festgelegte Kombination der zuvor beschriebenen Hyperparameter (vergleiche Kapitel \ref{sec:hyperparameter_xgbranker}).
 
 Zunächst werden für eine Rankinggruppe einer Anfrage \(q\) die Vergleichsmerkmale aus der Trainingsmatrix \(X_{Train}\) in Entscheidungsregeln für einen Entscheidungsbaum überführt.
-Eine Entscheidungsregel kann dabei beispielsweise festlegen, dass die Spannung 400V für ein Anfrage-Kandidat-Paar der Rankinggruppe erforderlich ist. Dies geschieht für alle Vergeleichsmerkmale der Anfrage-Kandidat-Paare innerhalb der Rankinggruppe.
-Als Nächstens werden alle Entscheidungsregelen sowie die Kandidatenrelevanzen aus dem Trainingslabelvektor \(y_{Train}\) verwendet, um die Anfrage-Kandidat-Paare innerhalb der Rankinggruppe zu bewerten und in eine absteigend sortierte Rangliste zu Überführen.
+Eine Entscheidungsregel kann dabei beispielsweise festlegen, dass die Spannung 400V für ein Anfrage-Kandidat-Paar der Rankinggruppe erforderlich ist. Dies geschieht für alle Vergleichsmerkmale der Anfrage-Kandidat-Paare innerhalb der Rankinggruppe.
+Als Nächstes werden alle Entscheidungsregeln sowie die Kandidatenrelevanzen aus dem Trainingslabelvektor \(y_{Train}\) verwendet, um die Anfrage-Kandidat-Paare innerhalb der Rankinggruppe zu bewerten und in eine absteigend sortierte Rangliste zu Überführen.
 Diese Rangliste wird im weiteren Verlauf als Kandidatenrangliste\_Training bezeichnet.
 Angenommen in der Rankinggruppe einer Trainingsanfrage \(q_{Train}\) gibt es drei Anfrage-Kandidat-Paare. Paar 1 besitzt die Kandidatenrelevanz 4 mit dem Makroprofil A, Paar 2 die Kandidatenrelevanz 2 mit dem Makroprofil B und Paar 3 die Kandidatenrelevanz 1 mit dem Makroprofil C.
 In der Trainingsanfrage \(q_{Train}\) sind die Werte 400V, 5A und 2000W enthalten. Makroprofil A enthält die Werte 230V, 5A und 1150W. Makroprofil B enthält die Werte 400V, 3A und 1500W. Makroprofil C enthält die Werte 400V, 5A und 2000W.
@@ -368,8 +368,8 @@ Aus der Sortierung der Kandidatenrelevanzen ergibt sich zunächst folgende Soll-
 \end{enumerate} 
 
 
-Die Vergleichsmerkmale zeigen jedoch eine andere technische Übereinstimmung. Makroprofil C stimmt bei Spannung, Strom und Leistung vollständig mit der Anfrage überein. Makroprofil B stimmt nur bei der Spannung überein. 
-Makroprofil A stimmt nur beim Strom überein. Auf Grundlage der bisher gelernten Entscheidungsregeln kann der \texttt{XGBRanker} deshalb folgende Relevanzscores berechnen: 
+Die Vergleichsmerkmale zeigen jedoch eine andere technische Übereinstimmung. Makroprofil C stimmt bei Spannung, Stromstärke und Leistung vollständig mit der Anfrage überein. Makroprofil B stimmt nur bei der Spannung überein. 
+Makroprofil A stimmt nur bei der Stromstärke überein. Auf Grundlage der bisher gelernten Entscheidungsregeln kann der \texttt{XGBRanker} deshalb folgende Relevanzscores berechnen: 
 
 \begin{enumerate} 
     \item Makroprofil C mit dem Relevanzscore 2,5, 
@@ -410,7 +410,7 @@ Die Abbildung \ref{fig:xgbranker_fehlplatzierung} zeigt den bisherigen Ablauf de
         \node[data] (motorData) at (0,8.7) { \textbf{Motorbeispiel: Trainingsanfrage und Makroprofile}\\[2mm] \renewcommand{\arraystretch}{1.25} 
         \begin{tabular}{l|c|c|c|c} \textbf{Eigenschaft} & \textbf{$q_{\mathrm{Train}}$} & \textbf{Makroprofil A} & \textbf{Makroprofil B} & \textbf{Makroprofil C} \\ 
             \hline Spannung & $400\,\mathrm{V}$ & $230\,\mathrm{V}$ & $400\,\mathrm{V}$ & $400\,\mathrm{V}$ \\ 
-            Strom & $5\,\mathrm{A}$ & $5\,\mathrm{A}$ & $3\,\mathrm{A}$ & $5\,\mathrm{A}$ \\ 
+            Stromstärke & $5\,\mathrm{A}$ & $5\,\mathrm{A}$ & $3\,\mathrm{A}$ & $5\,\mathrm{A}$ \\ 
             Leistung & $2000\,\mathrm{W}$ & $1150\,\mathrm{W}$ & $1500\,\mathrm{W}$ & $2000\,\mathrm{W}$ \\ 
             technischer Hinweis & \textit{Mit Kühlung} & \textit{Mit Kühlung} & \textit{Ohne Kühlung} & -- \\ 
             Makro-Familie & Zielkontext & passend & passend & abweichend \\ 
@@ -424,7 +424,7 @@ Die Abbildung \ref{fig:xgbranker_fehlplatzierung} zeigt den bisherigen Ablauf de
         \node[data] (xtrain) at (-4.2,0.7) { \textbf{Trainingsmatrix $\mathbf{X}_{Train}$}\\[2mm] \renewcommand{\arraystretch}{1.2} 
         \begin{tabular}{c|c|c|c|c|c} \textbf{Paar} & \textbf{qid} & {\color{red!75!black}$x_U$} & {\color{blue!75!black}$x_I$} & {\color{green!50!black}$x_P$} & {\color{violet}$x_H$} \\ 
             \hline $A$ & 101 & 0 & 1 & 0 & 1\\ $B$ & 101 & 1 & 0 & 0 & 0\\ $C$ & 101 & 1 & 1 & 1 & 0 
-        \end{tabular} \\[2mm] \footnotesize $x_U$: Spannung, $x_I$: Strom, $x_P$: Leistung, $x_H$: Hinweis }; 
+        \end{tabular} \\[2mm] \footnotesize $x_U$: Spannung, $x_I$: Stromstärke, $x_P$: Leistung, $x_H$: Hinweis }; 
 
         \node[labeldata] (ytrain) at (4.2,0.7) { \textbf{Trainingslabelvektor $\mathbf{y}_{Train}$}\\[2mm] \renewcommand{\arraystretch}{1.2} 
         \begin{tabular}{c|c} \textbf{Paar} & \textbf{Kandidatenrelevanz} \\ \hline $A$ & 4\\ $B$ & 2\\ $C$ & 1 
@@ -480,9 +480,9 @@ Diese geben vor, dass der Relevanzscore von Makroprofil A erhöht und der Releva
 Die $\lambda$-Gradienten werden anschließend beim Gradient-Boosting verwendet, um weitere Entscheidungsbäume aufzubauen. 
 Diese Entscheidungsbäume sollen die Relevanzscores so korrigieren, dass Makroprofil A innerhalb der Rankinggruppe nach oben und Makroprofil C nach unten verschoben wird. 
 Hierzu prüft der \texttt{XGBRanker}, welche Vergleichsmerkmale die gewünschte Reihenfolge auch in den weiteren Traingsanfragen erklären. 
-Die dargestellten Werte für Spannung, Strom und Leistung reichen im vorliegenden Beispiel hierfür allein nicht aus. 
-Makroprofil C stimmt bei diesen Eigenschaften vollständig mit der Trainingsanfrage \(q_{Train}\) überein, besitzt jedoch nur die Kandidatenrelevanz 1. Makroprofil A stimmt dagegen nur beim Strom überein, besitzt aber die Kandidatenrelevanz 4. 
-Die Kandidatenrelevanz muss deshalb durch weitere Vergleichsmerkmale begründet werden können. Ein weiterer Entscheidungsbaum kann einen technischen Hinweis "mit Kühlung"berücksichtigen, der zwischen den Makroprofilen unterscheidet. 
+Die dargestellten Werte für Spannung, Stromstärke und Leistung reichen im vorliegenden Beispiel hierfür allein nicht aus. 
+Makroprofil C stimmt bei diesen Eigenschaften vollständig mit der Trainingsanfrage \(q_{Train}\) überein, besitzt jedoch nur die Kandidatenrelevanz 1. Makroprofil A stimmt dagegen nur beim Stromstärke überein, besitzt aber die Kandidatenrelevanz 4. 
+Die Kandidatenrelevanz muss deshalb durch weitere Vergleichsmerkmale begründet werden können. Ein weiterer Entscheidungsbaum kann einen technischen Hinweis "mit Kühlung" berücksichtigen, der zwischen den Makroprofilen unterscheidet. 
 Stimmt dieser Hinweis zwischen der Trainingsanfrage \(q_{Train}\) und Makroprofil A überein, kann dessen Relevanzscore erhöht werden. Ein nachfolgender Entscheidungsbaum kann gleichzeitig erkennen, 
 dass Makroprofil C trotz der übereinstimmenden elektrischen Werte einer anderen Makro-Familie zugeordnet ist, und dessen Relevanzscore entsprechend verringern. 
 Die Beiträge der aufeinanderfolgenden Entscheidungsbäume werden zu einem gemeinsamen Relevanzscore\_Training je Anfrage-Kandidat-Paar zusammengeführt.
@@ -979,7 +979,7 @@ Die zugehörigen Vergleichsmerkmale werden analog zu Kapitel \ref{sec:anfrage_ka
 Alle Merkmalsvektoren der neuen Anfrage bilden eine Rankinggruppe mit der Anfragekennung \(qid_{new}\). Der trainierte XGBRanker berechnet für jedes Anfrage-Kandidat-Paar einen Relevanzscore\_Anwendung. 
 Die Makrokandidaten werden innerhalb der Rankinggruppe absteigend nach den Werten der Relevanzscore\_Anwendung sortiert. Dadurch entsteht die Kandidatenrangliste\_Anwendung.
 Diese Kandidatenrangliste\_Anwendung stellt die Makro-Rangliste aus dem Kapitel \ref{sec:vision} dar. 
-Für ein Motordatenblatt mit dem Hersteller SEW, einer Spannung von 400V, einem Strom von 10A, einer Leistung von 4000W, 
+Für ein Motordatenblatt mit dem Hersteller SEW, einer Spannung von 400V, einem Stromstärke von 10A, einer Leistung von 4000W, 
 und dem technischen Hinweis \textit{Mit Kühlung} kann beispielsweise folgende Makro-Rangliste entstehen: 
 \begin{enumerate} 
     \item \texttt{M1\_F1\_V1}

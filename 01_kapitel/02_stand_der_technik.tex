@@ -315,6 +315,7 @@ Ein Entscheidungsbaum wie er in Abbildung \ref{fig:entscheidungsbaum} dargestell
 An jeder Verästelung wird eine Entscheidungsregel überprüft, die den weiteren Pfad im Baum bestimmt. 
 Die Enden des Baums, welche als Blätter bezeichnet werden, liefern die Blattwerte. Ein Blattwert gibt an, wie gut ein eine Vorhersage zu einer Anfrage passt.
 Je höher der Blattwert, desto besser passt die Vorhersage zu der Anfrage.
+
 Am folgenden Beispiel in Abbildung \ref{fig:entscheidungsbaum} soll die Funktionsweise eines Entscheidungsbaums Anhand von einem Dokumentenvergleich erläutert werden.
 
 \begin{figure}[H] 
@@ -552,6 +553,7 @@ Im Gegensatz zu einem LLM, das auf die Vorhersage des nächsten Wortes trainiert
 semantisch ähnliche Texte im Embedding-Raum nahe beieinander zu platzieren, während semantisch unterschiedliche Texte weiter voneinander entfernt liegen.
 Sentence Transformers werden häufig für Aufgaben wie semantische Suche oder Empfehlungssysteme eingesetzt.
 Anstatt ausschließlich identische Schlüsselwörter zu suchen, ermöglichen sie die Identifikation inhaltlich ähnlicher Dokumente auch dann, wenn unterschiedliche Formulierungen verwendet werden \parencite{Reimers2019SBERT}.
+
 Die folgende Abbildung \ref{fig:sentence_transformer} veranschaulicht, wie Sentence Transformers Eingabetexte im Embedding-Raum platzieren.
 
 \begin{figure}[H] 
@@ -693,6 +695,7 @@ Jedes Triplet besteht aus einem Anker (\textit{A}), einem positiven Beispiel (\t
 Zusätzlich gibt es noch den Margin-Parameter (\textit{m}). Dieser legt fest, um wie viel der Abstand zwischen Anker und negativem Beispiel größer sein muss als der Abstand zwischen Anker und positivem Beispiel. 
 Das Ziel des Triplet Loss besteht darin, 
 den Abstand zwischen Anker und positivem Beispiel zu minimieren und gleichzeitig den Abstand zwischen Anker und negativem Beispiel um mindestens eine vorgegebene Margin (\textit{m}) zu vergrößern \parencite{Schroff2015}.
+
 Die folgende Abbildung \ref{fig:triplet_loss} veranschaulicht die Funktionsweise des Triplet Loss.
 
 \begin{figure}[H] 
@@ -829,6 +832,7 @@ Dadurch lernt das Modell insbesondere Fehler auf den oberen Rangpositionen zu ko
 LambdaMART baut auf dem zuvor beschriebenen LambdaRank-Verfahren auf und kombiniert dessen $\lambda$-Gradienten mit dem Verfahren der Gradient-Boosting-Entscheidungsbäume (siehe Abschnitt \ref{sec:entscheidungsbaeume} und\ref{sec:gradient_boosting}). 
 Während LambdaRank bestimmt, wie stark einzelne Fehlplatzierungen innerhalb einer Rangliste gewichtet werden, legt LambdaMART fest, mit welcher Struktur innerhalb eines Modells die Relevanz der Kandidaten gelernt wird.
 Dabei werden Entscheidungsmerkmale wie die Ähnlichkeit zwischen Dokumenten verwendet, um die Relevanz der Kandidaten innerhalb der Rangliste zu bestimmen \parencite{burges2010lambdamart}.
+
 Die folgende Abbildung \ref{fig:lambdamart_prinzip} fasst das Prinzip von LambdaMART zusammen.
 
 \begin{figure}[H] 
@@ -871,14 +875,17 @@ Die folgende Abbildung \ref{fig:lambdamart_prinzip} fasst das Prinzip von Lambda
 \section{Evaluationsmetriken}
 \label{sec:evaluationsmetriken}
 
-Die Bewertung eines Empfehlungssystems erfordert geeignete Evaluationsmetriken, um dessen Empfehlungsqualität bestimmen zu können. 
-Hierzu werden im folgenden Abschnitt Metriken betrachtet, die sowohl das Auffinden relevanter Ergebnisse als auch deren Position und Relevanz innerhalb einer Rangliste berücksichtigen.
+Ein Modell kann fehlerhafte Vorhersagen treffen, indem es relevante Vorhersagen nicht erkennt oder irrelevante Vorhersagen fälschlicherweise als relevant einstuft.
+Hierzu ein konkretes Beispiel: Angenommen, ein Benutzer sucht nach einem bestimmten Dokument, und das Modell gibt eine Rangliste von Dokumenten aus. 
+Das relevante Dokument befindet sich auf Rang 3 der ausgegebenen Rangliste. Alle anderen Dokumente entsprechen nicht dem gesuchten Dokument und sind somit irrelevant.
+Das Dokument auf Rang 3 stellt somit eine relevante Vorhersage dar, die vom Modell korrekt erkannt wurde. Die anderen Dokumente aus der Rangliste stellen die irrelevanten Vorhersagen des Modells dar.
+Hierzu werden im folgenden Abschnitt Metriken betrachtet, die sowohl das Auffinden relevanter Vorhersagen als auch deren Position und Relevanz innerhalb einer Rangliste berücksichtigen.
 
 \subsection{Recall@k} 
 
-Diese Metrik beantwortet die Frage, ob eine Anfrage an ein Modell ein relevantes Ergebnis innerhalb der ausgegebenen Rangliste liefert, wenn lediglich die ersten $k$ Plätze dieser Rangliste betrachtet werden. 
+Diese Metrik beantwortet die Frage, ob eine Anfrage an ein Modell eine relevante Vorhersage innerhalb der ausgegebenen Rangliste liefert, wenn lediglich die ersten $k$ Plätze dieser Rangliste betrachtet werden. 
 Dabei wird nicht berücksichtigt, an welchem Platz innerhalb dieser ersten $k$ Positionen sich das relevante Ergebnis befindet. 
-Es wird ausschließlich geprüft, ob mindestens ein relevantes Ergebnis innerhalb der Top-$k$ Positionen vorhanden ist.\parencite{manning2008ir}.
+Es wird ausschließlich geprüft, ob mindestens eine relevante Vorhersage innerhalb der Top-$k$ Positionen vorhanden ist.\parencite{manning2008ir}.
 
 Abbildung \ref{fig:recall_at_3} veranschaulicht das Prinzip von Recall@k an einem konkreten Beispiel für $k=3$.
 
@@ -896,25 +903,25 @@ Abbildung \ref{fig:recall_at_3} veranschaulicht das Prinzip von Recall@k an eine
     \node[rank] (d) at (0,0.2) {Rang 4: Dokument D}; 
     \node[rank] (e) at (0,-1.0) {Rang 5: Dokument E}; 
     % Erfolgsmarkierung 
-    \node[ draw, fill=green!20, rounded corners, text width=4.5cm, align=center ] at (6,2.0) { Recall@3 = 1\\[0.1cm] Relevantes Ergebnis\\ innerhalb der Top-3 }; 
+    \node[ draw, fill=green!20, rounded corners, text width=4.5cm, align=center ] at (6,2.0) { Recall@3 = 1\\[0.1cm] Relevante Vorhersage\\ innerhalb der Top-3 }; 
     \draw[->,thick,green!60!black] (c.east) -- (4.0,2.0); 
   \end{tikzpicture} 
-  \caption{Beispiel für Recall@3. Da sich das relevante Dokument C innerhalb der ersten drei Rangpositionen befindet, gilt die Anfrage als erfolgreich und trägt positiv zum Recall@3-Wert bei.} 
+  \caption{Beispiel für Recall@3. Da sich die relevante Vorhersage C innerhalb der ersten drei Rangpositionen befindet, gilt die Anfrage als erfolgreich und trägt positiv zum Recall@3-Wert bei.} 
   \label{fig:recall_at_3} 
 \end{figure}
 
-Bei der Berechnung von Recall@k werden alle Anfragen an ein Modell betrachtet. Es wird überprüft, ob für jede Anfrage mindestens ein relevantes Ergebnis innerhalb der ersten $k$ Positionen der Rangliste erscheint.
-Der Wertebereich der Berechnung liegt zwischen 0 und 1. Ein Wert von 1 bedeutet, dass für jede Anfrage an das Modell mindestens ein relevantes Ergebnis innerhalb der ersten $k$ Positionen gefunden wurde. 
+Bei der Berechnung von Recall@k werden alle Anfragen an ein Modell betrachtet. Es wird überprüft, ob für jede Anfrage mindestens eine relevante Vorhersage innerhalb der ersten $k$ Positionen der Rangliste erscheint.
+Der Wertebereich der Berechnung liegt zwischen 0 und 1. Ein Wert von 1 bedeutet, dass für jede Anfrage an das Modell mindestens eine relevante Vorhersage innerhalb der ersten $k$ Positionen gefunden wurde. 
 
 \newpage
 
 \subsection{Mean Reciprocal Rank} 
 
 Der Mean Reciprocal Rank (MRR) bewertet, wie früh das erste relevante Ergebnis für eine Anfrage an das Empfehlungssystem innerhalb einer Rangliste erscheint \parencite{voorhees1999mrr,zhu2024llmirsurvey}. 
-Während Recall@k lediglich betrachtet, ob ein relevantes Ergebnis gefunden wird, berücksichtigt der MRR zusätzlich dessen Position. 
+Während Recall@k lediglich betrachtet, ob eine relevante Vorhersage gefunden wird, berücksichtigt der MRR zusätzlich deren Position. 
 
-Das Zentrale Element des MRR ist der Reziproke Rang. Dieser gibt an, an welcher Position einer Rangliste sich das erste relevante Ergebnis für eine Anfrage befindet. 
-Dazu wird der Kehrwert (Reziprokwert) der Rangposition berechnet: Befindet sich das erste relevante Ergebnis auf Rang 3, beträgt der reziproke Rang $\frac{1}{3}$.
+Das Zentrale Element des MRR ist der Reziproke Rang. Dieser gibt an, an welcher Position einer Rangliste sich die erste relevante Vorhersage für eine Anfrage befindet. 
+Dazu wird der Kehrwert (Reziprokwert) der Rangposition berechnet: Befindet sich die erste relevante Vorhersage auf Rang 3, beträgt der reziproke Rang $\frac{1}{3}$.
 Je früher das erste relevante Ergebnis erscheint, desto größer ist der reziproke Rang. 
 Dadurch werden relevante Treffer auf den vorderen Positionen stärker belohnt als Treffer auf den hinteren Positionen der Rangliste. \parencite{voorhees1999mrr,zhu2024llmirsurvey}
 
@@ -935,7 +942,7 @@ Im Beispiel aus Abbildung \ref{fig:mrr_beispiel} befindet sich das relevante Erg
     % Hervorhebung Rang 3 
     \draw[->,thick,green!60!black] (c.east) -- (4.0,1.4); 
     % Berechnung 
-    \node[ draw, rounded corners, fill=green!10, text width=4.5cm, align=center ] at (6.2,1.4) { Erstes relevantes\\ Ergebnis auf Rang 3\\[0.2cm] $MRR=\frac{1}{3}=0.33$ }; 
+    \node[ draw, rounded corners, fill=green!10, text width=4.5cm, align=center ] at (6.2,1.4) { Erste relevante\\ Vorhersage auf Rang 3\\[0.2cm] $MRR=\frac{1}{3}=0.33$ }; 
     % Vergleich zu besseren Positionen 
     \node[ draw, rounded corners, fill=blue!10, text width=5cm, align=left ] at (6.2,3.3) { Rang 1 $\rightarrow MRR = 1.00$\\ Rang 2 $\rightarrow MRR = 0.50$\\ Rang 3 $\rightarrow MRR = 0.33$ }; 
   \end{tikzpicture} 
@@ -970,12 +977,12 @@ Zur Veranschaulichung wird in Abbildung \ref{fig:ndcg_beispiel} eine Rangliste m
     \node[rank] (d) at (0,0.1) {Rang 4: Dokument D (Relevanz = 0)}; 
     % Hinweise 
     \draw[->,thick,green!60!black] (c.east) -- (4.7,1.4); 
-    \node[ draw, rounded corners, fill=green!10, text width=4.8cm, align=center ] at (8.0,1.4) { Sehr relevantes Ergebnis\\ erst auf Rang 3\\[1mm] $\Rightarrow$ Rangliste nicht optimal }; % Erklärung oben 
+    \node[ draw, rounded corners, fill=green!10, text width=4.8cm, align=center ] at (8.0,1.4) { Sehr relevante Vorhersage\\ erst auf Rang 3\\[1mm] $\Rightarrow$ Rangliste nicht optimal }; % Erklärung oben 
     \draw[->,thick,orange] (a.east) -- (4.7,4); 
-    \node[ draw, rounded corners, fill=orange!10, text width=4.8cm, align=center ] at (8.0,4) { Wenig relevantes Ergebnis\\ auf Rang 1\\[1mm] $\Rightarrow$ ungünstige Platzierung }; % Ideal Ranking 
+    \node[ draw, rounded corners, fill=orange!10, text width=4.8cm, align=center ] at (8.0,4) { Wenig relevante Vorhersage\\ auf Rang 1\\[1mm] $\Rightarrow$ ungünstige Platzierung }; % Ideal Ranking 
     \node[ draw, rounded corners, fill=blue!10, text width=7cm, align=left ] at (0,-1.9) { \textbf{Ideale Rangliste:}\\[1mm] 1. Dokument C (Relevanz = 3)\\ 2. Dokument B (Relevanz = 2)\\ 3. Dokument A (Relevanz = 1)\\ 4. Dokument D (Relevanz = 0) };
   \end{tikzpicture} 
-  \caption{Beispiel für nDCG. Die Relevanz eines Ergebnisses wird unabhängig von seiner Rangposition betrachtet. Obwohl Dokument C die höchste Relevanz besitzt, erscheint es erst auf Rang 3. nDCG erkennt diese Fehlplatzierung und bewertet die Rangliste schlechter als eine ideal sortierte Rangliste.} 
+  \caption{Beispiel für nDCG. Die Relevanz einer Vorhersage wird unabhängig von ihrer Rangposition betrachtet. Obwohl Dokument C die höchste Relevanz besitzt, erscheint es erst auf Rang 3. nDCG erkennt diese Fehlplatzierung und bewertet die Rangliste schlechter als eine ideal sortierte Rangliste.} 
   \label{fig:ndcg_beispiel} 
 \end{figure}
 

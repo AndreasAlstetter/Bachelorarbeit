@@ -67,11 +67,11 @@ Abbildung \ref{fig:makroprofil} zeigt die Bildung eines Makroprofils am Beispiel
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Zugeordnete Trainingsartikel %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
         \node[article] (articleA) at (-6.0,6.2) 
-        { \centering \textbf{Motorartikel A}\\[1mm] \raggedright Spannung: 380 V\\ Strom: 10 A\\ Leistung: 5 kW\\ Hinweis: Wasserdicht }; 
+        { \centering \textbf{Motorartikel A}\\[1mm] \raggedright Spannung: 380 V\\ Stromstärke: 10 A\\ Leistung: 5 kW\\ Hinweis: Wasserdicht }; 
         \node[article] (articleB) at (0,6.2) 
-        { \centering \textbf{Motorartikel B}\\[1mm] \raggedright Spannung: 400 V\\ Strom: 12 A\\ Leistung: 5 kW\\ Hinweis: Mit Kühlung }; 
+        { \centering \textbf{Motorartikel B}\\[1mm] \raggedright Spannung: 400 V\\ Stromstärke: 12 A\\ Leistung: 5 kW\\ Hinweis: Mit Kühlung }; 
         \node[article] (articleC) at (6.0,6.2) 
-        { \centering \textbf{Motorartikel C}\\[1mm] \raggedright Spannung: 420 V\\ Strom: 15 A\\ Leistung: 7 kW\\ Hinweis: Wasserdicht }; 
+        { \centering \textbf{Motorartikel C}\\[1mm] \raggedright Spannung: 420 V\\ Stromstärke: 15 A\\ Leistung: 7 kW\\ Hinweis: Wasserdicht }; 
         
         % Rechtwinklige Verteilung des gemeinsamen Makros 
         
@@ -99,7 +99,7 @@ Abbildung \ref{fig:makroprofil} zeigt die Bildung eines Makroprofils am Beispiel
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Makroprofil %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
         \node[profile] (profile) at (0,0.0) 
-        { \textbf{Makroprofil M1\_F1\_V1}\\[2mm] \textbf{technische Artikeleigenschaften}\\ Spannung: $\{380\,\mathrm{V},\;400\,\mathrm{V},\;420\,\mathrm{V}\}$\\ Strom: $\{10\,\mathrm{A},\;12\,\mathrm{A},\;15\,\mathrm{A}\}$\\ Leistung: $\{5\,\mathrm{kW},\;7\,\mathrm{kW}\}$\\[2mm] \textbf{Gemeinsame technische Makroeigenschaften}\\ Anschlüsse: $\{\text{Plus},\;\text{Minus}\}$\\ Makrotyp: Elektromotor\\ Familie: F1\\ Variante: V1\\[2mm] \textbf{Beobachtete technische Hinweise}\\ $\{\text{Wasserdicht},\;\text{Mit Kühlung}\}$}; 
+        { \textbf{Makroprofil M1\_F1\_V1}\\[2mm] \textbf{technische Artikeleigenschaften}\\ Spannung: $\{380\,\mathrm{V},\;400\,\mathrm{V},\;420\,\mathrm{V}\}$\\ Stromstärke: $\{10\,\mathrm{A},\;12\,\mathrm{A},\;15\,\mathrm{A}\}$\\ Leistung: $\{5\,\mathrm{kW},\;7\,\mathrm{kW}\}$\\[2mm] \textbf{Gemeinsame technische Makroeigenschaften}\\ Anschlüsse: $\{\text{Plus},\;\text{Minus}\}$\\ Makrotyp: Elektromotor\\ Familie: F1\\ Variante: V1\\[2mm] \textbf{Beobachtete technische Hinweise}\\ $\{\text{Wasserdicht},\;\text{Mit Kühlung}\}$}; 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Artikelinformationen -> Makroprofil %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
     
@@ -158,7 +158,7 @@ Abbildung \ref{fig:anfrageprofil_motor} zeigt die Bildung eines Anfrageprofils a
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Einzelner Anfrageartikel %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
         \node[article] (article) at (-4.3,8.6) 
-        { \centering \textbf{Motorartikel der Anfrage}\\[1mm] \raggedright Hersteller: Siemens\\ Spannung: 400 V\\ Strom: 12 A\\ Leistung: 5 kW\\ Hinweis: Mit Kühlung\\ Makrozuordnung: M1\_F1\_V1 }; 
+        { \centering \textbf{Motorartikel der Anfrage}\\[1mm] \raggedright Hersteller: Siemens\\ Spannung: 400 V\\ Stromstärke: 12 A\\ Leistung: 5 kW\\ Hinweis: Mit Kühlung\\ Makrozuordnung: M1\_F1\_V1 }; 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Zugeordnetes Makro %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
@@ -166,7 +166,7 @@ Abbildung \ref{fig:anfrageprofil_motor} zeigt die Bildung eines Anfrageprofils a
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Technische Eigenschaften des Makros %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[properties] (macroProperties) at (4.3,7.5) { \textbf{technische Makroeigenschaften}\\[1mm] Anschlüsse: Plus, Minus\\ Makrotyp: Elektromotor \\ Variante: Mit Kühlung}; 
+        \node[properties] (macroProperties) at (4.3,7.5) { \textbf{technische Makroeigenschaften}\\[1mm] Anschlüsse: Plus, Minus\\ Makrotyp: Elektromotor \\ Stromstärke: 12 A\\ Variante: Mit Kühlung}; 
         \draw[flow,orange!70!black] (macro.south) -- (macroProperties.north); 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Identitätsinformationen entfernen %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
@@ -192,7 +192,7 @@ Abbildung \ref{fig:anfrageprofil_motor} zeigt die Bildung eines Anfrageprofils a
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Anfrageprofil %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[profile] (queryProfile) at (0,-1.8) { \textbf{Anfrageprofil des Motorartikels}\\[2mm] \textbf{Technische Artikeleigenschaften}\\ Hersteller: Siemens\\ Spannung: 400 V\\ Strom: 12 A\\ Leistung: 5 kW\\[2mm] \textbf{Technische Makroeigenschaften}\\ Anschlüsse: $\{\text{Plus},\;\text{Minus}\}$\\ Makrotyp: Elektromotor\\ Variante: Mit Kühlung }; 
+        \node[profile] (queryProfile) at (0,-1.8) { \textbf{Anfrageprofil des Motorartikels}\\[2mm] \textbf{Technische Artikeleigenschaften}\\ Hersteller: Siemens\\ Spannung: 400 V\\ Stromstärke: 12 A\\ Leistung: 5 kW\\[2mm] \textbf{Technische Makroeigenschaften}\\ Anschlüsse: $\{\text{Plus},\;\text{Minus}\}$\\ Makrotyp: Elektromotor\\ Variante: Mit Kühlung }; 
         \draw[flow,very thick] (identityFilter.south) -- (queryProfile.north); 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Speicherung nach Datensplit %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
@@ -222,10 +222,10 @@ Diese Bildung der Anfrage-Kandidat-Paare soll an folgendem Beispiel gezeigt werd
 Besteht der Suchraum\_Makroprofile aus den Makroprofilen \(M_1\), \(M_2\) und \(M_3\) und im Datensatze Anfrageprofile\_Training gibt es 2 Trainingsanfragen \(ta_1\) und \(ta_2\), 
 werden die folgenden 6 Anfrage-Kandidat-Paare gebildet: \[ (ta_1,M_1), \qquad (ta_1,M_2), \qquad (ta_1,M_3), \qquad (ta_2,M_1), \qquad (ta_2,M_2), \qquad (ta_2,M_3). \] 
 
-Für jedes Anfrage-Kandidat-Paar wird während der Erstellung ein Vergleich anhand von Vergleichsmerkmalen wie Übereinstimmung von Spannung, Strom oder Hinweisen durchgeführt. 
+Für jedes Anfrage-Kandidat-Paar wird während der Erstellung ein Vergleich anhand von Vergleichsmerkmalen wie Übereinstimmung von Spannung, Stromstärke oder Hinweisen durchgeführt. 
 Diese Vergleichsmerkmale werden in Form von Zahlenwerten zu einem Merkmalsvektor zusammengeführt, der die Ähnlichkeit zwischen dem Anfrageprofil und dem Makroprofil beschreibt.
 Dieser Merkmalsvektor wird anschließend als Eingabe für das LambdaMART-Modell verwendet.
-Da LambdaMART keine Informationen wie Spannung = 400V oder Strom = 10A oder Hinweise wie "Mit Kühlung" direkt verarbeiten kann, 
+Da LambdaMART keine Informationen wie Spannung = 400V oder Stromstärke = 10A oder Hinweise wie "Mit Kühlung" direkt verarbeiten kann, 
 müssen diese Informationen in Form von Zahlenwerten im Merkmalsvektor vorliegen, die die Ähnlichkeit zwischen Anfrageprofil und Makroprofil ausdrücken.
 
 Die folgende Abbildung \ref{fig:anfrage_kandidat_paare_motor} veranschaulicht die Bildung von Anfrage-Kandidat-Paaren, die Berechnung der Vergleichsmerkmale und die Zusammenführung zu einem Merkmalsvektor.
@@ -258,21 +258,21 @@ Die folgende Abbildung \ref{fig:anfrage_kandidat_paare_motor} veranschaulicht di
         \node[ font=\bfseries ] (matrixTitle) at (0,11.7) {Kombinationsmatrix der Anfrage-Kandidat-Paare}; 
         \draw[flow] (combination.south) -- (matrixTitle.north);
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Spaltenüberschriften: Makroprofile %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        \node[macroprofile] (m1) at (-3.6,9.4) { \textbf{Makroprofil \(M_1\)}\\ Hersteller: Siemens\\ Spannung: 400 V\\ Strom: 10 A\\ Hinweis: Mit Kühlung }; 
-        \node[macroprofile] (m2) at (0,9.4) { \textbf{Makroprofil \(M_2\)}\\ Hersteller: SEW\\ Spannung: 420 V\\ Strom: 5 A\\ Hinweis: Wasserdicht }; 
-        \node[macroprofile] (m3) at (3.6,9.4) { \textbf{Makroprofil \(M_3\)}\\ Hersteller: Siemens\\ Spannung: 230 V\\ Strom: 5 A\\ Hinweis: Mit Kühlung}; 
+        \node[macroprofile] (m1) at (-3.6,9.4) { \textbf{Makroprofil \(M_1\)}\\ Hersteller: Siemens\\ Spannung: 400 V\\ Stromstärke: 10 A\\ Hinweis: Mit Kühlung }; 
+        \node[macroprofile] (m2) at (0,9.4) { \textbf{Makroprofil \(M_2\)}\\ Hersteller: SEW\\ Spannung: 420 V\\ Stromstärke: 5 A\\ Hinweis: Wasserdicht }; 
+        \node[macroprofile] (m3) at (3.6,9.4) { \textbf{Makroprofil \(M_3\)}\\ Hersteller: Siemens\\ Spannung: 230 V\\ Stromstärke: 5 A\\ Hinweis: Mit Kühlung}; 
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Beschriftung der Matrixachsen %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         \node[ font=\footnotesize\bfseries, text=green!40!black ] at (0,11.2) {Makroprofile aus \texttt{Suchraum\_Makroprofile}}; 
         \node[ font=\footnotesize\bfseries, text=blue!60!black, rotate=90 ] at (-9.7,5) {Trainingsanfragen aus \texttt{Anfrageprofile\_Training}}; 
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Erste Matrixzeile: Anfrageprofil q1 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        \node[query] (q1) at (-7.4,6.4) { \textbf{Trainingsanfrage \(ta_1\)}\\ Hersteller: Siemens\\ Spannung: 400 V\\ Strom: 10 A\\ Hinweis: Mit Kühlung }; 
+        \node[query] (q1) at (-7.4,6.4) { \textbf{Trainingsanfrage \(ta_1\)}\\ Hersteller: Siemens\\ Spannung: 400 V\\ Stromstärke: 10 A\\ Hinweis: Mit Kühlung }; 
         \node[pair] (q1m1) at (-3.6,6.4) { \textbf{\((ta_1,M_1)\)}\\[1mm] \(\mathbf{x}_{ta_1,M_1} = \begin{bmatrix} 1\\ 1\\ 1 \end{bmatrix}\) }; 
         \node[pair] (q1m2) at (0,6.4) { \textbf{\((ta_1,M_2)\)}\\[1mm] \(\mathbf{x}_{ta_1,M_2} = \begin{bmatrix} 0\\ 1\\ 0 \end{bmatrix}\) }; 
         \node[pair] (q1m3) at (3.6,6.4) { \textbf{\((ta_1,M_3)\)}\\[1mm] \(\mathbf{x}_{ta_1,M_3} = \begin{bmatrix} 0\\ 1\\ 1 \end{bmatrix}\) }; 
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         % Zweite Matrixzeile: Anfrageprofil q2 
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        \node[query] (q2) at (-7.4,3.4) { \textbf{Trainingsanfrage \(ta_2\)}\\ Hersteller: SEW\\ Spannung: 420 V\\ Strom: 5 A\\ Hinweis: Wasserdicht }; 
+        \node[query] (q2) at (-7.4,3.4) { \textbf{Trainingsanfrage \(ta_2\)}\\ Hersteller: SEW\\ Spannung: 420 V\\ Stromstärke: 5 A\\ Hinweis: Wasserdicht }; 
         \node[pair] (q2m1) at (-3.6,3.4) { \textbf{\((ta_2,M_1)\)}\\[1mm] \(\mathbf{x}_{ta_2,M_1} = \begin{bmatrix} 0\\ 0\\ 0 \end{bmatrix}\) }; 
         \node[pair] (q2m2) at (0,3.4) { \textbf{\((ta_2,M_2)\)}\\[1mm] \(\mathbf{x}_{ta_2,M_2} = \begin{bmatrix} 1\\ 1\\ 1 \end{bmatrix}\) }; 
         \node[pair] (q2m3) at (3.6,3.4) { \textbf{\((ta_2,M_3)\)}\\[1mm] \(\mathbf{x}_{ta_2,M_3} = \begin{bmatrix} 0\\ 1\\ 0 \end{bmatrix}\) }; 
@@ -281,7 +281,7 @@ Die folgende Abbildung \ref{fig:anfrage_kandidat_paare_motor} veranschaulicht di
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Legende der Merkmalsvektoren %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         \node[legend] (vectorLegend) at (8.5,6.7) 
         { \centering \textbf{Legende der Merkmalsvektoren}\\[2mm] \raggedright \(\displaystyle \mathbf{x}_{q,M} = 
-        \begin{bmatrix} x_U\\ x_I\\ x_H \end{bmatrix} \)\\\textbf{\\Vergleichsmerkmale}:\\[2mm] \(x_U\):Spannungs-\\Übereinstimmung\\[1mm] \(x_I\):Strom-\\Übereinstimmung\\[1mm] \(x_H\):Hinweis-\\Übereinstimmung\\[2mm] 
+        \begin{bmatrix} x_U\\ x_I\\ x_H \end{bmatrix} \)\\\textbf{\\Vergleichsmerkmale}:\\[2mm] \(x_U\):Spannungs-\\Übereinstimmung\\[1mm] \(x_I\):Stromstärke-\\Übereinstimmung\\[1mm] \(x_H\):Hinweis-\\Übereinstimmung\\[2mm] 
         \(1\): Eigenschaft stimmt überein\\ \(0\): Eigenschaft stimmt\\nicht überein };
         
         

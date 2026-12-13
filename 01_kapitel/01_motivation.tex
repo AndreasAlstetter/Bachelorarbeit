@@ -91,7 +91,7 @@ Eine Makrobibliothek stellt damit eine zentrale Sammlung von Makros in EPLAN dar
 \newpage
 
 Um ein Makro mit technischen Informationen aus einem Datenblatt mit einem Elektrobauteil wie einem Elektromotor zu verknüpfen, wird in EPLAN die Artikelverwaltung verwendet. 
-Die Artikelverwaltung ermöglicht die Zuordnung von Artikeln zu Makros, wodurch Artikelstammdaten aus einem Datenblatt wie zum Beispiel Hersteller, Spannung, Strom, 
+Die Artikelverwaltung ermöglicht die Zuordnung von Artikeln zu Makros, wodurch Artikelstammdaten aus einem Datenblatt wie zum Beispiel Hersteller, Spannung, Stromstärke, 
 Leistung sowie technische Hinweise direkt mit einem ausgewählten Makro verknüpft werden können. Abbildung \ref{fig:beispielartikel_elektromotor} zeigt ein Beispiel für einen Artikel eines Elektromotors, der einem Elektromotor-Makro zugeordnet werden kann.
 \parencite{EPLAN2023Artikelverwaltung}
 
@@ -115,12 +115,12 @@ Leistung sowie technische Hinweise direkt mit einem ausgewählten Makro verknüp
 
         \node[property] (manufacturer) at (0,1.65) {\textbf{Hersteller:} Siemens}; 
         \node[property] (voltage) at (0,0.75) {\textbf{Spannung:} 400 V}; 
-        \node[property] (current) at (0,-0.15) {\textbf{Strom:} 10 A}; 
+        \node[property] (current) at (0,-0.15) {\textbf{Stromstärke:} 10 A}; 
         \node[property] (power) at (0,-1.05) {\textbf{Leistung:} 4000 W}; 
         % \node[property] (cooling) at (0,-1.95) {\textbf{Hinweis:} ohne Kühlung}; 
 
     \end{tikzpicture} 
-    \caption{ Beispielartikel eines Elektromotors. Die technischen Artikeleigenschaften wie Hersteller, Spannung, Strom und Leistung werden in der Artikelverwaltung gespeichert. } 
+    \caption{ Beispielartikel eines Elektromotors. Die technischen Artikeleigenschaften wie Hersteller, Spannung, Stromstärke und Leistung werden in der Artikelverwaltung gespeichert. } 
     \label{fig:beispielartikel_elektromotor} 
 \end{figure}
 
@@ -155,7 +155,7 @@ indem sie die Zusammenhänge und Abhängigkeiten zwischen Makros und Artikeln er
 Auf diese Weise kann KI dazu beitragen, die Komplexität der Herausforderung aus Kapitel \ref{sec:herausforderung} beherrschbarer zu machen \parencite{WEF2026}.
 
 Die Vision besteht darin, ein KI-basiertes Empfehlungssystem zu entwickeln, um damit geeignete Makros für eine konkrete Elektrokonstruktionsaufgabe vorzuschlagen.
-Dabei soll ein Datenblatt mit den enthaltenen Informationen wie Hersteller, Spannung, Strom, Leistung und technischen Hinweisen als Eingabe für das Empfehlungssystem dienen.
+Dabei soll ein Datenblatt mit den enthaltenen Informationen wie Hersteller, Spannung, Stromstärke, Leistung und technischen Hinweisen als Eingabe für das Empfehlungssystem dienen.
 Die Informationen aus dem Datenblatt werden mit denselben Informationen der Artikel in der Artikelverwaltung abgeglichen.
 Bei diesem Abgleich werden die Artikel nach ihrer Ähnlichkeit zu den Informationen im Datenblatt bewertet.
 Die ähnlichsten Artikel aus dem Abgleich werden dann genutzt, um die entsprechenden Makros hinter den Artikeln zu identifizieren.
@@ -295,7 +295,7 @@ Die folgende Abbildung \ref{fig:vision} veranschaulicht die Vision des KI-basier
     % Rechte Spalte
     \node[property] at (2.3,8.75)
     {
-        \textbf{Strom:} 10 A
+        \textbf{Stromstärke:} 10 A
     };
 
     \node[property] at (2.3,7.95)

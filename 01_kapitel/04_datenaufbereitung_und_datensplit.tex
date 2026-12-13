@@ -59,9 +59,9 @@ Abbildung \ref{fig:xml_artikel_motor} zeigt die beispielhafte Struktur eines XML
         \draw[->] (article) -- (technical); 
         % Stammdaten 
         \node[feature] (manu) at (-7.5,0) {Hersteller\\Siemens}; 
-        \node[feature] (type) at (-5.0,0) {Typnummer\\S123}; 
+        % \node[feature] (type) at (-5.0,0) {Typnummer\\S123}; 
         \draw[->] (master) -- (manu); 
-        \draw[->] (master) -- (type);
+        % \draw[->] (master) -- (type);
         % Elektrische Informationen 
         \node[feature] (voltage) at (-2.5,0) {Spannung\\400 V}; 
         \node[feature] (current) at (0,0) {Strom\\10 A}; 
@@ -181,24 +181,24 @@ Bildlich kann dies durch folgende Abbildung \ref{fig:artikel_macro_n_zu_1} darge
     \label{fig:artikel_macro_n_zu_1} 
 \end{figure}
 
-\newpage
-
 \section{Datenaufbereitung} 
 \label{sec:datenaufbereitung}
 
 Die Datenaufbereitung umfasst Maßnahmen, die notwendig sind, um die Artikel- und Makrodaten für den Lernprozess eines Modells vorzubereiten.
 Enthalten die Artikel- und Makrodaten fehlerhafte, unvollständige oder widersprüchliche Informationen, 
 werden diese vom Modell während des Lernprozesses übernommen und können die Qualität des Modells negativ beeinflussen \cite{emmanuel2021missing,hastie2009elements}. 
-Das Ziel der Datenaufbereitung besteht daher darin, die Qualität der Datenbasis zu erhöhen und gleichzeitig Störeinflüsse zu reduzieren, um eine zuverlässige Grundlage für den Lernprozess eines Modells zu schaffen.
+Das Ziel der Datenaufbereitung besteht darin, die Qualität der Datenbasis zu erhöhen und gleichzeitig Störeinflüsse zu reduzieren, um eine zuverlässige Grundlage für den Lernprozess eines Modells zu schaffen.
+
+\newpage
 
 \subsection{Entfernung unvollständiger Artikeldaten}
 \label{sec:entfernen_unvollständiger_artikeldaten}
 
-In diesem Schritt werden Artikel entfernt, bei denen für den Lernprozess erforderliche Informationen fehlen. Fehlende technische Artikeleigenschaften können die Vergleichbarkeit der Artikel beeinträchtigen.
+In diesem Schritt werden Artikel entfernt, bei denen für den Lernprozess erforderliche Informationen fehlen. Fehlen technische Artikeleigenschaften kann die Vergleichbarkeit der Artikel beeinträchtigt werden.
 Diese Beeinträchtigung kann zu einer Verschlechterung der Modellleistung führen und muss daher bereits während der Datenaufbereitung behandelt werden \cite{emmanuel2021missing}.
 Angenommen, ein unvollständiger Motor-Artikel enthält keine Angaben zur Spannung, dann wird bei einem späteren Lernprozess diese Informationslücke vom Modell übernommen. 
-Wenn dann eine Anfrage an das Modell gestellt wird, welche diesem "spannungslosen" Motor-Artikel entspricht, kann das Modell diesen Artikel nicht korrekt zuordnen, 
-da die notwendigen Informationen "Spannung" zum Erkennen dieses Artikels fehlt.
+Fehlt beispielsweise die Spannung eines Motor-Artikels, kann diese technische Artikeleigenschaft bei einem späteren Vergleich nicht berücksichtigt werden.
+Dadurch kann die Unterscheidung zwischen Artikeln mit unterschiedlichen Spannungen erschwert werden.
 
 Abbildung \ref{fig:unvollstaendige_daten} verdeutlicht die Unterscheidung zwischen vollständigen und unvollständigen Artikeldaten:
 
@@ -215,35 +215,39 @@ Abbildung \ref{fig:unvollstaendige_daten} verdeutlicht die Unterscheidung zwisch
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Gültiger Artikel %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[valid] (a1) at (-5,2) { Hersteller: SEW\\ Spannung: 400 V\\ Leistung: 4000 W\\ P\_ARTICLE\_MACRO: M1\_F1\_V1 }; 
-        \node[macro] (m1) at (5,2) {Motor-Makro\\M1\_F1\_V1}; \draw[->,thick] (a1.east) -- (m1.west); \node[text=green!50!black] at (0,3.2) {\textbf{Verwendbar für den Lernprozess}}; 
+        \node[valid] (a1) at (-5,3) { Hersteller: SEW\\ Spannung: 400 V\\ Leistung: 4000 W\\ P\_ARTICLE\_MACRO: M1\_F1\_V1 }; 
+        \node[macro] (m1) at (5,3) {Motor-Makro\\M1\_F1\_V1}; 
+        \draw[->,thick] (a1.east) -- (m1.west); 
+        \node[text=green!50!black] at (0,4.3) {\textbf{Verwendbar für den Lernprozess}}; 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Ungültiger Artikel 1 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[invalid] (a2) at (-5,-1) { Hersteller: SEW\\ Spannung: ---\\ Leistung: 4000 W\\ P\_ARTICLE\_MACRO: M1\_F1\_V1 }; 
-        \node[macro] (m2) at (5,-1) {Motor-Makro\\M1\_F1\_V1}; 
+        \node[invalid] (a2) at (-5,0.5) { Hersteller: SEW\\ Spannung: ---\\ Leistung: 4000 W\\ P\_ARTICLE\_MACRO: M1\_F1\_V1 }; 
+        \node[macro] (m2) at (5,0.5) {Motor-Makro\\M1\_F1\_V1}; 
         \draw[dashed,red,thick,->] (a2.east) -- (m2.west); 
-        \node[text=red] at (0,-2.4) {Fehlende Spannung}; 
+        \node[text=red] at (0,0) {Fehlende Spannung}; 
 
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Ungültiger Artikel 2 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        \node[invalid] (a3) at (-5,-4) { Hersteller: SEW\\ Spannung: 400 V\\ Leistung: 4000 W\\ P\_ARTICLE\_MACRO: --- }; 
-        \node[macro] (m3) at (5,-4) {Kein Makro}; 
+        \node[invalid] (a3) at (-5,-2) { Hersteller: SEW\\ Spannung: 400 V\\ Leistung: 4000 W\\ P\_ARTICLE\_MACRO: --- }; 
+        \node[macro] (m3) at (5,-2) {Kein Makro}; 
         \draw[dashed,red,thick,->] (a3.east) -- (m3.west); 
-        \node[text=red] at (0,-5.4) {Fehlende Artikel-Makro-Zuordnung}; 
+        \node[text=red] at (0,-3.4) {Fehlende Artikel-Makro-Zuordnung}; 
     \end{tikzpicture} 
-    \caption{Beispiel für vollständige und unvollständige Artikel- und Makrodaten. Fehlende \textit{technischen Artikeleigenschaften} sorgen für Informationslücken im späteren Lernprozess und werden daher aus den Artikel- und Makrodaten entfernt.} 
+    \caption{Beispiel für vollständige und unvollständige Artikel- und Makrodaten. Fehlende technischen Artikeleigenschaften sorgen für Informationslücken im späteren Lernprozess und werden daher aus den Artikel- und Makrodaten entfernt.} 
     \label{fig:unvollstaendige_daten} 
 \end{figure}
+
+\newpage
 
 \subsection{Entfernung redundanter Artikel}
 \label{sec:entfernung_redundanter_artikel}
 
-Hierbei werden identische Artikel identifiziert, welche dieselben \textit{technischen Artikeleigenschaften} aufweisen. 
+Hierbei werden identische Artikel identifiziert, welche dieselben technischen Artikeleigenschaften aufweisen. 
 Identische Artikel, welche in mehrfacher Ausführung auftreten, führen dazu, dass diese gegenüber anderen Artikeln, welche in einzelner Ausführung auftreten, 
-übergewichtet werden. In einem späteren Lernprozess wird hierdurch das Wissen eines Modells verzerrt, indem 
-das Modell ein Vorurteil auf übergewichtete Artikel erlernt, welche bei neuen Anfragen bevorzugt für die Vorhersage verwendet werden \cite{hastie2009elements,sabzekar2021noiseaware}.
+übergewichtet werden. Dadurch können die mehrfach vorhandenen Artikel während des Lernprozesses stärker berücksichtigt werden als andere Artikel, was die Bewertung
+neuer Anfragen beeinflussen kann \parencite{hastie2009elements,sabzekar2021noiseaware}.
 
-Abbildung \ref{fig:redundante_daten} veranschaulicht die Übergewichtung redundanter Motor-Artikel. Nach der Bereinigung werden identische Artikel entfernt, sodass jedes Exemplar nur einmal vorkommt.
+Abbildung \ref{fig:redundante_daten} veranschaulicht das Entfernen redundanter Motor-Artikel. Jeder Motor-Artikel erscheint nach der Bereinigung nur einmal.
 
 \begin{figure}[H] 
     \centering 
@@ -276,18 +280,20 @@ Abbildung \ref{fig:redundante_daten} veranschaulicht die Übergewichtung redunda
         
     \end{tikzpicture} 
     \caption{Auswirkung redundanter Artikel. Mehrfach vorhandene Daten erhöhen künstlich deren Gewichtung. Durch die Entfernung redundanter Daten wird diese Übergewichtung verhindert.} 
-    \label{fig:redundante_daten} 
+    \label{fig:redundante_daten}
 \end{figure}
 
+\newpage
 
 \subsection{Entfernen nicht nutzbarer Metadaten}
 \label{sec:entfernen_nicht_nutzbarer_metadaten}
 
-Metadaten sind Informationen über Daten, die nicht direkt mit dem Inhalt dieser Daten zusammenhängen. Beispiele hierfür sind Erstellungsdatum, Änderungsdatum oder Autor. 
-Diese Metadaten sind für die Erkennung von Unterschieden zwischen \textit{technischen Artikeleigenschaften} nicht relevant und werden als Rauschen bezeichnet.
-Dieses Rauschen kann als Informationsüberflutung betrachtet werden, was dazu führt, dass ein Modell später Wissen über irrelevante Informationen erlernt und dadurch die Erkennung relevanter \textit{technischen Artikeleigenschaften} erschwert wird \cite{sabzekar2021noiseaware}.
+\textit{Metadaten} beschreiben zusätzliche Informationen über Daten, wie beispielsweise das Erstellungsdatum, das Änderungsdatum oder den Bearbeiter.
+Werden Metadaten für den Lerprozess verwendet, kann dies dazu führen, dass das Modell Zusammenhänge erlernt, die für die Unterscheidung technischer Artikeleigenschaften nicht relevant sind \parencite{sabzekar2021noiseaware}.
+Bei einer späteren Anfrage an das Modell können diese irrelevanten Zusammenhänge dazu führen, dass das Modell Vorhersagen trifft, die auf Informationen aus den Metadaten basieren, wodurch die Vorhersagen verfälscht werden.
+Um verfälschte Vorhersagen zu vermeiden, ist es daher notwendig, nicht nutzbare Metadaten vor dem Training zu entfernen.
 
-Anhand der Abbildung \ref{fig:metadaten_filter} soll verdeutlicht werden, wie sich Metadaten von relevanten \textit{technischen Eigenschaften} unterscheiden:
+Die folgende Abbildung \ref{fig:metadaten_filter} zeigt die Unterscheidung zwischen relevanten Informationen und nicht nutzbaren Metadaten in einem Artikel.
 
 \begin{figure}[H] 
     \centering 
@@ -295,17 +301,17 @@ Anhand der Abbildung \ref{fig:metadaten_filter} soll verdeutlicht werden, wie si
         relevant/.style={ draw, rounded corners, fill=green!10, minimum width=3.2cm, minimum height=0.8cm, align=center }, 
         metadata/.style={ draw, rounded corners, fill=red!10, minimum width=3.6cm, minimum height=0.8cm, align=center }, 
         result/.style={ draw, rounded corners, fill=blue!10, minimum width=5cm, minimum height=1cm, align=center } ] 
-        
+
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Titel %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
         \node[font=\bfseries\large] at (0,6.5) {Entfernung von nicht relevanten Metadaten}; 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % XML-Artikel %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        \node[result] (article) at (0,1.5) {XML-Artikel\\Produkttyp: Elektromotor}; 
+        \node[result] (article) at (0,1.5) {Artikel\\Produkttyp: Elektromotor}; 
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Relevante Informationen %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        \node[ font=\bfseries, text=green!50!black, align=center ] at (-5,3.0) {Relevante\\\textit{technische Artikeleigenschaften}}; 
+        \node[ font=\bfseries, text=green!50!black, align=center ] at (-5,3.0) {Relevante\\technische Artikeleigenschaften}; 
         \node[relevant] (v) at (-4,5.2) {Spannung\\400 V}; 
-        \node[relevant] (i) at (0,5.2) {Strom\\10 A}; 
+        \node[relevant] (i) at (0,5.2) {Stromstärke\\10 A}; 
         \node[relevant] (p) at (4,5.2) {Leistung\\4000 W}; 
         \draw[->] (article.north) -- (v.south); 
         \draw[->] (article.north) -- (i.south); 
@@ -327,21 +333,141 @@ Anhand der Abbildung \ref{fig:metadaten_filter} soll verdeutlicht werden, wie si
         \draw[->] (project) -- (filter); 
         \draw[->] (path) -- (filter);
 
+    \end{tikzpicture} 
+    \caption{Nicht relevanten Metadaten. Technische Artikeleigenschaften bleiben erhalten, während Metadaten ohne relevanten Informationsgehalt entfernt werden.} 
+    \label{fig:metadaten_filter} 
+\end{figure}
+
+\newpage
+
+Hierzu ein Beispiel: Angenommen es gibt 2 Artikel, die für eine Anfrage relevant sind. Aritkel A enthält folgende Werte: Spannung: 400 V, Stromstärke: 10 A, Leistung: 4000 W, Erstellungsdatum: 01.01.2024. 
+Artikel B enthält folgende Werte: Spannung: 230 V, Stromstärke: 10 A, Leistung: 2300 W, Erstellungsdatum: 02.02.2024. Wird nun eine Anfrage an das Modell gestellt, welche folgende Werte enthält: Spannung: 380 V, Stromstärke: 10 A, Leistung: 3800 W, 
+Erstellungsdatum: 02.02.2024, könnte das Modell fälschlicherweise Artikel B auswählen, da sowohl die Stromstärke als auch das Erstellungsdatum mit der Anfrage übereinstimmen. 
+Wäre das Datum als Information im Modell nicht vorhanden, würden Artikel A und Artikel B hinsichtlich der Stromstärke gleich bewertet werden, was zu einer isolierteren Auswahl anhand der technischen Artikeleigenschaften führen würde.
+
+Anhand der Abbildung \ref{fig:beispiel_metadaten} soll dieses Beispiel verdeutlicht werden.
+
+\begin{figure}[H] 
+    \centering 
+    \begin{tikzpicture}[ >=stealth, font=\small, 
+        relevant/.style={ draw, rounded corners, fill=green!10, minimum width=3.2cm, minimum height=0.8cm, align=center }, 
+        metadata/.style={ draw, rounded corners, fill=red!10, minimum width=3.6cm, minimum height=0.8cm, align=center }, 
+        result/.style={ draw, rounded corners, fill=blue!10, minimum width=5cm, minimum height=1cm, align=center } ] 
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        % BEISPIEL: EINFLUSS DER METADATEN
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+        % Überschrift
+        \node[
+            font=\bfseries,
+            align=center
+        ] at (0,-7.0)
+        {
+            Beispiel: Einfluss des Erstellungsdatums auf die Artikelauswahl
+        };
+
+        % Trainingsanfrage
+        \node[
+            result,
+            fill=blue!8,
+            minimum width=5.0cm,
+            minimum height=2.4cm
+        ] (query) at (0,-9.2)
+        {
+            \textbf{Anfrage}\\[1mm]
+            Spannung: 380 V\\
+            Stromstärke: 10 A\\
+            Leistung: 3800 W\\
+            \textcolor{red!70!black}{Erstellungsdatum: 02.02.2024}
+        };
+
+        % Artikel A
+        \node[
+            relevant,
+            minimum width=5.0cm,
+            minimum height=2.4cm
+        ] (articleA) at (-4.0,-12.7)
+        {
+            \textbf{Artikel A}\\[1mm]
+            Spannung: 400 V\\
+            Stromstärke: 10 A\\
+            Leistung: 4000 W\\
+            \textcolor{red!70!black}{Erstellungsdatum: 01.01.2024}
+        };
+
+        % Artikel B
+        \node[
+            metadata,
+            minimum width=5.0cm,
+            minimum height=2.4cm
+        ] (articleB) at (4.0,-12.7)
+        {
+            \textbf{Artikel B}\\[1mm]
+            Spannung: 230 V\\
+            Stromstärke: 10 A\\
+            Leistung: 2300 W\\
+            \textcolor{red!70!black}{Erstellungsdatum: 02.02.2024}
+        };
+
+        % Verbindungen
+        \draw[->,thick,green!50!black]
+            (query.south)
+            -- (articleA.north);
+
+        \draw[->,thick,red!70!black]
+            (query.south)
+            -- (articleB.north);
+
+        % Bewertung ohne Metadaten
+        \node[
+            result,
+            fill=green!10,
+            minimum width=5.0cm,
+            minimum height=1.5cm
+        ] (correct) at (-4.0,-15.8)
+        {
+            \textbf{Ohne Metadaten}\\[1mm]
+            Artikel A technisch näher\\
+            $\Rightarrow$ bevorzugte Auswahl
+        };
+
+        % Bewertung mit Metadaten
+        \node[
+            result,
+            fill=red!10,
+            minimum width=5.0cm,
+            minimum height=1.5cm
+        ] (incorrect) at (4.0,-15.8)
+        {
+            \textbf{Mit Metadaten}\\[1mm]
+            Datum und Stromstärke stimmen überein\\
+            $\Rightarrow$ mögliche Fehlbewertung
+        };
+
+        \draw[->,thick,green!50!black]
+            (articleA.south)
+            -- (correct.north);
+
+        \draw[->,thick,red!70!black]
+            (articleB.south)
+            -- (incorrect.north);
         \end{tikzpicture} 
-        \caption{Nicht relevanten Metadaten. \textit{Technische Artikeleigenschaften} bleiben erhalten, während Metadaten ohne relevanten Informationsgehalt entfernt werden.} 
-        \label{fig:metadaten_filter} 
+        \caption{Die Übereinstimmung eines Erstellungsdatums kann zu einer Fehlbewertung führen, obwohl Artikel A hinsichtlich der technischen Artikeleigenschaften besser zur Anfrage passt. Die Metadaten können somit die Bewertung verfälschen.} 
+        \label{fig:beispiel_metadaten} 
         \end{figure}
 
+\newpage
 
 \subsection{Normaliserung von Einheiten} 
 \label{sec:normaliserung_von_einheiten}
 
-Die \textit{technischen Artikeleigenschaften} liegen in unterschiedlichen Einheiten oder Schreibweisen vor.
-Ohne zusätzliches Wissen über die einzelnen Schreibweisen der \textit{technischen Artikeleigenschaften} sind diese nicht direkt vergleichbar. 
-Die Vereinheitlichung der \textit{technischen Artikeleigenschaften} reduziert Variationen in den Artikeldaten und bildet die Basis für eine belastbare Bewertung des Modells \cite{hastie2009elements}. 
-Angenommen in mehreren Artikeln steht die Spannung einmal als 24 V, einmal als 24VDC und einmal als 0,024 kV, so handelt es sich um denselben Wert, der jedoch unterschiedlich dargestellt wird.
-Wird ein Modell das eine Spannung von 24 V ausgibt, mit einer Spannung von 24VDC oder 0,024 kV bewertet, wird fälschlicherweise ein Unterschied angenommen, obwohl es sich um dieselbe Spannung handelt.
-Deswegen werden die \textit{technischen Artikeleigenschaften} aus den Artikeln auf gemeinsame Basiseinheiten normiert.
+Die technischen Artikeleigenschaften liegen in unterschiedlichen Einheiten oder Schreibweisen vor.
+Ohne zusätzliches Wissen über die einzelnen Schreibweisen oder Einheiten der technischen Artikeleigenschaften sind diese nicht direkt vergleichbar. 
+Die Vereinheitlichung der technischen Artikeleigenschaften reduziert Variationen in den Artikeldaten und bildet die Basis für eine belastbare Bewertung des Modells \cite{hastie2009elements}. 
+Angenommen es gibt drei Artikel A, B und C. Artikel A enthält die Spannung 24 V, Artikel B die Spannung 24 VDC und Artikel C die Spannung 0,024 kV. Es handelt sich um denselben Wert in allen drei Artikeln, der jedoch unterschiedlich dargestellt wird.
+Wird nun eine Anfrage mit der Spannung 24 V gestellt, so würde ohne Normalisierung fälschlicherweise nur Artikel A als passend erkannt, obwohl alle drei Artikel denselben Spannungswert enthalten.
+Deswegen werden die technischen Artikeleigenschaften aus den Artikeln auf gemeinsame Schreibweisen und Einheiten normiert.
 
 Folgende Abbildung \ref{fig:einheitennormalisierung} soll dazu diesen Sachverhalt zu veranschaulichen:
 
@@ -360,12 +486,12 @@ Folgende Abbildung \ref{fig:einheitennormalisierung} soll dazu diesen Sachverhal
         
         \node[font=\bfseries,text=red!70] at (-6,3.5) {Unterschiedliche Schreibweisen}; 
         \node[raw] (v1) at (-6,2) {24 V}; 
-        \node[raw] (v2) at (-6,0.5) {24VDC}; 
+        \node[raw] (v2) at (-6,0.5) {24 VDC}; 
         \node[raw] (v3) at (-6,-1) {0,024 kV}; 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Prozess %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[process] (normprocess) at (0,0.5) { Einheiten-\\ normalisierung }; 
+        \node[process] (normprocess) at (0,0.5) { Einheiten- und Schreibweisen-\\ normalisierung }; 
         \draw[->,thick] (v1.east) -- (normprocess.west); 
         \draw[->,thick] (v2.east) -- (normprocess.west); 
         \draw[->,thick] (v3.east) -- (normprocess.west); 
@@ -374,23 +500,24 @@ Folgende Abbildung \ref{fig:einheitennormalisierung} soll dazu diesen Sachverhal
         \node[norm] (result) at (6,0.5) { 24 V }; 
         \draw[->,thick] (normprocess.east) -- (result.west); 
     \end{tikzpicture} 
-    \caption{Beispiel für die Normalisierung technischer Einheiten. Unterschiedliche Schreibweisen derselben Spannung werden in eine einheitliche Darstellung überführt, wodurch die Vergleichbarkeit dieser Einheiten verbessert wird.} 
+    \caption{Beispiel für die Normalisierung technischer Einheiten. Unterschiedliche Schreibweisen und Einheiten derselben Spannung werden in eine einheitliche Darstellung überführt, wodurch die Vergleichbarkeit verbessert wird.} 
     \label{fig:einheitennormalisierung} 
 \end{figure}
+
+\newpage
 
 \subsection{Erstellung von Klassifikationen}
 \label{sec:erstellung_von_klassifikationen}
 
-Die Vorhandenen \textit{technischen Artikeleigenschaften} liegen in unterschiedlichen Wertebereichen vor. 
-Dieses Wissen über die Wertebereiche ermöglicht es, die \textit{technischen Artikeleigenschaften} zu Klassifikationen zusammenzufassen.
-Eine Klassifikation fasst kontinuierliche Wertebereiche wie 22 Volt - 26 Volt zu einzelnen Kategorien zusammen \cite{fayyad1993discretization}.
-Diese Klassifikationen stellen ein zusätzliches Wissen in den \textit{technischen Artikeleigenschaften} dar, welches für die Vergleichbarkeit mehrerer Artikel nützlich ist.
-Um dies zu Verdeutlichen folgendes konkretes Beispiel: Die Spannung eines Artikels wird in die Kategorien \textit{niedrige Spannung}, \textit{mittlere Spannung} und \textit{hohe Spannung} eingeteilt werden.
-Dabei werden Spannungen bis 100 V der Kategorie \textit{niedrige Spannung}, Spannungen von 101 V bis 1000 V der Kategorie \textit{mittlere Spannung} und Spannungen über 1000 V der Kategorie \textit{hohe Spannung} zugeordnet.
-Diese Kategorien erzeugen die zusätzliche Information, dass \textit{technische Artikeleigenschaften} eines Artikels trotz einer Streuung von Werten um einen Mittelwert in eine bestimmte Kategorie fallen.
-Ein späteres Modell kann diese Information nutzen, um Makros zu empfehlen, deren Artikel nicht exakt den gleichen Wert haben wie der Artikel aus der Anfrage. 
-Somit kann ein Makro empfohlen werden, dass einen Artikel mit 48 V als Grundlage enthält, obwohl der Artikel aus der Anfrage 50 V aufweist. 
-Die entstehenden Kategorien werden als neue \textit{technische Artikeleigenschaft} in den Artikeln gespeichert.
+Die vorhandenen technischen Artikeleigenschaften liegen in unterschiedlichen Wertebereichen vor. Eine \textit{Klassifikation} ermöglicht es,
+kontinuierliche Wertebereiche wie 22 V bis 26 V zu einzelnen Kategorien zusammenzufassen \parencite{fayyad1993discretization}.
+Diese Klassifikationen stellt Informationen bereit, die für die Vergleichbarkeit mehrerer Artikel nützlich sind.
+Um dies zu Verdeutlichen folgendes konkretes Beispiel: Die Spannung eines Artikels wird in die Kategorien \textit{niedrige Spannung}, \textit{mittlere Spannung} und \textit{hohe Spannung} eingeteilt.
+Dabei werden Spannungen bis 100 V der Kategorie niedrige Spannung, Spannungen von 101 V bis 1000 V der Kategorie mittlere Spannung und Spannungen über 1000 V der Kategorie hohe Spannung zugeordnet.
+Diese Kategorien liefern die Information, dass technische Artikeleigenschaften eines Artikels trotz einer Streuung von Werten um einen bestimmten Mittelwert in eine bestimmte Kategorie fallen.
+Ein Modell kann diese Information nutzen, um Makros zu empfehlen, deren Artikel nicht denselben Wert besitzen wie die Anfrage an das Modell. 
+Hierdurch kann ein Makro empfohlen werden, dass einen Artikel mit 48 V als Grundlage enthält, obwohl die Anfrage 50 V aufweist. 
+Die entstehenden Kategorien werden als neue technische Artikeleigenschaft in den Artikeln gespeichert.
 
 Die folgende Abbildung \ref{fig:spannungsklassifikation} zeigt, wie die Klassifikation von Spannungen dargestellt wird: 
 
@@ -404,7 +531,7 @@ Die folgende Abbildung \ref{fig:spannungsklassifikation} zeigt, wie die Klassifi
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Titel %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[font=\bfseries\large] at (0,9) {Klassifikation technischer Spannungen}; 
+        \node[font=\bfseries\large] at (-1,6.8) {Klassifikation technischer Spannungen}; 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Niedrige Spannung %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
@@ -421,11 +548,11 @@ Die folgende Abbildung \ref{fig:spannungsklassifikation} zeigt, wie die Klassifi
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Mittlere Spannung %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[value] (mv1) at (-8,1.5) {380 V}; 
-        \node[value] (mv2) at (-8,0.5) {400 V}; 
-        \node[value] (mv3) at (-8,-0.5) {420 V}; 
-        \node[process] (c2) at (-2,0.5) {Klassifikation}; 
-        \node[class] (medium) at (5,0.5) { Kategorie:\\ Mittlere Spannung\\ (101 V - 1000 V) }; 
+        \node[value] (mv1) at (-8,2.6) {380 V}; 
+        \node[value] (mv2) at (-8,1.6) {400 V}; 
+        \node[value] (mv3) at (-8,0.6) {420 V}; 
+        \node[process] (c2) at (-2,1.6) {Klassifikation}; 
+        \node[class] (medium) at (5,1.6) { Kategorie:\\ Mittlere Spannung\\ (101 V - 1000 V) }; 
         
         \draw[->] (mv1) -- (c2); 
         \draw[->] (mv2) -- (c2); 
@@ -434,11 +561,11 @@ Die folgende Abbildung \ref{fig:spannungsklassifikation} zeigt, wie die Klassifi
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Hohe Spannung %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[value] (hv1) at (-8,-3) {9 kV}; 
-        \node[value] (hv2) at (-8,-4) {10 kV}; 
-        \node[value] (hv3) at (-8,-5) {11 kV}; 
-        \node[process] (c3) at (-2,-4) {Klassifikation}; 
-        \node[class] (high) at (5,-4) { Kategorie\\ Hohe Spannung\\ (> 1000 V) }; 
+        \node[value] (hv1) at (-8,-0.8) {9 kV}; 
+        \node[value] (hv2) at (-8,-1.8) {10 kV}; 
+        \node[value] (hv3) at (-8,-2.8) {11 kV}; 
+        \node[process] (c3) at (-2,-1.8) {Klassifikation}; 
+        \node[class] (high) at (5,-1.8) { Kategorie\\ Hohe Spannung\\ (> 1000 V) }; 
         
         \draw[->] (hv1) -- (c3); 
         \draw[->] (hv2) -- (c3); 
@@ -446,8 +573,7 @@ Die folgende Abbildung \ref{fig:spannungsklassifikation} zeigt, wie die Klassifi
         \draw[->,thick] (c3) -- (high); 
         
     \end{tikzpicture}
-    \caption{Klassifikation technischer Spannungen. Kontinuierliche Spannungswerte werden zu Kategorien zusammengefasst. 
-    Die zusätzliche Information durch die Kategorisierung verbessert die Vergleichbarkeit von Artikeln.} 
+    \caption{Klassifikation technischer Spannungen. Kontinuierliche Spannungswerte werden zu einzelnen Kategorien zusammengefasst. } 
     \label{fig:spannungsklassifikation} 
 \end{figure}
 
@@ -455,17 +581,16 @@ Die folgende Abbildung \ref{fig:spannungsklassifikation} zeigt, wie die Klassifi
 \subsection{Ergebnis der Datenaufbereitung}
 \label{sec:ergebnis_der_datenaufbereitung}
 
-Den Ausgangspunkt für die Datenaufbereitung bildet die vorhandene EPLAN-Datenbank mit insgesamt 168.788 Artikeln.
-Nach dem Entfernen von Artikeln ohne Makrozuordnung (siehe Abschnitt \ref{sec:entfernen_unvollständiger_artikel}) verbleiben 31.572 Artikel, die als Grundlage für die weitere Datenaufbereitung dienen.
-Im nächsten Schritt der Datenaufbereitung wurden Artikel mit fehlenden \textit{technischen Artikeleigenschaften} entfernt, was zu einem Artikelbestand von 1.562 Artikeln führte (siehe Abschnitt \ref{sec:entfernen_unvollständiger_artikel}). 
-Die weitere Aufbereitung der Daten durch Entfernen von Duplikaten und nicht nutzbarer Metadaten erfolgte anschließend (vergleiche Abschnitte \ref{sec:entfernung_redundanter_artikel}, \ref{sec:entfernen_nicht_nutzbarer_metadaten})
-Abschließend erfolgte die Normalisierung von Einheiten und die Erstellung von Klassifikationen (vergleiche Abschnitte \ref{sec:normaliserung_von_einheiten} und \ref{sec:erstellung_von_klassifikationen}).
-Dadurch ergab sich der folgende aufbereitete Artikelbestand, welcher als Grundlage für das spätere Modell dient:
+Den Ausgangspunkt für die Datenaufbereitung bildet eine EPLAN-Datenbank mit insgesamt 168.788 Artikeln.
+Nach dem Entfernen von Artikeln ohne Makrozuordnung verbleiben 31.572 Artikel, die als Grundlage für die weitere Datenaufbereitung dienen.
+Im nächsten Schritt der Datenaufbereitung wurden Artikel mit fehlenden technischen Artikeleigenschaften entfernt, was zu einem Artikelbestand von 1.562 Artikeln führte. 
+Die weitere Aufbereitung der Daten durch Entfernen von Duplikaten und nicht nutzbarer Metadaten erfolgte im Anschluss.
+Abschließend wurde die Normalisierung von Einheiten und die Erstellung von Klassifikationen durchgeführt.
+Dadurch ergibt sich der folgende Artikel- und Makrobestand, welcher als Grundlage für das Modell dient:
  
 \begin{itemize} 
     \item 1.559 Artikel, 
     \item 375 Makros,
-    %\item 127 unterschiedliche Artikeleigenschaften.
 \end{itemize}
 
 Nach der Bereinigung wurde zusätzlich die Verteilung der Artikel-Makro-Zuordnungen analysiert. Von den 375 vorhandenen Makros besitzen:
@@ -476,8 +601,8 @@ Nach der Bereinigung wurde zusätzlich die Verteilung der Artikel-Makro-Zuordnun
     \item 96 Makros (25,6\,\%) drei oder mehr zugeordnete Artikel.
 \end{itemize} 
 
-Die Analyse ergibt, dass über die Hälfte der Makros nur eine geringe Anzahl an zugeordneten Artikeln besitzt. 
-Dies stellt eine Herausforderung für die den Lernprozess eines Modells dar und muss daher im weiteren Verlauf berücksichtigt werden.
+Die Analyse zeigt, dass 213 der 375 Makros einen zugeordneten Artikel besitzen. Dadurch stehen für diese Makros nur eine geringe Anzahl an Beispielen für den Lernprozess zur Verfügung.
+Dies muss bei der anschließenden Aufteilung der Daten berücksichtigt werden.
 
 % \section{Überführung in ein Trainingsformat} 
 % \label{sec:überführung_in_ein_Trainingsformat}
@@ -716,14 +841,23 @@ Dies stellt eine Herausforderung für die den Lernprozess eines Modells dar und 
 % % \end{itemize}
  
 
+\newpage
+
 \section{Erstellung des Datensplits} 
 \label{sec:erstellung_des_datensplits}
-\subsection{Trainings-, Validierungs- und Testdaten}
 
-Ein Datensplit (Abbildung \ref{fig:datensplit_funktion}) ist die Aufteilung eines Datensatzes in voneinander getrennte Teilmengen, den Trainings-, Validierungs- und Testdaten. 
-Dabei dienen die Trainingsdaten dem Lernprozess des Modells, wodurch die Zusammenhänge der \textit{technischen Artikel- und Makroeigenschaften} untereinander erlernt werden. 
+Die Erstellung eines Datensplits umfasst in dieser Arbeit 2 Schritte: die Aufteilung des gesamten Datensatzes in Trainings-, Validierungs- und Testdaten sowie die Erstellung von Splitregeln,
+die die Bedingungen festlegen, unter denen Artikel- und Makrodaten den jeweiligen Teilmengen zugeordnet werden.
+
+\subsection{Trainings-, Validierungs- und Testdaten}
+\label{sec:trainings_validierungs_testdaten}
+
+Trainings-, Validierungs- und Testdaten sind Teilmengen eines gesamten Datensatzes, wie der aufbereiteten Bestand an Artikel- und Makrodaten.
+Dabei dienen die Trainingsdaten dem Lernprozess des Modells, wodurch die Zusammenhänge der technischen Artikel- und Makroeigenschaften untereinander erlernt werden. 
 Die Validierungsdaten werden verwendet, um die Parameter des Modells während des Lernprozesses zu überwachen und anzupassen. 
-Die Testdaten dienen der abschließenden Bewertung des Modells, um dessen Leistungsfähigkeit auf unbekannte Artikeldaten zu überprüfen \cite{kohavi1995cv,hastie2009elements}.
+Im Anschluss werden die Testdaten verwendet um das Modell abschließend zu bewerten und dessen Generalisierungsfähigkeit auf unbekannte Anfragen zu überprüfen \cite{kohavi1995cv,hastie2009elements}.
+
+Die folgende Abbildung \ref{fig:datensplit_funktion} veranschaulicht die Aufteilung der einzelen Teilmengen des Datensplits.
 
 \begin{figure}[H] 
     \centering 
@@ -734,7 +868,7 @@ Die Testdaten dienen der abschließenden Bewertung des Modells, um dessen Leistu
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Titel %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[font=\bfseries\large] at (0,7) {Technische Funktion der Datensplits}; 
+        \node[font=\bfseries\large] at (0,6) {Aufbau des Datensplits}; 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Datenbasis %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
@@ -747,15 +881,15 @@ Die Testdaten dienen der abschließenden Bewertung des Modells, um dessen Leistu
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Trainingsdaten %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[ split, fill=green!15, text width=3.5cm ] (train) at (-6,-0.2) { \vspace{1mm} \textbf{Trainingsdaten} Lernen technischer Zusammenhänge }; 
+        \node[ split, fill=green!15, text width=3.5cm ] (train) at (-6,0) { \vspace{1mm} \textbf{Trainingsdaten} Lernen technischer Zusammenhänge }; 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Validierung %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[ split, fill=yellow!20, text width=3.5cm ] (val) at (0,-0.2) {  \vspace{1mm} \textbf{Validierungsdaten} Überwachung und Parameteranpassung }; 
+        \node[ split, fill=yellow!20, text width=3.5cm ] (val) at (0,0) {  \vspace{1mm} \textbf{Validierungsdaten} Überwachung und Parameteranpassung }; 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Test %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[ split, fill=red!15, text width=3.5cm ] (test) at (6,-0.2) { \vspace{1mm} \textbf{Testdaten\\} Abschließende Bewertung }; 
+        \node[ split, fill=red!15, text width=3.5cm ] (test) at (6,0) { \vspace{1mm} \textbf{Testdaten\\} Abschließende Bewertung }; 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Aufteilung %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
@@ -763,7 +897,7 @@ Die Testdaten dienen der abschließenden Bewertung des Modells, um dessen Leistu
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Modell %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[ draw, rounded corners, fill=orange!15, minimum width=5cm, minimum height=1.2cm, align=center ] (model) at (0,-4) { \vspace{2mm} \textbf{Modell} };
+        \node[ draw, rounded corners, fill=orange!15, minimum width=5cm, minimum height=1.2cm, align=center ] (model) at (0,-3) { \vspace{2mm} \textbf{Modell} };
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Datenfluss %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
@@ -771,7 +905,7 @@ Die Testdaten dienen der abschließenden Bewertung des Modells, um dessen Leistu
         \draw[->,thick] (val.south) -- (model.north); 
         \draw[->,thick] (test.south) |- (model.east); 
         \end{tikzpicture} 
-        \caption{Technische Funktion der Trainings-, Validierungs- und Testdaten. Während die Trainingsdaten für das Erlernen technischer Zusammenhänge genutzt werden, dienen die Validierungsdaten der Überwachung und Anpassung des Modells. Die Testdaten werden ausschließlich zur abschließenden Bewertung der Leistungsfähigkeit auf unbekannten Daten verwendet.} 
+        \caption{Aufteilung des Datensatzes aus Artikel- und Makrodaten in Trainings-, Validierungs- und Testdaten.} 
         \label{fig:datensplit_funktion} 
         \end{figure}
 
