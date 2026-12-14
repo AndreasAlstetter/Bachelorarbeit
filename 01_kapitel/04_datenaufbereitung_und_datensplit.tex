@@ -191,15 +191,13 @@ Das Ziel der Datenaufbereitung besteht darin, die Qualität der Datenbasis zu er
 
 \newpage
 
-\subsection{Entfernung unvollständiger Artikeldaten}
-\label{sec:entfernen_unvollständiger_artikeldaten}
+\subsection{Entfernung unvollständiger Artikel- und Makrodaten}
+\label{sec:entfernen_unvollständiger_artikel_und_makrodaten}
 
-In diesem Schritt werden Artikel entfernt, bei denen für den Lernprozess erforderliche Informationen fehlen. Fehlen technische Artikeleigenschaften kann die Vergleichbarkeit der Artikel beeinträchtigt werden.
+In diesem Schritt werden Artikel und Makros entfernt, bei denen für den Lernprozess erforderliche Informationen fehlen. Fehlen technische Artikel- und Makroeigenschaften können die Vergleichbarkeit der Makros werden.
 Diese Beeinträchtigung kann zu einer Verschlechterung der Modellleistung führen und muss daher bereits während der Datenaufbereitung behandelt werden \cite{emmanuel2021missing}.
 Angenommen, ein unvollständiger Motor-Artikel enthält keine Angaben zur Spannung, dann wird bei einem späteren Lernprozess diese Informationslücke vom Modell übernommen. 
-Fehlt beispielsweise die Spannung eines Motor-Artikels, kann diese technische Artikeleigenschaft bei einem späteren Vergleich nicht berücksichtigt werden.
-Dadurch kann die Unterscheidung zwischen Artikeln mit unterschiedlichen Spannungen erschwert werden.
-
+Bei einer späteren Anfrage nach einem Motor mit einer Spannung, wird der unvollständige Artikel nicht korrekt berücksichtigt, da die erforderliche Information zur Vergleichbarkeit fehlt.
 Abbildung \ref{fig:unvollstaendige_daten} verdeutlicht die Unterscheidung zwischen vollständigen und unvollständigen Artikeldaten:
 
 \begin{figure}[H] 
@@ -239,15 +237,15 @@ Abbildung \ref{fig:unvollstaendige_daten} verdeutlicht die Unterscheidung zwisch
 
 \newpage
 
-\subsection{Entfernung redundanter Artikel}
-\label{sec:entfernung_redundanter_artikel}
+\subsection{Entfernung redundanter Artikel und Makros}
+\label{sec:entfernung_redundanter_artikel_und_makros}
 
-Hierbei werden identische Artikel identifiziert, welche dieselben technischen Artikeleigenschaften aufweisen. 
-Identische Artikel, welche in mehrfacher Ausführung auftreten, führen dazu, dass diese gegenüber anderen Artikeln, welche in einzelner Ausführung auftreten, 
-übergewichtet werden. Dadurch können die mehrfach vorhandenen Artikel während des Lernprozesses stärker berücksichtigt werden als andere Artikel, was die Bewertung
-neuer Anfragen beeinflussen kann \parencite{hastie2009elements,sabzekar2021noiseaware}.
+Hierbei werden redundante Artikel und Makros identifiziert, welche dieselben technischen Artikel- bzw. Makroeigenschaften aufweisen. 
+Kommen Artikel und Makros in mehrfacher Ausführung vor, führt dies zu einer Übergewichtung gegenüber anderen Artikeln und Makros, welche in einzelner Ausführung auftreten. 
+Die redundanten Artikel und Makros liefern dem Modell während des Lernprozesses mehrfach dieselben Informationen, was dazu führt, dass Artikel und Makros in einmaliger Ausführung im Bezug auf die Gewichtung der Informationen benachteiligt werden. 
+\parencite{hastie2009elements,sabzekar2021noiseaware}.
 
-Abbildung \ref{fig:redundante_daten} veranschaulicht das Entfernen redundanter Motor-Artikel. Jeder Motor-Artikel erscheint nach der Bereinigung nur einmal.
+Abbildung \ref{fig:redundante_daten} veranschaulicht die Gewischtung vor und nach dem Entfernen redundanter Motor-Artikel. Jeder Motor-Artikel erscheint nach der Bereinigung nur einmal.
 
 \begin{figure}[H] 
     \centering 
@@ -847,7 +845,7 @@ Dies muss bei der anschließenden Aufteilung der Daten berücksichtigt werden.
 \label{sec:erstellung_des_datensplits}
 
 Die Erstellung eines Datensplits umfasst in dieser Arbeit 2 Schritte: die Aufteilung des gesamten Datensatzes in Trainings-, Validierungs- und Testdaten sowie die Erstellung von Splitregeln,
-die die Bedingungen festlegen, unter denen Artikel- und Makrodaten den jeweiligen Teilmengen zugeordnet werden.
+die festlegen, wie die einzelnen Artikel- und Makrodaten im Datensplit verteilt werden.
 
 \subsection{Trainings-, Validierungs- und Testdaten}
 \label{sec:trainings_validierungs_testdaten}
@@ -855,7 +853,7 @@ die die Bedingungen festlegen, unter denen Artikel- und Makrodaten den jeweilige
 Trainings-, Validierungs- und Testdaten sind Teilmengen eines gesamten Datensatzes, wie der aufbereiteten Bestand an Artikel- und Makrodaten.
 Dabei dienen die Trainingsdaten dem Lernprozess des Modells, wodurch die Zusammenhänge der technischen Artikel- und Makroeigenschaften untereinander erlernt werden. 
 Die Validierungsdaten werden verwendet, um die Parameter des Modells während des Lernprozesses zu überwachen und anzupassen. 
-Im Anschluss werden die Testdaten verwendet um das Modell abschließend zu bewerten und dessen Generalisierungsfähigkeit auf unbekannte Anfragen zu überprüfen \cite{kohavi1995cv,hastie2009elements}.
+Im Anschluss werden die Testdaten verwendet um das Modell zu bewerten und dessen Generalisierungsfähigkeit auf unbekannte Anfragen zu überprüfen \cite{kohavi1995cv,hastie2009elements}.
 
 Die folgende Abbildung \ref{fig:datensplit_funktion} veranschaulicht die Aufteilung der einzelen Teilmengen des Datensplits.
 
@@ -917,16 +915,13 @@ Die Herausforderung aus der Datenaufbereitung (siehe Abschnitt \ref{sec:ergebnis
 Dabei ist zu beachten, dass Artikel und Makro in einer n:1-Beziehung stehen (siehe Kapitel \ref{sec:artikel_macro_zuordnungen}), das heißt, es können mehrere Artikel demselben Makro zugeordnet werden. Daraus lassen sich die folgenden Splitregeln ableiten: 
 
 \begin{itemize} 
-    \item Regel 1: Ein Makro muss immer durch mindestens einen Artikel in den Trainingsdaten vertreten sein. 
+    \item Regel 1: Ein Makro muss durch mindestens einen Artikel in den Trainingsdaten vertreten sein. 
     \item Regel 2: Ein Makro, das mit einem Artikel in den Testdaten vorkommt, muss mindestens einen Artikel in den Trainingsdaten besitzen. 
-    \item Regel 3: Ein Makro, das in den Validierungsdaten vorkommt, muss mindestens einen Artikel in den Trainings- und Testdaten besitzen. 
+    \item Regel 3: Ein Makro, das in den Validierungsdaten vorkommt, muss jeweils mindestens einen Artikel in den Trainings- und Testdaten besitzen. 
     \item Regel 4: Es dürfen keine identischen Artikel gleichzeitig in Trainings-, Validierungs- und Testdaten vorkommen. 
 \end{itemize} 
 
-Alle Artikel- und Makrodaten, welche in den Validierungs- oder Testdaten vorkommen, müssen im Trainingsbestand vertreten sein, da fehlende Trainingsdaten die Bewertung des Modells verfälschen würden. 
-Angenommen ein Makro kommt in den Validierungs- oder Testdaten vor, aber nicht in den Trainingsdaten. Die Bewertung für dieses Makro ist dann fehlerhaft, da ein Makro bewertet wird, zu dem das Modell kein Wissen besitzt.
-
-Unter Berücksichtigung der definierten Splitregeln und auf Grundlage des Datenbestands aus Abschnitt \ref{sec:ergebnis_der_datenaufbereitung} sowie der zuvor beschriebenen Datenaufbereitung ergibt sich der folgende Datensplit: 
+Unter Berücksichtigung der Splitregeln und auf Grundlage des Datenbestands aus Abschnitt \ref{sec:ergebnis_der_datenaufbereitung} sowie der zuvor beschriebenen Datenaufbereitung ergibt sich der folgende Datensplit: 
 
 \begin{itemize} 
 \item 1.300 Trainingsartikel (83,4\,\%), 
@@ -936,20 +931,13 @@ Unter Berücksichtigung der definierten Splitregeln und auf Grundlage des Datenb
 
 Dieser Datensplit bildet die Basis für das Training und die Bewertung des Modells.
 
+\newpage
+
 \section{Artefakt A1: Trainings- und Evaluationsbasis} 
 
-Ziel dieses Kapitels war die Beantwortung der Forschungsfrage RQ1: 
-
-\begin{quote} 
-    \textbf{RQ1:} Welche technischen Informationen aus Artikeln eignen sich zur Unterscheidung von Makros und können als Trainings- und Evaluationsbasis für ein Empfehlungssystem verwendet werden? 
-\end{quote} 
-
-Zur Beantwortung dieser Forschungsfrage wurden zunächst die verfügbaren Artikel-, Makro- und Zuordnungsdaten analysiert. 
-Anschließend erfolgte eine mehrstufige Datenaufbereitung bestehend aus der Entfernung unvollständiger Datensätze, der Entfernung redundanter Artikel, 
-der Bereinigung nicht nutzbarer Metadaten sowie der Normalisierung und Klassifikation technischer Eigenschaften. 
-Auf Basis der bereinigten Daten wurden die relevanten technischen Informationen in ein maschinell verarbeitbares Format überführt. 
-Hierzu wurden die technischen Artikeleigenschaften in Form von Artikelvektoren repräsentiert und anschließend in Trainings-, Validierungs- und Testdaten aufgeteilt. 
-Das Ergebnis dieser Schritte stellt die Trainings- und Evaluationsbasis des späteren Empfehlungssystems dar und bildet damit die Grundlage für die Auswahl und Bewertung geeigneter Modellansätze im nachfolgenden Kapitel. 
+Ziel dieses Kapitels war die Erstellung einer Trainings- und Evaluationsbasis für das spätere Modell
+Zunächst wurden die Artikel- und Makrodaten analysiert. Anschließend erfolgte eine mehrstufige Datenaufbereitung. 
+Das Ergebnis der Datenaufbereitung wurde in Trainings-, Validierungs- und Testdaten aufgeteilt. 
 
 Daraus ergibt sich folgendes Artefakt, dass an die nächsten Kapitel übergeben wird: 
 
@@ -957,12 +945,12 @@ Daraus ergibt sich folgendes Artefakt, dass an die nächsten Kapitel übergeben 
     \textbf{Artefakt A1: Trainings- und Evaluationsbasis} 
 \end{quote} 
 \begin{itemize} 
+    \item technische Artikel- und Makroeigenschaften,
+    \item Struktur der Makrobezeichnungen (Klasse\_Familie\_Variante),
+    \item Artikel-Makro-Zuordnungen,
     \item 1.559 aufbereitete Artikel,
     \item 375 unterschiedliche Makros,
-    %\item 127 \textit{technischen Artikeleigenschaften},
-    \item normalisierte und klassifizierte \textit{technischen Artikeleigenschaften},
-    \item Artikel-Makro-Zuordnungen,
-    % \item Artikelvektoren als maschinenlesbare Repräsentation der Artikel,
+    \item Splitregelen für Trainings-, Validierungs- und Testdaten, 
     \item Datensplit bestehend aus: 
     \begin{itemize} 
         \item 1.300 Trainingsartikeln

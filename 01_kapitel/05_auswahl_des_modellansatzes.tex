@@ -1,19 +1,14 @@
 ﻿\chapter{Auswahl des Modellansatzes} 
 \label{chap:auswahl_des_modellansatzes}
 
-Nach der Erstellung der Trainings- und Evaluationsbasis in Kapitel \ref{chap:datenaufbereitung_und_datensplit} liegt mit Artefakt A1 eine bereinigte Datengrundlage aus Artikeln, Makros und Artikel-Makro-Zuordnungen vor. 
-Diese umfasst 1.559 Artikel, 375 Makros, 127 \textit{technischen Artikeleigenschaften}, sowie eine Aufteilung in Trainings-, Validierungs- und Testdaten (siehe Abschnitt \ref{sec:ergebnis_der_datenaufbereitung} und Abschnitt \ref{sec:splitregeln}). 
-Im nächsten Schritt wird untersucht, welcher Modellansatz geeignet ist, die in Abschnitt \ref{sec:handlungsbedarf_und_forschungsfragen} formulierte Forschungsfrage RQ2 zu beantworten:
-Welcher Modellansatz eignet sich für ein Empfehlungssystem zur automatisierten Empfehlung von Makros? 
-
-Zur Auswahl eines geeigneten Modellansatzes werden Large Language Models, Sentence Transformer, Embedding-Modelle mit Triplet Loss sowie Learning-to-Rank-Verfahren betrachtet. 
-Das Ergebnis dieses Kapitels bildet Artefakt A2.
+Auf Grundlage der in Kapitel \ref{chap:datenaufbereitung_und_datensplit} erstellten Trainings- und Evaluationsbasis (Artefakt A1) wird im folgenden Kapitel die Eignung verschiedener Modellansätze für das Empfehlungssystem untersucht. 
+Hierzu werden die Modellansätze anhand festgelegter Kriterien verglichen und anschließend ein geeigneter Ansatz ausgewählt.
 
 \section{Eignungsanalyse der Modellansätze} 
 \label{sec:eignungsanalyse_modellansaetze} 
 
-Um die Modellansätze nachvollziehbar miteinander vergleichen zu können, werden fünf Bewertungskriterien festgelegt. 
-Die Kriterien beziehen sich auf die in Artefakt A1 verfügbare Datenbasis,  die geplante iterative Entwicklung nach Abschnitt \ref{chap:vorgehensweise} und das in Abschnitt \ref{sec:vision} formulierte Ziel einer Makro-Rangliste.  
+Für die Eignungsanalyse werden fünf Bewertungskriterien festgelegt. 
+Diese berücksichtigen die verfügbare Datenbasis aus Artefakt A1, den iterativen Entwicklungsprozess aus Kapitel \ref{chap:vorgehensweise} sowie die in Abschnitt \ref{sec:vision} beschriebene Makro-Rangliste.
 
 Die Bewertung wird anhand der folgenden Skala vorgenommen: 
 
@@ -25,60 +20,68 @@ Die Bewertung wird anhand der folgenden Skala vorgenommen:
     \item \textbf{++}: sehr gut geeignet. 
 \end{itemize} 
 
-Die Skala beschreibt jeweils die \textit{Eignung} eines Ansatzes hinsichtlich eines betrachteten Kriteriums. 
-Die Bewertungen stellen eine begründete Eignungsanalyse dar und ersetzen keine Bewertung eines Modells anhand definierter Metriken. 
-Diese Bewertung erfolgt in einem späteren Kapitel anhand der in Abschnitt \ref{sec:validierungsansätze} beschriebenen Metriken.
+Die Skala beschreibt die Eignung eines Modellansatzes hinsichtlich des jeweiligen Bewertungskriteriums.
+Die Bewertungen stellen eine begründete Einschätzung dar und ersetzen keine Evaluation anhand der in Abschnitt \ref{sec:evaluationsmetriken} beschriebenen Metriken.
 
 Folgende Kriterien werden verwendet: 
 
 \paragraph{\textbf{Datenbedarf}} 
+
 Bewertet die Eignung der verfügbaren Datenbasis für den jeweiligen Modellansatz. 
 \begin{itemize}
     \item Grund: Ein Modellansatz sollte die vorhandenen Daten aus Artefakt A1 nutzen können, ohne dass umfangreiche zusätzliche Datenbeschaffung erforderlich ist.
 \end{itemize}
 
+
 \paragraph{\textbf{Trainingsaufwand}} 
+
 Bewertet den voraussichtlichen Aufwand für das Training eines Modellansatzes. 
 \begin{itemize}
-    \item Grund: Ein hoher Trainingsaufwand kann die iterative Entwicklung wie in Kapitel \ref{chap:vorgehensweise} beschrieben behindern. Außerdem kann ein zu hoher Trainingsaufwand die Kosten für die Entwicklung und den Betrieb des Modells erheblich steigern.
+    \item Grund: Ein hoher Trainingsaufwand kann die iterative Entwicklung des Empfehlungssystems erschweren und gleichzeitig die Entwicklungs- und Betriebskosten erhöhen.
 \end{itemize}
 
-\paragraph{\textbf{Interpretierbarkeit}} 
+
+\paragraph{\textbf{Interpretierbarkeit}}
+
 Bewertet die Nachvollziehbarkeit der im Modellansatz getroffenen Entscheidungen. 
 \begin{itemize}
     \item Grund: Eine hohe Interpretierbarkeit ist im Industrieumfeld wichtig, sodass die Modellentscheidungen kritisch von den Anwendern überprüft und nachvollzogen werden können.
 \end{itemize}
 
+
 \paragraph{\textbf{Skalierbarkeit}}
-Bewertet die Fähigkeit eines Modellansatzes, auchbei wachsender Datenmenge eingesetzt werden zu können.
+
+Bewertet die Fähigkeit eines Modellansatzes, auch bei einer wachsenden Datenmenge eingesetzt werden zu können.
 \begin{itemize}
     \item Grund: Eine hohe Skalierbarkeit ermöglicht es, dass das Modell auch bei zunehmender Datenmenge eingesetzt werden kann, ohne dass die Leistung sinkt oder die Kosten unverhältnismäßig steigen.
 \end{itemize}
 
-\paragraph{\textbf{Eignung für Makroempfehlungen}} 
+
+\paragraph{\textbf{Eignung für Makroempfehlungen}}
+
 Dieses Kriterium bewertet, wie gut ein Modellansatz das eigentliche Ziel dieser Arbeit unterstützt, eine Makro-Rangliste zu erzeugen. 
 \begin{itemize}
-    \item Grund: Ein Modellansatz, der das Ziel dieser Arbeit mehr unterstützt, als ein anderer, reduziert überflüssigen Aufwand bei der Erstellung der Makro-Rangliste.
+    \item Grund: Ein Modellansatz sollte die Bewertung und Sortierung geeigneter Makros möglichst direkt unterstützen, um den zusätzlichen Aufwand bei der Erstellung der Makro-Rangliste zu reduzieren.
 \end{itemize}
+
 
 \section{Large Language Models} 
 \label{sec:eignung_large_language_models} 
 
 Die Grundlagen dieser Modelle und ihre Anpassung durch Fine-Tuning wurden bereits in Abschnitt \ref{sec:large_language_models} beschrieben. 
 
-Für die vorliegende Aufgabe könnten die \textit{technischen Artikeleigenschaften} in eine textuelle Darstellung überführt und anschließend durch ein vortrainiertes Sprachmodell verarbeitet werden. 
-Ein solches Vorgehen würde die Fähigkeit des Modells nutzen Text zu Klassifizieren. Die vorhandenen Daten liegen jedoch als \textit{technische Artikeleigenschaften} in XML-Dateien vor (siehe Abschnitt \ref{sec:artikeldaten}). 
-Für die Verarbeitung durch ein Sprachmodell müssten die \textit{technischen Artikeleigenschaften} zunächst in eine textuelle Eingabe für das Modell überführt werden. 
+Für die vorliegende Aufgabe könnten die technischen Artikeleigenschaften aus Artefakt A1 in eine textuelle Darstellung überführt und anschließend durch ein vortrainiertes Sprachmodell verarbeitet werden.
+Hierdurch könnte die Fähigkeit eines LLMs zur Klassifikation von Texten genutzt werden.
 Eine domänenspezifische Anpassung vortrainierter Sprachmodelle ist grundsätzlich durch Fine-Tuning möglich. 
 Die Qualität einer solchen Anpassung hängt jedoch von der Repräsentation und Qualität der Trainingsdaten ab \parencite{zhao2023llmsurvey}. 
 
 Für das Fine-Tuning eines LLMs benötigt es vortrainiertes Modell, welches ausreichend Wissen für die Anwendungsdomäne enthält. 
 In der Industriellen Domäne der Elektrokonstruktion existieren Zwar KI-gestütze Systeme zur Bauteilklassifikation und -empfehlung, jedoch sind diese meist auf spezifische Hersteller oder Bauteilarten beschränkt und 
-nicht frei verfügbar \parencite{AltiumComponentSearch2026,SiemensCapitalCopilot2026}. Somit steht kein vortrainiertes Modell mit ausreichendem domänenspezifischen Wissen zur Verfügung, welches für das Fine-Tuning genutzt werden könnte.
-Zudem erhöht die begrenzte Datenmenge von 1300 Trainingsartikeln aus Artefakt A1 das Risiko, dass die technischen Unterschiede durch Fine-Tuning nicht ausreichend abgebildet werden.
-Die Anpassung von Modellparametern könnte in diesem Fall zu gering sein um das Wissen des Modells geziehlt auf die Empfehlung von Makros anzupassen\parencite{hastie2009elements,zhao2023llmsurvey}. 
+nicht frei verfügbar \parencite{AltiumComponentSearch2026,SiemensCapitalCopilot2026}. Für die vorliegende Arbeit steht daher kein Sprachmodell zur Verfügung, das als Ausgangspunkt für das Fine-Tuning genutzt werden könnte.
+Zudem erhöht die begrenzte Datenmenge aus Artefakt A1 das Risiko, dass das Modell welches nicht auf den Kontext der Elektrokonstruktion spezialisiert ist, die technischen Unterschiede zwischen den Makros nicht ausreichend erlernt, 
+da 1300 Trainingsbeispiele für die Anpassung von Millionen von Parametern eines LLMs eine unzureichende Menge darstellen \parencite{hastie2009elements,zhao2023llmsurvey}.
 Darüber hinaus ist die Erzeugung einer Makro-Rangliste keine Zielsetzung des Training eines LLM´s. 
-Ein LLM könnte zwar zur Erzeugung von Empfehlungen eingesetzt werden, für die direkte Erzeugung einer Makro-Rangliste wäre jedoch ein nachgelagertes Verfahren zur Sortierung erforderlich.
+Ein LLM könnte zwar zur Erzeugung von Empfehlungen eingesetzt werden, für die direkte Optimierung einer Makro-Rangliste wäre jedoch ein nachgelagertes Verfahren erforderlich.
 
 Im Hinblick auf die Bewertungskriterien ergibt sich folgende Einschätzung:
 
@@ -87,18 +90,18 @@ Im Hinblick auf die Bewertungskriterien ergibt sich folgende Einschätzung:
     \item \textbf{Trainingsaufwand:} gut geeignet (\textbf{+}): Durch Fine-Tuning kann ein vortrainiertes LLM mit einer vergleichsweise geringen Menge an domänenspezifischen Daten angepasst werden.
     \item \textbf{Interpretierbarkeit:} gering geeignet (\textbf{-}): Die Zuordnung einer Vorhersage des Modells zu einzelnen Eingaben kann nicht direkt aus einem neuronalen Netz, wie es in LLM´s vorkommt, abgeleitet werden \parencite{molnar2022interpretable}. 
     \item \textbf{Skalierbarkeit:} gut geeignet (\textbf{+}): Vortrainierte Modelle können vielseitig wiederverwendet und angepasst werden. 
-    \item \textbf{Eignung für das Empfehlungssystem:} ungeeignet (\textbf{--}): Es gibt keine frei verfügbaren domänenspezifischen Modelle, die für das Fine-Tuning auf die Empfehlung von Makros genutzt werden könnten. 
+    \item \textbf{Eignung für das Empfehlungssystem:} gering geeignet (\textbf{-}): Die gezielte Optimierung einer Makro-Rangliste erfordert eine zusätzliche Anpassung des Modells.
 \end{itemize} 
 
 \section{Sentence Transformer} 
 \label{sec:eignung_sentence_transformer} 
 
-Die Grundlagen zu Embeddings, Cosine Similarity und Sentence Transformern wurden in den Abschnitten \ref{sec:vom_vektor_zum_embedding}, \ref{sec:cosine_similarity} und \ref{sec:sentence_transformer} erläutert. 
-Sentence Transformer können die Artikel zu einer Anfrage anhand ihrer Ähnlichkeiten bewerten und anschließend Makros anhand dieser Bewertung auswählen. 
+Auf Grundlage der in Abschnitt \ref{sec:sentence_transformers} beschriebenen Sentence Transformer können Artikel anhand ihrer Ähnlichkeit zu einer Anfrage bewertet werden.
 Die in Artefakt A1 vorhandenen Informationen liegen jedoch als technische Artikeleigenschaften im XML-Format vor. Spannungen, Ströme, Leistungen und Klassifikationen müssten daher zunächst in Text überführt werden. 
 Dies ist technisch möglich, bedeutet aber, dass bereits strukturierte und einheitenbezogene Informationen in eine sprachliche Repräsentation umgewandelt werden. 
-Der spätere Abstand der Embeddings im Embedding-Raum bildet anschließend eine Ähnlichkeit ab, garantiert jedoch nicht, dass die Abweichungen in der Ähnlichkeit aufgrund technischer Unterschiede gewichtet werden und nicht aufgrund unterschiedlicher Formulierungen.
-Eine weitere Einschränkung ergibt die Erzeugung einer Makro-Rangliste. Diese wird nicht direkt durch den Stentence-Transformer erstellt, sondern muss nachträglich durch das Sortieren der Ähnlichkeiten zwischen den Embeddings erfolgen.
+Die Ähnlichkeit der Embeddings berücksichtigt jedoch nicht zwangsläufig die technische Bedeutung einzelner Unterschiede. 
+So können beispielsweise zwei Motoren mit unterschiedlichen Spannungen sprachlich ähnlich beschrieben sein, obwohl sich ihre technischen Eigenschaften unterscheiden.
+Eine Makro-Rangliste kann durch die Sortierung der berechneten Ähnlichkeitswerte erstellt werden. Die Reihenfolge der Ähnlichkeitswerte wird dabei jedoch nicht anhand der Qualität der Makro-Rangliste optimiert.
 
 Im Hinblick auf die Bewertungskriterien ergibt sich folgende Einschätzung: 
 \begin{itemize} 
@@ -106,20 +109,19 @@ Im Hinblick auf die Bewertungskriterien ergibt sich folgende Einschätzung:
     \item \textbf{Trainingsaufwand:} mittel geeignet (\textbf{o}): Die Artikel müssten zunächst in Text überführt werden, bevor das Modell trainiert werden kann.
     \item \textbf{Interpretierbarkeit:} mittel geeignet (\textbf{o}): Es können Embedding-Abstände und Ähnlichkeitswerte ausgewertet werden, die nummerischen Werte eines Embeddings können jedoch nicht direkt interperiert werden. 
     \item \textbf{Skalierbarkeit:} gut geeignet (\textbf{+}): Die Embeddings der Artikel können vorab berechnet und bei neuen Anfragen miteinander verglichen werden.
-    \item \textbf{Eignung für das Empfehlungssystem:} mittel geeignet (\textbf{o}): Es können ähnliche Kandidaten gefunden werden. Die Sortierung der Makro-Rangliste muss jedoch im Nachgang erfolgen. 
+    \item \textbf{Eignung für das Empfehlungssystem:} mittel geeignet (\textbf{o}): Ähnliche Kandidaten können gefunden und sortiert werden. Die Qualität der Makro-Rangliste wird jedoch nicht unmittelbar optimiert.
 \end{itemize} 
 
 \section{Embedding-Modell mit Triplet Loss} 
 \label{sec:eignung_triplet_loss} 
 
-Das Grundprinzip dieses Modellansatzes wurde bereits in den Abschnitten \ref{sec:embedding_modelle} und \ref{sec:triplet_loss} erläutert. 
-Für die vorliegende Arbeit könnte ein Artikel als Anker, das ihm zugeordnete Makro als positives Beispiel und ein anderes Makro als negatives Beispiel verwendet werden. 
-Die in Abschnitt \ref{sec:artikel_macro_zuordnungen} beschriebenen Artikel-Makro-Zuordnungen könnten damit zur Bildung positiver Trainingsbeispiele genutzt werden. 
-Das Training würde einen gemeinsamen Embedding-Raum erzeugen, in dem Artikel möglichst nahe bei ihren zugeordneten Makros und weiter von nicht zugeordneten Makros liegen. 
+Der in Abschnitt \ref{sec:triplet_loss} beschriebene Triplet Loss kann verwendet werden, um die Ähnlichkeit zwischen Artikeln und Makros während des Trainings zu lernen.
+Für die vorliegende Arbeit könnte ein Artikel als Anker, das ihm zugeordnete Makro als positives Beispiel und ein nicht zugeordnetes Makro als negatives Beispiel verwendet werden.
+Hierfür müssten die technischen Artikel- und Makroeigenschaften durch das Training des Embedding-Modells in einem gemeinsamen Embedding-Raum dargestellt werden.
 Nach dem Training könnten die Makros anhand ihrer Ähnlichkeit zu einer Anfrage sortiert werden. 
 Die Qualität des Trainings hängt unter anderem von der Auswahl negativer Beispiele ab. Sind negative Beispiele bereits deutlich vom Anker entfernt, erzeugen sie nur einen geringen Trainingsimpuls. 
 Die Auswahl geeigneter beziehungsweise schwieriger negativer Beispiele ist daher ein wesentlicher Bestandteil triplet-basierter Trainingsverfahren \parencite{schroff2015facenet}. 
-Die Erzeugung einer Makro-Rangliste wrid auch bei diesem Verfahren nicht berücksichtigt. Die Makro-Rangliste entsteht erst nachträglich durch Sortierung der Ähnlichkeiten. 
+Die Makro-Rangliste entsteht anschließend durch die Sortierung der berechneten Ähnlichkeitswerte. Eine gezielte Optimierung der Ranglistenqualität erfolgt dabei nicht.
 
 Im Hinblick auf die Bewertungskriterien ergibt sich folgende Einschätzung: 
 
@@ -128,27 +130,25 @@ Im Hinblick auf die Bewertungskriterien ergibt sich folgende Einschätzung:
     \item \textbf{Trainingsaufwand:} mittel geeignet (\textbf{o}): Es ist neben dem Training des Embedding-Modells eine Strategie zur Auswahl von Triplets erforderlich. 
     \item \textbf{Interpretierbarkeit:} mittel geeignet (\textbf{o}): Es können Embedding-Abstände und Ähnlichkeitswerte ausgewertet werden, die nummerischen Werte eines Embeddings können jedoch nicht direkt interperiert werden.  
     \item \textbf{Skalierbarkeit:} gut geeignet (\textbf{+}): Die Embeddings der Artikel können vorab berechnet und bei neuen Anfragen miteinander verglichen werden.
-    \item \textbf{Eignung für das Empfehlungssystem} mittel geeignet (\textbf{0}): Es können ähnliche Kandidaten gefunden werden. Die Sortierung der Makro-Rangliste muss jedoch im Nachgang erfolgen. 
+    \item \textbf{Eignung für das Empfehlungssystem:} mittel geeignet (\textbf{o}): Ähnliche Makros können anhand der Embeddings gefunden und sortiert werden. Die Ranglistenqualität wird jedoch nicht unmittelbar optimiert.
 \end{itemize} 
 
 \section{Learning-to-Rank mit LambdaMART} 
 \label{sec:eignung_learning_to_rank} 
 
-Die Grundlagen hierfür wurden im Kapitel \ref{sec:learning_to_rank} näher behandelt.
-Dies entspricht dem in Abschnitt \ref{sec:vision} definierten Ziel, Makros in einer Makro-Rangliste zu ordnen. 
-Als konkrete Umsetzung des Learning-to-Rank-Ansatzes wird LambdaMART verwendet.
-Dabei gewichten die Lambda-Gradienten die Unterschiede zwischen den Makros innerhalb der Makro-Rangliste.
-Diese Gewichtung berücksichtigt, wie stark ein Fehler in der Makro-Rangliste die Gesamtqualität dieser Liste beeinflusst.
-Um die Makro-Rangliste im Gesamten zu optimieren, wird die integrierte Gradient-Boosting-Komponente verwendet. Die Gradient-Boosting-Komponente ermöglicht es, 
-verschiedene Ausprägungen von Makro-Ranglisten zu kombinieren um dadurch die Qualität der gesamten Makro-Rangliste zu verbessern (vergleiche Kapitel \ref{sec:learning_to_rank}).
+Das in Abschnitt \ref{sec:learning_to_rank} beschriebene Learning-to-Rank-Verfahren ist auf die Bewertung und Sortierung mehrerer Kandidaten innerhalb einer Rangliste ausgerichtet.
+Dies entspricht dem in Abschnitt \ref{sec:vision} definierten Ziel einer Makro-Rangliste.
+
+Als konkrete Umsetzung wird das in Abschnitt \ref{sec:lambdamart} beschriebene LambdaMART-Verfahren betrachtet. Dabei werden die technischen Unterschiede zwischen Artikeln und Makros verwendet, um deren geschätzte Eignung zu bewerten. 
+Durch die Kombination von LambdaRank und Gradient-Boosting wird die Reihenfolge der Makros innerhalb einer Rangliste gezielt optimiert.
 
 Im Hinblick auf die Bewertungskriterien ergibt sich folgende Einschätzung: 
 
 \begin{itemize} 
-    \item \textbf{Datenbedarf:} gut geeignet (\textbf{+}): Learning-to-Rank-Modelle sind unabhänging vom Datenbedarf, da aufgrund der unabhängigen tiefe der Baumstrukturen unterschiedliche Komplexitäten an Trainingsdaten verarbeitet werden können.
+    \item \textbf{Datenbedarf:} gut geeignet (\textbf{+}): Die vorhandenen Artikel-Makro-Zuordnungen können zur Bewertung der Makrokandidaten verwendet werden. Die Komplexität des Modells kann dabei an die begrenzte Trainingsmenge angepasst werden.
     \item \textbf{Trainingsaufwand:} gut geeignet (\textbf{+}): LambdaMART basiert auf schnell trainierbaren Gradient-Boosting-Entscheidungsbäumen \parencite{burges2010lambdamart,ke2017lightgbm}. 
-    \item \textbf{Interpretierbarkeit:} gut geeignet (\textbf{+}): Der Einfluss von Entscheidungen bei Entscheidungsbäumen kann entlang der Verästelungen nachvollzogen werden. 
-    \item \textbf{Skalierbarkeit:} mittel geeignet (\textbf{o}): Das Verfahren muss für neue Trainingsdaten erneut durchlaufen werden. 
+    \item \textbf{Interpretierbarkeit:} gut geeignet (\textbf{+}): Die beim Training entstandenen Entscheidungsbäume können untersucht und hinsichtlich ihres Einflusses auf die Modellbewertung ausgewertet werden.
+    \item \textbf{Skalierbarkeit:} mittel geeignet (\textbf{o}): Neue Trainingsdaten können eine erneute Anpassung des Modells erforderlich machen.
     \item \textbf{Eignung für das Empfehlungssystem} sehr gut geeignet (\textbf{++}): Das Verfahren optimiert unmittelbar die Reihenfolge der Makro-Rangliste. 
 \end{itemize}
 
@@ -156,8 +156,8 @@ Im Hinblick auf die Bewertungskriterien ergibt sich folgende Einschätzung:
 \section{Modellauswahl} 
 \label{sec:modellauswahl} 
 
-Die Ergebnisse der Eignungsanalyse sind in Tabelle 
-\ref{tab:modellvergleich} zusammengefasst. Die Bewertungen beruhen auf den in Abschnitt \ref{sec:eignungsanalyse_modellansaetze} definierten Kriterien und den Eigenschaften der in Artefakt A1 verfügbaren Datenbasis. 
+Die Ergebnisse der Eignungsanalyse sind in Tabelle  \ref{tab:modellvergleich} zusammengefasst. 
+Die Bewertungen beruhen auf den in Abschnitt \ref{sec:eignungsanalyse_modellansaetze} definierten Kriterien und den Eigenschaften der in Artefakt A1 verfügbaren Datenbasis. 
 
 \begin{table}[H] 
     \centering 
@@ -166,19 +166,19 @@ Die Ergebnisse der Eignungsanalyse sind in Tabelle
     \renewcommand{\arraystretch}{1.25} \setlength{\tabcolsep}{4pt} 
     \begin{tabular}{ p{3.7cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.0cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.6cm} } 
         \hline \textbf{Modellansatz} & \textbf{Datenbedarf} & \textbf{Trainings\-aufwand} & \textbf{Interpretier\-barkeit} & \textbf{Skalier\-barkeit} & \textbf{Eignung für das Empfehlungssystem} \\ 
-        \hline Large Language Models & - & + & - & + & -- \\ Sentence Transformer & + & o & o & + & o \\ Embedding-Modell mit Triplet Loss & ++ & o & o & + & o \\ Learning-to-Rank & + & + & + & o & ++ \\ 
+        \hline Large Language Models & - & + & - & + & - \\ Sentence Transformer & + & o & o & + & o \\ Embedding-Modell mit Triplet Loss & ++ & o & o & + & o \\ Learning-to-Rank & + & + & + & o & ++ \\ 
         \hline \end{tabular} \vspace{0.3cm} \begin{minipage}{0.94\textwidth} \footnotesize 
             \textbf{Legende:} -- = ungeeignet, - = gering geeignet, o = mittel geeignet, + = gut geeignet, ++ = sehr gut geeignet. 
          \end{minipage} 
         \end{table} 
         
-Die Tabelle \ref{tab:modellvergleich} zeigt, dass Learning-to-Rank im Vergleich in den Bewertungskriterien am besten abschneidet und insbesondere in der Eignung für das Empfehlungssystem am besten bewertet wird. 
-Daher wird Learning-to-Rank als Modell für das Empfehlunssystem ausgewählt.
+Die Ergebnisse aus Tabelle \ref{tab:modellvergleich} zeigen, dass Learning-to-Rank insbesondere hinsichtlich des Trainingsaufwands, der Interpretierbarkeit und der Eignung für das Empfehlungssystem eine geeignete Wahl darstellt.
+Da das Verfahren unmittelbar auf die Optimierung einer Rangliste ausgerichtet ist, wird LambdaMART als Modellverfahren für das Empfehlungssystem ausgewählt.
 
 \section{Kapitelergebnis} 
 
-Ziel dieses Kapitels war die Beantwortung der Forschungsfrage RQ2: Welcher Modellansatz eignet sich für ein Empfehlungssystem zur automatisierten Empfehlung von Makros? 
-Hierzu wurden Large Language Models, Sentence Transformer, Embedding-Modelle mit Triplet Loss und Learning-to-Rank-Verfahren untersucht. 
+Ziel dieses Kapitels war die Auswahl eines geeigneten Modellansatzes für das Empfehlungssystem. Hierzu wurden verschiedene Modellansätze anhand der festgelegten Bewertungskriterien untersucht.
+Auf Grundlage der Eignungsanalyse wurde Learning-to-Rank mit LambdaMART als geeignetes Modellverfahren ausgewählt.
 
 
 Aus diesem Kapitel ergibt sich folgendes Artefakt A2, das als Ergebnis an die nächsten Kapitel übergeben wird:
@@ -188,360 +188,6 @@ Aus diesem Kapitel ergibt sich folgendes Artefakt A2, das als Ergebnis an die n�
 \end{quote} 
 \begin{itemize} 
     \item Modellklasse: Learning-to-Rank, 
-    \item Lernprinzip: Pairwise Ranking,
-    \item ausgewähltes Modellverfahren: LambdaMART,  
+    \item ausgewähltes Verfahren: LambdaMART 
 \end{itemize} 
 
-% \section{Large Language Models} 
-
-% Large Language Models besitzen die Fähigkeit, komplexe semantische Zusammenhänge zwischen Informationen zu erfassen und können durch Fine-Tuning an spezifische Aufgaben angepasst werden (siehe Kapitel \ref{sec:modellansätze}). 
-% Für die vorliegende Aufgabenstellung ergeben sich jedoch mehrere Herausforderungen. Large Language Models wurden primär für generative Aufgaben entwickelt. Das Ziel eines Large Language Models besteht in der Erzeugung von Texten, 
-% während die vorliegende Arbeit die Auswahl und Priorisierung bestehender Makros verfolgt. Hinzu kommt, dass moderne Large Language Models auf mehreren Millionen bis Milliarden Trainingsbeispielen vortrainiert werden. 
-% Die in Artefakt A1 vorhandenen 1.559 Artikel stellen im Vergleich dazu eine sehr kleine Datenbasis dar. Zwar könnte ein vortrainiertes Modell mittels Fine-Tuning angepasst werden, 
-% dennoch besteht die Gefahr, dass die kleine Datenbasis nicht ausreicht, um das vorhandene Modellwissen zuverlässig auf den Anwendungsfall dieser Arbeit zu übertragen. 
-% Darüber hinaus entstehen durch die Verwendung großer Sprachmodelle erhöhte Anforderungen an Hardwareressourcen, Speicherbedarf und spätere Betriebsumgebungen. 
-% Für die Empfehlung strukturierter technischer Daten erscheint dieser Aufwand im Verhältnis zum erwarteten Nutzen als hoch. 
-
-% Im Hinblick auf die definierten Bewertungskriterien ergibt sich folgende Einschätzung: 
-
-% \begin{itemize} 
-%     \item \textbf{Datenbedarf:} hoch, da für eine zuverlässige Anpassung große Mengen domänenspezifischer Trainingsdaten erforderlich sind. 
-%     \item \textbf{Trainingsaufwand:} hoch aufgrund erheblicher Rechen- und Speicheranforderungen. 
-%     \item \textbf{Interpretierbarkeit:} eher gering, da die Entscheidungsfindung innerhalb der Modellparameter nur eingeschränkt nachvollziehbar ist. 
-%     \item \textbf{Skalierbarkeit:} mittel, da neue Makros zwar ergänzt werden können, die Inferenzkosten jedoch vergleichsweise hoch ausfallen. 
-%     \item \textbf{Eignung für Makroempfehlungen:} mittel, da die eigentliche Sortierung einer Makro-Liste nicht dem ursprünglichen Anwendungsfall von Large Language Models entspricht. 
-% \end{itemize} 
-
-% Large Language Models besitzen daher grundsätzlich das Potenzial zur Verarbeitung technischer Informationen, erscheinen jedoch für die vorliegende Aufgabenstellung überdimensioniert.
-
-% \section{Sentence Transformer} 
-
-% Sentence Transformer wurden für die Berechnung semantischer Ähnlichkeiten entwickelt. Sie überführen Texte in Embeddings, die anschließend mittels Cosine Similarity miteinander verglichen werden können (siehe Kapitel \ref{sec:modellansätze} und \ref{sec:cosine_similarity}). 
-% Für die vorliegende Aufgabenstellung ergibt sich jedoch eine wesentliche Einschränkung. Sentence Transformer optimieren primär die semantische Ähnlichkeit zwischen Texten. 
-% Das eigentliche Ziel der Arbeit besteht jedoch nicht darin, die ähnlichsten Dokumente zu identifizieren, sondern die geeignetsten Makros innerhalb einer Liste zu priorisieren. 
-% Zusätzlich liegen die verfügbaren Daten in strukturierter XML-Form als \textit{technische Artikeleigenschaften} vor. Diese Informationen können zwar in Textform dargestellt werden, werden dadurch aber künstlich mit Sprache angereichert, 
-% wodurch die bereits vorhandene Datenstruktur nicht mehr direkt genutzt wird. Es entsteht somit ein zusätzlicher Verarbeitungsschritt, der keinen direkten Mehrwert für die eigentliche Aufgabe der Erstellung einer Makro-Liste bietet. 
-
-% Im Hinblick auf die definierten Bewertungskriterien ergibt sich folgende Einschätzung: 
-
-% \begin{itemize} 
-%     \item \textbf{Datenbedarf:} mittel, da vortrainierte Modelle genutzt werden können und nur begrenzte zusätzliche Trainingsdaten benötigt werden. 
-%     \item \textbf{Trainingsaufwand:} mittel, da Fine-Tuning und Embedding-Erzeugung ressourcenschonender als bei Large Language Models erfolgen. 
-%     \item \textbf{Interpretierbarkeit:} mittel, da Ähnlichkeiten zwischen Embeddings nachvollzogen werden können, die interne Repräsentation jedoch schwer interpretierbar bleibt. 
-%     \item \textbf{Skalierbarkeit:} hoch, da neue Artikel und Makros als Embeddings verarbeitet werden können. 
-%     \item \textbf{Eignung für Makroempfehlungen:} gut, da ähnliche technische Informationen identifiziert werden können, die eigentliche Sortierung der Makros in einer Liste jedoch nicht direkt erfolgt. 
-% \end{itemize} 
-
-% Sentence Transformer stellen deshalb eine leistungsfähige Lösung für semantische Ähnlichkeitssuchen dar, optimieren die eigentliche Aufgabe jedoch nur indirekt.
-
-
-% \section{Embedding-Modell mit Triplet Loss} 
-
-% Embedding-Modelle mit Triplet Loss verfolgen das Ziel, ähnliche Objekte innerhalb eines Embedding-Raums zusammenzuführen und unähnliche Objekte voneinander zu separieren (siehe Kapitel \ref{sec:modellansätze}). 
-% Für die vorliegende Arbeit könnten die vorhandenen Artikel-Makro-Zuordnungen genutzt werden, um positive und negative Trainingsbeispiele zu erzeugen. 
-% Das Modell würde lernen, Artikel näher an ihre zugeordneten Makros zu positionieren als an nicht passende Makros. 
-% Dadurch könnte ein gemeinsamer Embedding-Raum für Artikel und Makros aufgebaut werden. 
-% Die spätere Empfehlung würde über Distanzberechnungen mittels Cosine Similarity innerhalb dieses Embedding-Raums erfolgen (siehe Kapitel \ref{sec:cosine_similarity}). 
-% Die zentrale Schwäche dieses Ansatzes besteht jedoch darin, dass wiederum die Ähnlichkeit und nicht die Sortierung der Makro-Liste optimiert wird. 
-% Das Modell lernt zwar, passende Makros näher an einen Artikel heranzuführen, optimiert jedoch nicht deren Position innerhalb einer Empfehlungsliste. 
-
-% Im Hinblick auf die definierten Bewertungskriterien ergibt sich folgende Einschätzung: 
-
-% \begin{itemize} 
-%     \item \textbf{Datenbedarf:} mittel, da aus den vorhandenen Artikel-Makro-Zuordnungen Trainings-Triplets erzeugt werden können. 
-%     \item \textbf{Trainingsaufwand:} mittel, da das Training eines Embedding-Modells deutlich weniger Ressourcen erfordert als die Anpassung eines Large Language Models. 
-%     \item \textbf{Interpretierbarkeit:} mittel, da Abstände im Embedding-Raum analysierbar sind, die Bedeutung einzelner Dimensionen jedoch nicht direkt interpretierbar ist. 
-%     \item \textbf{Skalierbarkeit:} hoch, da neue Makros lediglich als zusätzliche Embeddings eingebracht werden müssen. 
-%     \item \textbf{Eignung für Makroempfehlungen:} gut, da passende Makros zuverlässig gefunden werden können, die Reihenfolge innerhalb der Makro Liste jedoch nicht direkt optimiert wird. 
-% \end{itemize} 
-
-% Der Ansatz ist daher insbesondere dafür interessant, viele mögliche Makros für einen Artikel zu finden, adressiert die eigentliche Optimierungsaufgabe eines Empfehlungssystems jedoch nur indirekt.
-
-% \section{Learning-to-Rank} 
-
-% Learning-to-Rank-Verfahren unterscheiden sich grundlegend von den zuvor betrachteten Ansätzen. Während Large Language Models, Sentence Transformer und Embedding-Modelle primär Textrepräsentationen oder Ähnlichkeiten lernen, 
-% optimieren Learning-to-Rank-Verfahren direkt die Qualität einer Rangliste (siehe Kapitel \ref{sec:modellansätze}). Diese Eigenschaft entspricht dem Ziel des vorliegenden Empfehlungssystems. 
-% Es sollen die relevantesten Makros möglichst weit oben innerhalb der Rangliste erscheinen. Ein weiterer Vorteil ergibt sich aus der verfügbaren Datenbasis. 
-% Die vorhandenen Artikel-Makro-Zuordnungen bilden bereits durch die Zuordnung selbst Relevanzinformationen ab. Aus jeder Zuordnung kann abgeleitet werden, welches Makro für einen Artikel relevant ist und welches nicht. 
-% Daraus lassen sich direkt Trainingsbeispiele für ein Learning-to-Rank-Verfahren erzeugen. 
-
-% Im Hinblick auf die definierten Bewertungskriterien ergibt sich folgende Einschätzung: 
-
-% \begin{itemize} 
-%     \item \textbf{Datenbedarf:} gering bis mittel, da bereits vorhandene Artikel-Makro-Zuordnungen als Information für die Relevanz genutzt werden können. 
-%     \item \textbf{Trainingsaufwand:} gering bis mittel, da Learning-to-Rank-Modelle typischerweise deutlich weniger Rechenleistung benötigen als große Sprachmodelle. 
-%     \item \textbf{Interpretierbarkeit:} hoch, da die Relevanzbewertung einzelner Merkmale nachvollzogen werden kann. 
-%     \item \textbf{Skalierbarkeit:} hoch, da auch große Mengen von Makros effizient bewertet und gerankt werden können. 
-%     \item \textbf{Eignung für Makroempfehlungen:} sehr gut, da die Optimierung einer Rangliste unmittelbar der Zielsetzung des Empfehlungssystems entspricht. 
-% \end{itemize} 
-
-% Dieser Ansatz stellt die vielversprechendste Methode dar, um eine nach Rang sortierte Makro-Liste zu erzeugen und somit den Anforderungen des Empfehlungssystems gerecht zu werden.
-
-% \section{Modellauswahl} 
-
-% Für die Auswahl des geeigneten Modellansatzes wurden die Ergebnisse der Eignungsanalyse in Tabelle \ref{tab:modellvergleich} dargestellt.
-% Die Analyse der betrachteten Modellansätze zeigt deutliche Unterschiede hinsichtlich ihrer Eignung für die vorliegende Aufgabenstellung. 
-% Large Language Models ermöglichen zwar die Verarbeitung komplexer technischer Informationen, erfordern jedoch vergleichsweise hohe Rechenressourcen und optimieren primär generative Aufgaben. 
-% Sentence Transformer und Embedding-Modelle mit Triplet Loss ermöglichen es, semantische und technische Ähnlichkeiten zwischen Artikeln und Makros zu erfassen. 
-% Beide Ansätze fokussieren sich jedoch auf die Abbildung ähnlicher Objekte innerhalb eines Embedding-Raums und optimieren die Qualität einer Makro-List nur indirekt. 
-% Learning-to-Rank verfolgt dagegen die Zielsetzung des Empfehlungssystems. 
-% Das Verfahren lernt nicht die Erzeugung von Texten oder die Berechnung von Ähnlichkeiten, sondern die optimale Reihenfolge relevanter Makros innerhalb einer Rangliste.
-
-% \begin{table}[H] 
-%     \centering 
-%     \caption{Bewertung der betrachteten Modellansätze} 
-%     \label{tab:modellvergleich} 
-%     \begin{tabular}{p{4.0cm}ccccc} 
-%         \hline 
-%         \textbf{Modellansatz} & 
-%         \textbf{Datenbedarf} & 
-%         \makecell{\textbf{Trainings-}\\\textbf{aufwand}} & 
-%         \makecell{\textbf{Interpretier-}\\\textbf{barkeit}} & 
-%         \makecell{\textbf{Skalier-}\\\textbf{barkeit}} & 
-%         \makecell{\textbf{Eignung für}\\\textbf{Makroempfehlungen}} \\
-%         \hline 
-%         Large Language Models & - - & - - & - & o & o \\ 
-%         Sentence Transformer & o & o & o & + & + \\ 
-%         Embedding-Modell mit Triplet Loss & o & o & o & + & + \\ 
-%         Learning-to-Rank & + & + & + & + & ++ \\ 
-%         \hline \end{tabular} 
-%         \vspace{0.2cm} 
-%         \begin{tabular}{ll} 
-%             \textbf{Legende:} & - - = ungeeignet \\ & - = gering geeignet \\ & o = mittel geeignet \\ & + = gut geeignet \\ & ++ = sehr gut geeignet \\ 
-%         \end{tabular} 
-%     \end{table}
-
-% Innerhalb der Learning-to-Rank-Verfahren wird hierfür LambdaRank als Modellansatz ausgewählt. 
-% Der Algorithmus berücksichtigt während des Trainings nicht nur die Relevanz einzelner Makros, sondern gewichtet Fehler zusätzlich nach ihrem Einfluss auf die Qualität der gesamten Rangliste. 
-% Fehlplatzierungen auf den oberen Rangpositionen erhalten dadurch eine höhere Bedeutung als Fehlplatzierungen auf hinteren Positionen. 
-% Dieses Verhalten entspricht der Anforderung aus der Vision eine in absteigender Reihenfolge sortierte Makro-Liste zu erzeugen.
-% Für einen Konstrukteur sind insbesondere die ersten vorgeschlagenen Makros relevant, da diese den Großteil der Such- und Auswahlentscheidung bestimmen. Ein Algorithmus, der gezielt die Qualität der oberen Rangpositionen optimiert, 
-% besitzt daher einen direkten praktischen Nutzen. LambdaRank wird daher als Modellansatz für die weitere Entwicklung des Empfehlungssystems ausgewählt. 
-
-% \section{Kapitelergebnis} 
-
-% Ziel dieses Kapitels war die Beantwortung der Forschungsfrage RQ2 hinsichtlich eines geeigneten Modellansatzes für die automatisierte Makroempfehlung. Hierzu wurden Large Language Models, Sentence Transformer, 
-% Embedding-Modelle mit Triplet Loss sowie Learning-to-Rank-Verfahren analysiert und hinsichtlich ihrer Eignung für die vorliegende Aufgabenstellung untersucht. Die Analyse zeigte, 
-% dass die betrachteten Sprach- und Embedding-Modelle primär die Ähnlichkeit technischer Informationen modellieren, die Qualität einer Makro-Rangliste jedoch nur indirekt optimieren. 
-% Learning-to-Rank-Verfahren verfolgen dagegen unmittelbar das Ziel der Ranglistenoptimierung und stimmen damit direkt mit den Anforderungen des Empfehlungssystems überein. Innerhalb dieser Verfahrensklasse wurde LambdaRank ausgewählt, 
-% da der Algorithmus die Bedeutung oberer Rangpositionen berücksichtigt und somit die spätere Empfehlungsqualität gezielt verbessert. 
-
-% Daraus ergibt sich folgendes Artefakt als Übergabe an die nächsten Kapitel: 
-
-% \begin{quote} 
-%     \textbf{Artefakt A2: Ausgewählter Modellansatz} 
-% \end{quote} \begin{itemize} 
-%     \item Modellklasse: Learning-to-Rank 
-%     \item Lernverfahren: Pairwise Ranking 
-%     \item Ausgewählter Algorithmus: LambdaRank 
-%     \item Eingabedaten: 
-%     \begin{itemize} 
-%         \item Artikelvektoren 
-%         \item Makrovektoren 
-%         \item Lexikalvektoren 
-%     \end{itemize} 
-%     \item Ausgabedaten: 
-%     \begin{itemize} 
-%         \item Rangliste relevanter Makros für einen gegebenen Artikel 
-%     \end{itemize} 
-% \end{itemize} 
-
-
-
-
-
-
-% Nach der Datenaufbereitung sowie der Qualitätsprüfung der Daten erfolgt die Aufteilung in Trainings-, Validierungs- und Testdaten \parencite{srcStep911,srcStep913,srcIdealDataset,srcStep921}.
-% Ziel ist es, eine klare Trennung zwischen Modelltraining, Hyperparameteroptimierung und Modellbewertung zu schaffen. 
-% Um reproduzierbare Ergebnisse mit einem erstellten Datensplit zu gewährleisten, wird ein fester Zufallsseed verwendet  \parencite{srcStep921}.
-
-% \begin{align}
-%     \text{RANDOM\_SEED} = 42
-% \end{align}
-
-% Dabei wird keine reine Zufallsaufteilung vorgenommen, sondern fachliche Zusammenhänge der Daten berücksichtigt, um eine konsistente Verteilung über die Anfragegruppen sicherzustellen. 
-% Darüber hinaus wird sichergestellt, dass jedes Ziel-Makro, welches im Validierungs- oder Testsplit vorkommt, mindestens einmal als Beispiel im Trainingssplit repräsentiert wird.
-% Ziel-Makros, die im Gesamtdatensatz nur einmal auftreten, werden vollständig dem Trainingssplit zugeordnet.
-% Dies verhindert, dass eng verwandte Beispiele in unterschiedlichen Datensplits landen und somit die Glaubwürdigkeit der Modellbewertung negativ beeinflussen. 
-
-% Abbildung \ref{fig:datensplit_schema} fasst diese Aufteilung schematisch zusammen.
-
-% \begin{figure}[H]
-%     \centering
-%     \begin{tikzpicture}[
-%         font=\small,
-%         bar/.style={draw=blue!60!black, thick, rounded corners=4pt, align=center, minimum height=2.2cm, inner sep=5pt},
-%         seed/.style={draw=gray!50!black, rounded corners=4pt, fill=gray!8, align=center, minimum height=1.1cm, inner sep=5pt}
-%     ]
-%         \node[bar, fill=blue!15, text width=5.6cm] (train) at (0,0) {\textbf{Trainings-Split (60\,\%)}\\[1pt]\footnotesize Modelltraining \& Feature-Extraktion};
-%         \node[bar, fill=orange!20, text width=3.6cm, right=3pt of train] (val) {\textbf{Validierungs-Split (20\,\%)}\\[1pt]\footnotesize Hyperparameter-\\optimierung};
-%         \node[bar, fill=green!18, text width=3.2cm, right=3pt of val] (test) {\textbf{Test-Split (20\,\%)}\\[1pt]\footnotesize Evaluation};
-
-%         \node[seed, below=0.3cm of train.south west, anchor=north west, text width=13.3cm] (seedbox) {\footnotesize \textbf{Reproduzierbarkeit:} \texttt{RANDOM\_SEED = 42} $\mid$ Fingerprint-gruppierter Split (Leakage-Schutz)};
-%     \end{tikzpicture}
-%     \caption{Schematische Aufteilung der Trainings-, Validierungs- und Testdatenbasis.}
-%     \label{fig:datensplit_schema}
-% \end{figure}
-
-% Für den in dieser Arbeit verwendeten Referenzlauf ergibt sich folgende Aufteilung: 
-
-% \begin{itemize} 
-% \item Training: 984 Artikel 
-% \item Validation: 322 Artikel 
-% \item Test: 253 Artikel 
-% \end{itemize}
-
-
-% \section{Generierung von Makrokandidatenprofilen}
-
-% Im nächsten Schritt wird für jedes bekannte EPLAN-Fenstermakro \parencite{EPLAN-Makros} ein Makrokandidatenprofil erstellt. Ein Makrokandidat ist ein mögliches Ziel-Makro, welches durch das Rankingmodell als Eignung für einen EPLAN-Artikel \parencite{EPLANArtikelverwaltung} bewertet wird. Dabei wird nicht die EMA-Datei selbst an das Modell übergeben, sondern das für dieses Ziel-Makro erzeugte Kandidatenprofil. Ein Kandidatenprofil ist eine aggregierte Repräsentation eines Makrokandidaten aus technischen Merkmalen. Dafür werden die Struktur-, Artikel- und Textmerkmale aller zugeordneten Trainingsartikel zusammengeführt und um Häufigkeiten, Wertebereiche, Support und Fingerprint-Anzahl ergänzt. Für Merkmals-Kategorien werden die häufigsten Ausprägungen gespeichert. Für numerische Merkmale werden statistische Werte wie Mittelwert, Median, Minimum, Maximum und Häufigkeiten berechnet. 
-% Die Berechnung dieser Kandidatenprofile erfolgt innerhalb der Trainingspipeline \parencite{srcStep931}.
-
-% Im aktuellen Datensatz entstehen dadurch 375 Makrokandidatenprofile. Die Erstellung der Profile erfolgt ausschließlich auf der Grundlage des Trainingssplits. 
-% Informationen aus den Validierungs- oder Testdaten werden nicht zur Profilerstellung verwendet. Für jedes Profil werden unter anderem das Ziel-Makro, die Makrofamilie, Supportinformationen, technische Vektorrepräsentationen, lexikalische Merkmale, Strukturmerkmale sowie statistische Eigenschaften gespeichert. 
-% Die Profilbreite ist abhängig von der untersuchten Konfiguration. Für den später als Referenz verwendeten A08-Modellstand beträgt die Profilbreite 16 Artikel pro Kandidatenprofil.
-
-% \section{Transformation in ein Rankingproblem}
-
-% Im Folgenden wird der Begriff Eingangsartikel bevorzugt verwendet. Er bezeichnet den EPLAN-Artikel, für den passende EPLAN-Makros gerankt werden sollen. Die Begriffe Anfrage und Query werden synonym verwendet.
-
-% Die Zuordnung der EPLAN-Fenstermakros \parencite{EPLAN-Makros} wird als Ranking-Aufgabe betrachtet. Für jede Anfrage werden alle EPLAN-Fenstermakro-Kandidaten \parencite{EPLAN-Makros} betrachtet, deren Profile ausschließlich aus dem Trainingssplit abgeleitet wurden. 
-% Eine vorgeschaltete Reduktion auf eine Top-$N$-Kandidatenmenge findet im aktuellen System nicht statt, sodass alle Trainingsartikel für die Paar-Bildung verwendet werden.
-
-% \begin{align}
-%     C_q = \{c_1,c_2,\dots,c_n\}
-% \end{align}
-
-% Dabei bezeichnet $q$ die Anfrage bzw. den Eingangsartikel, $C_q$ die Menge aller Makrokandidaten und $c_i$ einen einzelnen Makrokandidaten. Für jede Anfrage wird anschließend jeweils ein Paar $(q,c_i)$ gebildet. Dadurch entsteht eine Rankingstruktur, in der die Makrokandidaten gegeneinander bewertet werden.
-
-% \section{Berechnung der Pairwise-Merkmale}
-
-% Ein Feature ist ein für das Modell auswertbares Merkmal, beispielsweise die Übereinstimmung einer Anschlussart oder die Differenz zweier Anschlusszahlen. Ein Feature-Vektor ordnet jedem Feature einen numerischen Wert zu und dient damit als Eingabe für das Rankingmodell.
-% Für jedes Paar von Anfrage und EPLAN-Fenstermakrokandidat \parencite{EPLAN-Makros} wird ein Feature-Vektor erzeugt. Die dabei berechneten Pairwise-Merkmale entstehen aus dem Vergleich eines Eingangsartikels mit dem Kandidatenprofil. Beispiele hierfür sind exakte Übereinstimmungen, Jaccard-Ähnlichkeiten, Zahlenabweichungen und übereinstimmende Struktur-Hashes. Das Modell bewertet Artikel und Makros nicht isoliert, sondern anhand von Artikel-Kandidaten-Paaren.
-% Die Merkmale der Anfrage-Kandidat-Paare lassen sich in mehrere Gruppen unterteilen: mengenbasierte Ähnlichkeitsmerkmale, numerische Vergleichsmerkmale, Function-Template- und Strukturmerkmale, Hash- und Identitätsmerkmale, lexikalische Merkmale, Support- und Profilmerkmale, Varianten- und Baugruppenmerkmale sowie technische Artikelmerkmale. Die verwendeten Struktur-, Sequenz- und Rollenhashes sind Fingerprints von außgewählten Function-Template-Strukturen. Der Sequenz-Hash berücksichtigt die geordnete Folge aus Kategorie, Gruppe und ID. Detailliertere Hashes beziehen zusätzlich Anschlussbezeichnungen, Nummern oder Indizes mit ein. Der Rollenhash bildet die Reihenfolge funktionaler Anschlussrollen ab. Aus technischer Sicht handelt es sich um auf zwölf Zeichen verkürzte MD5-Werte.
-
-% Zur Bewertung von Merkmalsüberschneidungen wird unter anderem die Jaccard-Ähnlichkeit verwendet:
-
-% \begin{align}
-%     J(A,B) = \frac{|A \cap B|} {|A \cup B|}
-% \end{align}
-
-% Dabei bezeichnet $A$ die Merkmalsmenge der Anfrage und $B$ die Merkmalsmenge des Makrokandidaten. Der Wertebereich liegt zwischen 0 und 1.
-
-% Um numerische Eigenschaften zu bewerten, werden Differenzmerkmale berechnet. Die absolute Differenz ist definiert als:
-
-% \begin{align}
-%     d(x,y) = |x-y|
-% \end{align}
-
-% Die relative Differenz wird berechnet durch:
-
-% \begin{align}
-%     d_{rel}(x,y) = \frac{|x-y|} {\max(|x|,|y|,\varepsilon)}
-% \end{align}
-
-% Dabei bezeichnet $x$ den Eigenschaftswert der Anfrage, $y$ den Eigenschaftswert des Kandidaten und $\varepsilon$ eine kleine Konstante zur Vermeidung von Division durch Null. Durch diese Metriken können technische Kennwerte aus unterschiedlichen Größenordnungen verglichen werden.
-
-% Die weiteren Pairwise-Merkmale sind in Tabelle \ref{tab:pairwise_merkmale} zusammengefasst. 
-% Die Berechnung der Pairwise-Merkmale erfolgt innerhalb der entwickelten Trainingspipeline \parencite{srcStep931}.
-
-% \begin{table}[H] 
-%     \centering 
-%     \caption{Gruppen der Pairwise-Merkmale} 
-%     \label{tab:pairwise_merkmale} 
-%     \begin{tabularx}{\textwidth}{p{4cm}X} 
-%         \toprule 
-%         \textbf{Merkmalsgruppe} & \textbf{Funktion} \\ 
-%         \midrule 
-%         Mengen- und Ähnlichkeitsmerkmale & Jaccard-Ähnlichkeiten, Overlap-Raten und Mengenüberdeckungen technischer Merkmale \\ 
-%         Numerische Vergleichsmerkmale & Absolute und relative Differenzen technischer Kennwerte sowie Verhältnismerkmale \\ 
-%         Function-Template- und Strukturmerkmale & Function-Templates, I/O-Schemata, Terminalfunktionen, Sequenzen und technische Strukturmerkmale. Ein I/O-Schema fasst die Ein- und Ausgänge eines EPLAN-Artikels oder EPLAN-Makros zusammen; I/O steht für \textit{Input/Output}. Zum Beispiel beschreibt ein Schema wie \texttt{DI\_8\_DO\_4\_AI\_2} acht digitale Eingänge, vier digitale Ausgänge und zwei analoge Eingänge. \\
-%         Hash- und Identitätsmerkmale & Struktur-, Sequenz- und Rollenhashes zur Identifikation technischer Zusammenhänge \\ 
-%         Lexikalische Merkmale & Extrahierte Texteinheiten aus Bezeichnungen und Beschreibungen der EPLAN-Artikel \parencite{EPLANArtikelverwaltung} und EPLAN-Makros \parencite{EPLAN-Makros}. Texte werden dabei bereinigt, vereinheitlicht und anhand definierter Trennzeichen zerlegt. Einzelne Tokens können somit Wörter, technische Kürzel oder Produktcodes sein. \\
-%         Support- und Profilmerkmale & Supportwerte, Singleton-Kennzeichen, Profilbreiten und statistische Eigenschaften der Kandidatenprofile \\ 
-%         Varianten- und Baugruppenmerkmale & Variantenkennungen, Baugruppeninformationen und EMA-Dateibezogene Strukturmerkmale \\ 
-%         Technische Artikelmerkmale & Spannungs-, Strom-, Leistungs-, Kommunikations- und Anschlussmerkmale \\ 
-%         \bottomrule 
-%     \end{tabularx} 
-% \end{table}
-
-% Die aktuelle Featurematrix umfasst für die Referenzkonfiguration A08 insgesamt 2.381 Merkmale. Dabei werden für jede Anfrage sämtliche 375 Kandidatenprofile bewertet. 
-% Die konkreten Größen der Trainings-, Validierungs- und Testmatrizen ergeben sich erst nach der Datensplit-Erzeugung und werden in Kapitel \ref{chap:datensplit_und_training} beschrieben.
-
-% \section{Erzeugung der Relevanzlabels}
-
-% Für jedes Anfrage-Kandidaten-Paar wird ein Relevanzlabel erzeugt, das angibt, ob der Kandidat für die jeweilige Anfrage relevant ist oder nicht \parencite{srcStep931}.
-% Im verwendeten Trainingsmodus existiert pro Anfrage genau ein korrektes EPLAN-Fenstermakro \parencite{EPLAN-Makros}. Die Funktion für die Relevanz lautet:
-
-% \begin{align}
-%     y(q,c) = \begin{cases} 1, & \text{wenn } c \text{ das Ziel-Makro von } q \text{ ist} \\ 0, & \text{sonst} \end{cases}
-% \end{align}
-
-% Dabei bezeichnet $y(q,c)$ das Relevanzlabel, $q$ die Anfrage und $c$ den Makrokandidaten. Jede Anfragegruppe enthält genau einen positiven Kandidaten und mehrere negative Kandidaten. 
-% Die negativen Kandidaten sind dazu da, das Modell darauf zu trainieren, irrelevante Makros korrekt zu erkennen und von relevanten zu unterscheiden. 
-% Dadurch werden nicht einzelne Objekte klassifiziert, sondern die korrekte Sortierung der Menge an Kandidaten \parencite{srcStep931}.
-
-% Die Referenzkonfiguration A08 verwendet diese binäre Labeldefinition. Zusätzlich wurde im Rahmen von Konfigurationsexperimenten eine hierarchische Labeldefinition untersucht. 
-% Dabei werden Makros derselben Familie sowie Makros mit identischem Familienpräfix durch eine abgestufte Relevanz berücksichtigt. 
-% Diese Variante wird in der späteren Gegenüberstellung der Konfigurationsexperimente als separate Konfiguration betrachtet.
-
-% \section{Erstellung des Trainingsformats}
-
-% Die berechneten Merkmale werden als Matrix gespeichert. Jede Zeile steht für ein Anfrage-Kandidat-Paar \parencite{srcStep931}:
-
-% \begin{align}
-%     (q,c_i) \rightarrow [x_1,x_2,\dots,x_n]
-% \end{align}
-
-% Dabei bezeichnet $q$ die Anfrage, $c_i$ den Makrokandidaten und $x_1,\dots,x_n$ die berechneten Features. Zusätzlich wird die Zuordnung jeder Anfrage zu einer Gruppe von Kandidaten gespeichert:
-
-% \begin{align}
-%     G_q = \{(q,c_1),(q,c_2),\dots,(q,c_n)\}
-% \end{align}
-
-% Dabei beschreibt $G_q$ die Menge aller Anfrage-Kandidat-Paare für die Anfrage $q$. Die Informationen aus den Gruppen werden zusammen mit den Featurevektoren an den LambdaRANK-Algorithmus übergeben \parencite{srcStep931}. 
-% Dadurch können die Kandidaten innerhalb derselben Anfrage gegeneinander bewertet werden und somit die optimale Rangfolge erlernt werden.
-
-% \section{Zielinformations-Leakage} 
-
-% Beim Aufbau der Trainingsdaten muss sichergestellt werden, dass nur solche Informationen verwendet werden, die auch während einer realen Anfrage verfügbar wären. 
-% Die Query-Darstellung wird deshalb auf Merkmale beschränkt, die aus einem eingehenden EPLAN-Artikel oder einem technischen Datenblatt abgeleitet werden können. 
-% Direkte Zielinformationen wie \texttt{target\_macro}, \texttt{target\_family} sowie weitere makrobezogene Zielfelder werden ausgeschlossen. 
-% Makrostrukturinformationen werden ausschließlich innerhalb der Kandidatenprofile gespeichert. Zusätzlich werden Kandidatenprofile ausschließlich aus Artikeln des Trainingssplits erstellt.  
-% Validierungs- und Testdaten fließen nicht in die Profilerstellung ein. Diese Maßnahmen bilden die Grundlage für die Leakage-Sicherheit der Trainingsdaten. 
-% Diese Schutzmechanismen werden im Rahmen der Evaluationssuite in Kapitel \ref{chap:evaluierungskonzept} beschrieben.
-
-
-% Für eine bessere Veranschaulichung des Datenflusses der Datenaufbereitung wird in Abbildung \ref{fig:trainingsformat_pipeline} eine schematische Darstellung gezeigt.
-
-% \begin{figure}[H]
-%     \centering
-%     \begin{tikzpicture}[
-%         label distance=0.2cm,
-%         >=stealth,
-%         font=\normalsize,
-%         pipelinebox/.style={draw, rounded corners, fill=blue!8, text width=3.05cm, minimum height=1.45cm, inner ysep=0pt, align=center},
-%         check/.style={draw, rounded corners, fill=orange!15, text width=3.05cm, minimum height=1.45cm, inner ysep=0pt, align=center},
-%         flow/.style={->, thick, blue!70!black}
-%     ]
-%         \node[pipelinebox] (raw) at (0, 0) {\textbf{1} Ausgangsdaten};
-%         \node[pipelinebox] (norm) at (4.0, 0) {\textbf{2} Normalisierung};
-%         \node[pipelinebox] (profiles) at (8.0, 0) {\textbf{3} Makro-\\kandidatenprofile};
-%         \node[pipelinebox] (pairs) at (12.0, 0) {\textbf{4} Anfrage-Kandidat-\\Paare};
-
-%         \node[pipelinebox] (features) at (12.0, -1.9) {\textbf{5} Pairwise-\\Merkmale};
-%         \node[pipelinebox] (labels) at (8.0, -1.9) {\textbf{6} Relevanzlabels};
-%         \node[pipelinebox] (format) at (4.0, -1.9) {\textbf{7} Trainingsformat};
-%         \node[check] (leakage) at (0, -1.9) {\textbf{8} Leakage-Schutz \& Split-Prüfung};
-
-%         \draw[flow] (raw) -- (norm);
-%         \draw[flow] (norm) -- (profiles);
-%         \draw[flow] (profiles) -- (pairs);
-%         \draw[flow] (pairs) -- (features);
-%         \draw[flow] (features) -- (labels);
-%         \draw[flow] (labels) -- (format);
-%         \draw[flow] (format) -- (leakage);
-%     \end{tikzpicture}
-%     \caption{Verarbeitungsschritte von den Ausgangsdaten bis zum Trainingsformat.}
-%     \label{fig:trainingsformat_pipeline}
-% \end{figure}
