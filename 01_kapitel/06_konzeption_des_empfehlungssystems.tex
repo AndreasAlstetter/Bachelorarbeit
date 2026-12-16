@@ -2,14 +2,15 @@
 \label{chap:konzeption_des_empfehlungssystems} 
 
 Auf Grundlage der in Kapitel \ref{chap:datenaufbereitung_und_datensplit} erstellten Trainings- und Evaluationsbasis (Artefakt A1) und des in Kapitel \ref{chap:auswahl_des_modellansatzes} 
-ausgewählten LambdaMART-Verfahrens (Artefakt A2) wird im folgenden Kapitel die Architektur des Empfehlungssystems entwickelt.
+ausgewählten LambdaMART-Verfahrens (Artefakt A2) wird im folgenden Kapitel der Prozessablauf des Empfehlungssystems entwickelt.
 Hierzu werden die erforderlichen Datenobjekte sowie deren Verarbeitung innerhalb des Empfehlungssystems erläutert.
 
 \section{Datenobjekte}
 \label{sec:datenobjekte}
 
-Für die Verarbeitung der vorhandenen Artikel- und Makrodaten werden unterschiedliche \textit{Datenobjekte} gebildet. Diese fassen die jeweils benötigten Informationen zusammen und ermöglichen
-deren weitere Verarbeitung innerhalb des Empfehlungssystems.
+Ein \textit{Datenobjekt} ist im Empfehlungssystem eine Zusammenstellung der Informationen, die für eine bestimmte Aufgabe benötigt werden. 
+Es kann vereinfacht mit einer beschrifteten Ablage verglichen werden: In jeder Ablage liegen nur die Angaben, die für ihre spätere Aufgabe erforderlich sind. 
+Eine Ablage entspricht dabei einem Datenobjekt. Die verwendeten Datenobjekte werden in den folgenden Abschnitten beschrieben.
 
 \subsection{Makroprofil}
 \label{sec:makroprofil}
@@ -18,17 +19,13 @@ Ein \textit{Makroprofil} wird aus einem Makro und dessen zugeordneten Artikeln d
 Die Trainingsartikel liefern dabei die technischen Artikeleigenschaften und das Makro die technischen Makroeigenschaften.
 Die technischen Makroeigenschaften beschreiben übergeordnet für ein Makro die gemeinsame Funktion seiner Trainingsartikel.
 Beispielsweise enthält das Makro eines Elektromotors die Anschlüsse Plus und Minus.
-Ein Elektromotor von Siemens muss dieselben Plus- und Minus-Anschlüsse besitzen wie ein Elektromotor von SEW besitzen, wenn beide derselben Artikelgruppe eines Makros zugeordnet sind.
+Ein Elektromotor von Siemens muss dieselben Plus- und Minus-Anschlüsse besitzen wie ein Elektromotor von SEW, wenn beide derselben Artikelgruppe eines Makros zugeordnet sind (vergleiche Abschnitt \ref{sec:artikel_macro_zuordnungen}).
 
-Die einem Makro zugeordneten Trainingsartikel können unterschiedliche Ausprägungen der technischen Artikeleigenschaften enthalten. Diese werden jeweils in das Makroprofil übernommen. 
-Enthalten die Trainingsartikel beispielsweise die Spannungswerte
-\[
-\{380\,\mathrm{V},\;400\,\mathrm{V},\;420\,\mathrm{V}\},
-\]
-werden alle drei Werte im Makroprofil gespeichert.
+Die einem Makro zugeordneten Trainingsartikel können unterschiedliche Ausprägungen der technischen Artikeleigenschaften beinhalten. 
+Enthalten drei Trainingsartikel beispielsweise die Spannungswerte: 380 V; 400 V und 420 V, werden alle drei Werte im Makroprofil gespeichert.
 
-Ein \textit{Makroprofil} beschreibt somit die Menge aller Eigenschaften, die innerhalb eines Makros und dessen zugeordneten Artikeln beobachtet werden können.
-Alle erstellten \textit{Makroprofile} werden im "Suchraum\_Makroprofile" gespeichert.
+Ein \textit{Makroprofil} beschreibt somit die Menge aller technischen Artikel- und Makroeigenschaften, die innerhalb eines Makros und dessen zugeordneten Artikeln beobachtet werden können.
+Alle erstellten \textit{Makroprofile} werden im Suchraum\_Makroprofile gespeichert.
 
 Abbildung \ref{fig:makroprofil_motor} veranschaulicht die Bildung eines Makroprofils aus einem Motor-Makro und dessen zugeordneten Trainingsartikeln.
 
@@ -36,26 +33,26 @@ Abbildung \ref{fig:makroprofil_motor} veranschaulicht die Bildung eines Makropro
     \centering 
     \begin{tikzpicture}[ >=stealth, font=\small, 
         macro/.style={ draw=orange!70!black, rounded corners, fill=yellow!15, text width=5.2cm, minimum height=1.2cm, align=center, inner sep=7pt }, 
-        article/.style={ draw=blue!60!black, rounded corners, fill=blue!10, text width=3.8cm, minimum height=3.1cm, align=left, inner sep=7pt }, 
+        article/.style={ draw=blue!60!black, rounded corners, fill=blue!10, text width=3.8cm, minimum height=2.5cm, align=left, inner sep=7pt }, 
         source/.style={ draw, rounded corners, fill=gray!8, text width=6.0cm, minimum height=1.4cm, align=center, inner sep=7pt }, 
         macroproperties/.style={ draw=orange!70!black, rounded corners, fill=yellow!10, text width=5.2cm, minimum height=2.4cm, align=left, inner sep=7pt }, 
         note/.style={ draw=red!60!black, dashed, rounded corners, fill=red!5, text width=5.2cm, minimum height=1.2cm, align=center, inner sep=6pt, font=\footnotesize }, 
-        profile/.style={ draw=orange!70!black, rounded corners, fill=orange!15, text width=9.5cm, minimum height=6.2cm, align=left, inner sep=9pt }, 
+        profile/.style={ draw=orange!70!black, rounded corners, fill=orange!15, text width=9.5cm, minimum height=5.2cm, align=left, inner sep=9pt }, 
         storage/.style={ draw=green!50!black, rounded corners, fill=green!15, text width=6.5cm, minimum height=1.0cm, align=center, inner sep=7pt }, 
         flow/.style={ ->, thick } ] 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Titel %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[ font=\bfseries\large ] at (0,13.0) {Bildung eines Makroprofils am Beispiel eines Elektromotors}; 
+        \node[ font=\bfseries\large ] at (0,12.5) {Bildung eines Makroprofils am Beispiel des Elektromotors}; 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Übergeordnetes Makro %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[macro] (macro) at (0,10.3) { \textbf{Übergeordnetes Motor-Makro}\\[1mm] M1\_F1\_V1 }; 
+        \node[macro] (macro) at (0,10.3) { \textbf{Motor-Makro}\\[1mm] M1\_F1\_V1 }; 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Gemeinsame technische Makroeigenschaften %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
         \node[macroproperties] (macroProperties) at (6.2,10.3) 
-        { \textbf{Technische Makroeigenschaften}\\[1mm] Anschlüsse: Plus, Minus\\ Makrotyp: Elektromotor\\ Familie: F1\\ Variante: V1 }; 
+        { \textbf{Technische Makroeigenschaften}\\[1mm] Anschlüsse: Plus, Minus\\ Hinweis: Mit Kühlung}; 
         \draw[flow,orange!70!black] (macro.east) -- (macroProperties.west); 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Artikel-Makro-Zuordnung %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
@@ -69,12 +66,12 @@ Abbildung \ref{fig:makroprofil_motor} veranschaulicht die Bildung eines Makropro
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Zugeordnete Trainingsartikel %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[article] (articleA) at (-6.0,6.2) 
-        { \centering \textbf{Motorartikel A}\\[1mm] \raggedright Spannung: 380 V\\ Stromstärke: 10 A\\ Leistung: 5 kW\\ Hinweis: Wasserdicht }; 
-        \node[article] (articleB) at (0,6.2) 
-        { \centering \textbf{Motorartikel B}\\[1mm] \raggedright Spannung: 400 V\\ Stromstärke: 12 A\\ Leistung: 5 kW\\ Hinweis: Mit Kühlung }; 
-        \node[article] (articleC) at (6.0,6.2) 
-        { \centering \textbf{Motorartikel C}\\[1mm] \raggedright Spannung: 420 V\\ Stromstärke: 15 A\\ Leistung: 7 kW\\ Hinweis: Wasserdicht }; 
+        \node[article] (articleA) at (-6.0,6.3) 
+        { \centering \textbf{Motorartikel A}\\[1mm] \raggedright Spannung: 380 V\\ Stromstärke: 10 A\\ Leistung: 5 kW}; 
+        \node[article] (articleB) at (0,6.3) 
+        { \centering \textbf{Motorartikel B}\\[1mm] \raggedright Spannung: 400 V\\ Stromstärke: 12 A\\ Leistung: 5 kW}; 
+        \node[article] (articleC) at (6.0,6.3) 
+        { \centering \textbf{Motorartikel C}\\[1mm] \raggedright Spannung: 420 V\\ Stromstärke: 15 A\\ Leistung: 7 kW}; 
         
         % Rechtwinklige Verteilung des gemeinsamen Makros 
         
@@ -83,10 +80,10 @@ Abbildung \ref{fig:makroprofil_motor} veranschaulicht die Bildung eines Makropro
         
         % Sammelpunkte unter den Artikeln 
 
-        \coordinate (collectorA) at (-6.0,4.0); 
-        \coordinate (collectorB) at (0,4.0); 
-        \coordinate (collectorC) at (6.0,4.0); 
-        \coordinate (collectorEntry) at (0,4.0);
+        \coordinate (collectorA) at (-6.0,4.3); 
+        \coordinate (collectorB) at (0,4.3); 
+        \coordinate (collectorC) at (6.0,4.3); 
+        \coordinate (collectorEntry) at (0,4.3);
         
         % Senkrechte Linien ohne einzelne Pfeilspitzen 
         
@@ -101,8 +98,9 @@ Abbildung \ref{fig:makroprofil_motor} veranschaulicht die Bildung eines Makropro
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Makroprofil %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[profile] (profile) at (0,0.0) 
-        { \textbf{Makroprofil M1\_F1\_V1}\\[2mm] \textbf{technische Artikeleigenschaften}\\ Spannung: $\{380\,\mathrm{V},\;400\,\mathrm{V},\;420\,\mathrm{V}\}$\\ Stromstärke: $\{10\,\mathrm{A},\;12\,\mathrm{A},\;15\,\mathrm{A}\}$\\ Leistung: $\{5\,\mathrm{kW},\;7\,\mathrm{kW}\}$\\[2mm] \textbf{Gemeinsame technische Makroeigenschaften}\\ Anschlüsse: $\{\text{Plus},\;\text{Minus}\}$\\ Makrotyp: Elektromotor\\ Familie: F1\\ Variante: V1\\[2mm] \textbf{Beobachtete technische Hinweise}\\ $\{\text{Wasserdicht},\;\text{Mit Kühlung}\}$}; 
+        \node[profile] (profile) at (0,0.5) 
+        { \textbf{Makroprofil M1\_F1\_V1}\\[2mm] \textbf{technische Artikeleigenschaften}\\ Spannung: $\{380\,\mathrm{V},\;400\,\mathrm{V},\;420\,\mathrm{V}\}$\\ Stromstärke: $\{10\,\mathrm{A},\;12\,\mathrm{A},\;15\,\mathrm{A}\}$\\ Leistung: $\{5\,\mathrm{kW},\;7\,\mathrm{kW}\}$\\[2mm] 
+        \textbf{Gemeinsame technische Makroeigenschaften}\\ Anschlüsse: $\{\text{Plus},\;\text{Minus}\}$\\ Hinweis: $\{\text{Mit Kühlung}\}$}; 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Artikelinformationen -> Makroprofil %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
     
@@ -115,7 +113,7 @@ Abbildung \ref{fig:makroprofil_motor} veranschaulicht die Bildung eines Makropro
         % Oberer rechter Eckpunkt
         \coordinate (macroRouteTop) at (9.3,10.3); 
         % Unterer rechter Eckpunkt auf Höhe der Mitte des Makroprofil-Kastens 
-        \coordinate (macroRouteEntry) at (9.3,0.0); 
+        \coordinate (macroRouteEntry) at (9.3,0.5); 
         % Waagerecht vom Eigenschaftskasten nach rechts 
         \draw[ thick, orange!70!black ] (macroProperties.east) -- (macroRouteTop); 
         % Senkrecht am rechten Rand nach unten 
@@ -125,9 +123,9 @@ Abbildung \ref{fig:makroprofil_motor} veranschaulicht die Bildung eines Makropro
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Speicherung im Suchraum %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[storage] (storage) at (0,-5.0) { Speicherung des Makroprofils in\\ \texttt{Suchraum\_Makroprofile} }; 
+        \node[storage] (storage) at (0,-4.0) { Speicherung des Makroprofils in\\ \texttt{Suchraum\_Makroprofile} }; 
         \draw[ ->, very thick, green!50!black ] (profile.south) -- (storage.north); \end{tikzpicture} 
-        \caption{ Bildung eines Makroprofils am Beispiel des übergeordneten Motor-Makros M1\_F1\_V1. Die Trainingsartikel liefern die \textit{technische Artikeleigenschaften}. Das Motor-Makro stellt die gemeinsamen \textit{technischen Makroeigenschaften} bereit, die für alle Artikel der Artikelgruppe gelten. Das erzeugte Makroprofil wird anschließend im \texttt{Suchraum\_Makroprofile} gespeichert. } 
+        \caption{Bildung eines Makroprofils am Beispiel des Motor-Makros M1\_F1\_V1. Die Trainingsartikel liefern die \textit{technische Artikeleigenschaften}. Das Motor-Makro stellt die \textit{technischen Makroeigenschaften} bereit, die für alle Artikel der Artikelgruppe gelten. Das erzeugte Makroprofil wird anschließend im \texttt{Suchraum\_Makroprofile} gespeichert. } 
         \label{fig:makroprofil_motor} 
     \end{figure}
 
@@ -135,7 +133,7 @@ Abbildung \ref{fig:makroprofil_motor} veranschaulicht die Bildung eines Makropro
 \subsection{Anfrageprofil} 
 \label{sec:anfrageprofil} 
 
-Ein \textit{Anfrageprofil} stellt die technischen Eigenschaften einer Anfrage dar, die für die Suche nach geeigneten Makroprofilen benötigt werden.
+Ein \textit{Anfrageprofil} stellt die technischen Eigenschaften einer Anfrage dar, die für die Suche nach Makros benötigt werden.
 Während des Trainings und der Evaluation werden die Anfrageprofile aus einzelnen Artikeln gebildet.
 In der späteren Anwendung wird das Anfrageprofil aus den Informationen eines technischen Datenblatts erstellt.
 Informationen, welche unmittelbar mit der Identität des zu empfehlenden Makros zusammenhängen, werden aus dem \textit{Anfrageprofil} ausgeschlossen. Hierzu zählen die Artikel-Makro-Zuordnung des Artikels sowie 
@@ -156,25 +154,21 @@ Abbildung \ref{fig:anfrageprofil_motor} zeigt die Bildung eines Anfrageprofils a
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Titel %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[font=\bfseries\large] at (0,11.5) {Bildung eines Anfrageprofils am Beispiel eines Elektromotors}; 
+        \node[font=\bfseries\large] at (0,11.5) {Bildung eines Anfrageprofils am Beispiel des Elektromotors}; 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Einzelner Anfrageartikel %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
         \node[article] (article) at (-4.3,8.6) 
-        { \centering \textbf{Motorartikel der Anfrage}\\[1mm] \raggedright Hersteller: Siemens\\ Spannung: 400 V\\ Stromstärke: 12 A\\ Leistung: 5 kW\\ Hinweis: Mit Kühlung\\ Makrozuordnung: M1\_F1\_V1 }; 
+        { \centering \textbf{Motorartikel der Anfrage}\\[1mm] \raggedright Hersteller: Siemens\\ Spannung: 400 V\\ Stromstärke: 10 A\\ Leistung: 4000 W\\ Artikel-Makro-Zuordnung: M1\_F1\_V1 }; 
         
-        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Zugeordnetes Makro %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        
-        \node[macro] (macro) at (4.3,10.0) { \textbf{Zugeordnetes Motor-Makro}\\[1mm] M1\_F1\_V1 }; 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Technische Eigenschaften des Makros %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[properties] (macroProperties) at (4.3,7.5) { \textbf{technische Makroeigenschaften}\\[1mm] Anschlüsse: Plus, Minus\\ Makrotyp: Elektromotor \\ Stromstärke: 12 A\\ Variante: Mit Kühlung}; 
-        \draw[flow,orange!70!black] (macro.south) -- (macroProperties.north); 
+        \node[properties] (macroProperties) at (4.3,8.6) { \textbf{Makro M1\_F1\_V1}\\[1mm] Anschlüsse: Plus, Minus\\ Variante: Mit Kühlung}; 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Identitätsinformationen entfernen %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[filter] (identityFilter) at (0,3.5) { \textbf{Ausschluss makroidentifizierender Informationen}\\[1mm] Artikel-Makro-Zuordnung: \texttt{P\_ARTICLE\_MACRO}\\ Eigene Makrobezeichnung: \texttt{M1\_F1\_V1} }; 
+        \node[filter] (identityFilter) at (0,3.5) { \textbf{Ausschluss makroidentifizierender Informationen}\\[1mm] Artikel-Makro-Zuordnung des Artikels: \texttt{M1\_F1\_V1}\\ Makrobezeichnung des Makros: \texttt{M1\_F1\_V1}}; 
         
         % Rechtwinklige Zusammenführung in den Filter 
         
@@ -195,7 +189,8 @@ Abbildung \ref{fig:anfrageprofil_motor} zeigt die Bildung eines Anfrageprofils a
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Anfrageprofil %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[profile] (queryProfile) at (0,-1.8) { \textbf{Anfrageprofil des Motorartikels}\\[2mm] \textbf{Technische Artikeleigenschaften}\\ Hersteller: Siemens\\ Spannung: 400 V\\ Stromstärke: 12 A\\ Leistung: 5 kW\\[2mm] \textbf{Technische Makroeigenschaften}\\ Anschlüsse: $\{\text{Plus},\;\text{Minus}\}$\\ Makrotyp: Elektromotor\\ Variante: Mit Kühlung }; 
+        \node[profile] (queryProfile) at (0,-1.8) { \textbf{Anfrageprofil des Motorartikels}\\[2mm] \textbf{Technische Artikeleigenschaften}\\ Hersteller: Siemens\\ Spannung: 400 V\\ Stromstärke: 10 A\\ Leistung: 4000 W\\[2mm] 
+        \textbf{Technische Makroeigenschaften}\\ Anschlüsse: $\{\text{Plus},\;\text{Minus}\}$\\ Variante: Mit Kühlung }; 
         \draw[flow,very thick] (identityFilter.south) -- (queryProfile.north); 
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Speicherung nach Datensplit %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
@@ -208,8 +203,8 @@ Abbildung \ref{fig:anfrageprofil_motor} zeigt die Bildung eines Anfrageprofils a
         \draw[flow,green!50!black] (storageBranch) -| (training.north); 
         \draw[flow,green!50!black] (storageBranch) -- (validation.north); 
         \draw[flow,green!50!black] (storageBranch) -| (test.north); \end{tikzpicture} 
-        \caption{ Bildung eines Anfrageprofils am Beispiel eines Motorartikels. Im Unterschied zum Makroprofil beschreibt das Anfrageprofil nur einen einzelnen Artikel. Die verfügbaren technischen Artikel- und Makroeigenschaften werden übernommen, während die Artikel-Makro-Zuordnung und die eigene Makrobezeichnung als makroidentifizierende Informationen ausgeschlossen werden. 
-        Die erzeugten Anfrageprofile werden abhängig vom Datensplit in den Datensätzen \texttt{Anfrageprofile\_Training}, \texttt{Anfrageprofile\_Validierung} und \texttt{Anfrageprofile\_Test} gespeichert. } 
+        \caption{ Bildung eines Anfrageprofils am Beispiel eines Motorartikels. Die technischen Artikel- und Makroeigenschaften werden übernommen, während die Artikel-Makro-Zuordnung und die eigene Makrobezeichnung als makroidentifizierende Informationen ausgeschlossen werden. 
+        Die erzeugten Anfrageprofile werden in den Datensätzen \texttt{Anfrageprofile\_Training}, \texttt{Anfrageprofile\_Validierung} und \texttt{Anfrageprofile\_Test} gespeichert. } 
         \label{fig:anfrageprofil_motor} 
     \end{figure}
 
@@ -217,21 +212,21 @@ Abbildung \ref{fig:anfrageprofil_motor} zeigt die Bildung eines Anfrageprofils a
 \label{sec:anfrage_kandidat_paar_vergleichsmerkmale_und_merkmalsvektor} 
 
 Ein \textit{Anfrage-Kandidat-Paar} entsteht durch die Kombination eines Anfrageprofils mit einem Makroprofil. Diese Paare bilden die Grundlage für die Bewertung von Makros durch das LambdaMART-Modell.
-Die Bildung der Anfrage-Kandidat-Paare erfolgt durch die Kombination jedes Anfrageprofils der einzelnen Splits mit den Makroprofilen aus dem Suchraum\_Makroprofile. 
-Die Anfrage-Kandidat-Paare werden dann in Anfrage-Kandidat-Paare-\_Training, Anfrage-Kandidat-Paare-\_Validierung und Anfrage-Kandidat-Paare-\_Test gespeichert.
-Für die Anwendung auf neue Anfragen werden die Anfrage-Kandidat-Paare analog gebildet und in Anfrage-Kandidat-Paar-\_Anwendung gespeichert, mit dem Unterschied, das die Bildung erst bei Eintreffen der neuen Anfragen erfolgt.
+Die Bildung der Anfrage-Kandidat-Paare erfolgt durch die Kombination jedes Anfrageprofils aus Trainings- , Validierungs- und Testdaten mit den Makroprofilen aus dem Suchraum\_Makroprofile. 
+Die Anfrage-Kandidat-Paare werden dann in Anfrage-Kandidat-Paare\_Training, Anfrage-Kandidat-Paare\_Validierung und Anfrage-Kandidat-Paare\_Test gespeichert.
+Für die Anwendung auf neue Anfragen werden die Anfrage-Kandidat-Paare analog gebildet und in Anfrage-Kandidat-Paare\_Anwendung gespeichert, mit dem Unterschied, das die Bildung erst bei Eintreffen der neuen Anfragen erfolgt.
 
 Diese Bildung der Anfrage-Kandidat-Paare soll an folgendem Beispiel gezeigt werden:
-Besteht der Suchraum\_Makroprofile aus den Makroprofilen \(M_1\), \(M_2\) und \(M_3\) und im Datensatze Anfrageprofile\_Training gibt es 2 Trainingsanfragen \(ta_1\) und \(ta_2\), 
+Besteht der Suchraum\_Makroprofile aus den Makroprofilen \(M_1\), \(M_2\) und \(M_3\) und im Datensatz Anfrageprofile\_Training gibt es 2 Trainingsanfragen \(ta_1\) und \(ta_2\), 
 werden die folgenden 6 Anfrage-Kandidat-Paare gebildet: \[ (ta_1,M_1), \qquad (ta_1,M_2), \qquad (ta_1,M_3), \qquad (ta_2,M_1), \qquad (ta_2,M_2), \qquad (ta_2,M_3). \] 
 
-Für jedes Anfrage-Kandidat-Paar werden \textit{Vergleichsmerkmale} berechnet, welche die Übereinstimmung der technischen Eigenschaften zwischen Anfrageprofil und Makroprofil beschreiben.
+Für jedes Anfrage-Kandidat-Paar werden \textit{Vergleichsmerkmale} berechnet, welche die Übereinstimmung der technischen Artikel- und Makroeigenschaften zwischen Anfrageprofil und Makroprofil beschreiben.
 Hierzu zählen beispielsweise die Übereinstimmung von Spannung, Stromstärke oder technischen Hinweisen.
 Die berechneten Zahlenwerte werden anschließend zu einem \textit{Merkmalsvektor} zusammengeführt, der als Eingabe für das LambdaMART-Modell dient.
-Da LambdaMART keine Informationen wie Spannung = 400V oder Stromstärke = 10A oder Hinweise wie "Mit Kühlung" direkt verarbeiten kann, 
+Da LambdaMART keine Informationen wie Spannung = 400V oder Stromstärke = 10A oder Hinweise wie \enquote{Mit Kühlung} direkt verarbeiten kann, 
 müssen diese Informationen in Form von Zahlenwerten im Merkmalsvektor vorliegen, die die Ähnlichkeit zwischen Anfrageprofil und Makroprofil ausdrücken.
 
-Abbildung \ref{fig:anfrage_kandidat_paare_motor} veranschaulicht die Bildung der Anfrage-Kandidat-Paare und ihrer Merkmalsvektoren anhand von zwei Trainingsanfragen und drei Makroprofilen.
+Abbildung \ref{fig:anfrage_kandidat_paare_motor} veranschaulicht die Bildung der Anfrage-Kandidat-Paare und ihrer Merkmalsvektoren unter Verwendung der Vergleichsmerkmale.
 
 \begin{figure}[H] 
     \centering 
@@ -248,7 +243,7 @@ Abbildung \ref{fig:anfrage_kandidat_paare_motor} veranschaulicht die Bildung der
         legend/.style={ draw=yellow!60!black, rounded corners, fill=yellow!10, text width=4.6cm, align=left, inner sep=6pt }, ]
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Titel %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        \node[font=\bfseries\large] at (0,15.2) {Bildung von Anfrage-Kandidat-Paaren und Vergleichsmerkmalen}; 
+        \node[font=\bfseries\large] at (0,15.2) {Bildung von Anfrage-Kandidat-Paaren}; 
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Quelldatensätze %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         \node[dataset] (queryDataset) at (-6.0,13.4) { \textbf{\texttt{Anfrageprofile\_Training}}\\ Trainingsanfragen \(ta_1\) und \(ta_2\) }; 
         \node[process] (combination) at (0,13.4) { \textbf{Bildung aller Kombinationen}\\ \(2\) Trainingsanfragen \(\times\) \(3\) Makroprofile \(=\) \(6\) Paare }; 
@@ -264,9 +259,9 @@ Abbildung \ref{fig:anfrage_kandidat_paare_motor} veranschaulicht die Bildung der
         \node[macroprofile] (m1) at (-3.6,9.4) { \textbf{Makroprofil \(M_1\)}\\ Hersteller: Siemens\\ Spannung: 400 V\\ Stromstärke: 10 A\\ Hinweis: Mit Kühlung }; 
         \node[macroprofile] (m2) at (0,9.4) { \textbf{Makroprofil \(M_2\)}\\ Hersteller: SEW\\ Spannung: 420 V\\ Stromstärke: 5 A\\ Hinweis: Wasserdicht }; 
         \node[macroprofile] (m3) at (3.6,9.4) { \textbf{Makroprofil \(M_3\)}\\ Hersteller: Siemens\\ Spannung: 230 V\\ Stromstärke: 5 A\\ Hinweis: Mit Kühlung}; 
-        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Beschriftung der Matrixachsen %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        \node[ font=\footnotesize\bfseries, text=green!40!black ] at (0,11.2) {Makroprofile aus \texttt{Suchraum\_Makroprofile}}; 
-        \node[ font=\footnotesize\bfseries, text=blue!60!black, rotate=90 ] at (-9.7,5) {Trainingsanfragen aus \texttt{Anfrageprofile\_Training}}; 
+        % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Beschriftung der Matrixachsen %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+        % \node[ font=\footnotesize\bfseries, text=green!40!black ] at (0,11.2) {Makroprofile aus \texttt{Suchraum\_Makroprofile}}; 
+        % \node[ font=\footnotesize\bfseries, text=blue!60!black, rotate=90 ] at (-9.7,5) {Trainingsanfragen aus \texttt{Anfrageprofile\_Training}}; 
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Erste Matrixzeile: Anfrageprofil q1 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         \node[query] (q1) at (-7.4,6.4) { \textbf{Trainingsanfrage \(ta_1\)}\\ Hersteller: Siemens\\ Spannung: 400 V\\ Stromstärke: 10 A\\ Hinweis: Mit Kühlung }; 
         \node[pair] (q1m1) at (-3.6,6.4) { \textbf{\((ta_1,M_1)\)}\\[1mm] \(\mathbf{x}_{ta_1,M_1} = \begin{bmatrix} 1\\ 1\\ 1 \end{bmatrix}\) }; 
@@ -306,34 +301,38 @@ Abbildung \ref{fig:anfrage_kandidat_paare_motor} veranschaulicht die Bildung der
         \draw[ flow, very thick, green!50!black ] (lambdaMART.south) -- (ranking.north); 
     \end{tikzpicture} 
     \caption{ Bildung von Anfrage-Kandidat-Paaren und Vergleichsmerkmalen am Beispiel zweier Anfrageprofile und dreier Makroprofile. 
-    Jedes Anfrageprofil wird mit jedem Makroprofil kombiniert. Dabei werden numerische Vergleichsmerkmale berechnet und in Merkmalsvektore zusammengeführt. 
+    Jedes Anfrageprofil wird mit jedem Makroprofil kombiniert. Dabei werden numerische Vergleichsmerkmale berechnet und in Merkmalsvektoren zusammengeführt. 
     Die Merkmalsvektoren bilden die Eingabe des LambdaMART-Modells, das daraus eine Makro-Rangliste erzeugt. } 
     \label{fig:anfrage_kandidat_paare_motor} 
 \end{figure}
 
-\section{Architektur und Prozesse} 
-\label{sec:architektur_und_prozesse} 
+\section{Prozessablauf} 
+\label{sec:Prozessablauf} 
 
-Auf Grundlage der zuvor beschriebenen Datenobjekte wird im folgenden Abschnitt die Architektur des Empfehlungssystems erläutert.
+Im folgenden Abschnitt wird der Prozessablauf des Empfehlungssystems erläutert.
 Diese umfasst die Vorbereitung der Daten, das Training, die Validierung, den Test sowie den Anwendungsprozess.
 
-Abbildung \ref{fig:prozessarchitektur_empfehlungssystem} zeigt die Architektur des Empfehlungssystems.
+Abbildung \ref{fig:prozess_empfehlungssystem} zeigt den Prozessablauf des Empfehlungssystems.
 Nach der in Kapitel \ref{chap:datenaufbereitung_und_datensplit} beschriebenen Datenaufbereitung und dem Datensplit werden die Datenobjekte aus Abschnitt \ref{sec:datenobjekte} gebildet.
 Hierzu gehören die Makroprofile, Anfrageprofile und die daraus erstellten Anfrage-Kandidat-Paare mit ihren Vergleichsmerkmalen.
 
 Im nächsten Schritt findet der Trainings- und Validierungsprozess statt.
-Der Trainings- und Validierungsprozess besteht aus einzelnen Sequenzen. Eine Sequenz läuft dabei wie folgt ab: 
+Dieser besteht aus einzelnen Sequenzen. Eine Sequenz läuft dabei wie folgt ab: 
 
-Im anschließenden Trainings- und Validierungsprozess werden unterschiedliche Modellkonfigurationen des LambdaMART-Verfahrens trainiert und bewertet.
-Hierzu wird jede Modellkonfiguration zunächst anhand der Trainingsdaten trainiert und anschließend mit den Validierungsdaten anhand der Evaluationsmetriken aus Abschnitt \ref{sec:evaluationsmetriken} bewertet.
-Nach Abschluss aller Modellkonfigurationen wird die Konfiguration mit der besten Validierungsbewertung ausgewählt.
+Zunächst wird aus einer Liste von Modellkonfigurationen, dem sogenannten Grid, die erste Modellkonfiguration ausgewählt und anschließend die Anfrage-Kandidat-Paare\_Training vom LambdaMART-Modell gelernt.
+Im nächsten Schritt wird der Validierungsprozess gestartet, in dem das trainierte LambdaMART-Modell anhand der Anfrage-Kandidat-Paare\_Validation überprüft, mit Recall@K, 
+MRR und NDCG bewertet (siehe Kapitel \ref{sec:evaluationsmetriken}) und die ausgewählt Modellkonfiguration gespeichert.
+Dannach wird die Sequenz abgeschlossen und eine neue Sequenz mit der nächsten Modellkonfiguration aus dem Grid gestartet. 
+Diese Sequenz wiederholt sich, bis alle Modellkonfigurationen des Grids bearbeitet wurden.
+
 Im Anschluss wird das trainierte LambdaMART-Modell mit der besten Bewertung ausgewählt und als Ergebnis des Validierungsprozesses festgelegt.
 Das trainierte LambdaMART-Modell wird zusammen mit den Testanfragen der Trainingsvorbereitung als Übergabeartefakte für den anschließenden Testprozess bereitgestellt.
-Im anschließenden Testprozess wird die Generalisierungsfähigkeit des ausgewählten LambdaMART-Modells anhand der Anfrage-Kandidat-Paare\_Test abschließend bewertet.
+Im Testprozess wird die Generalisierungsfähigkeit des ausgewählten LambdaMART-Modells anhand der Anfrage-Kandidat-Paare\_Test abschließend bewertet.
 Die Ergebnisse werden mit den Evaluationsmetriken Recall@k, MRR und nDCG ermittelt und im Testergebnis festgehalten.
+
 Nach Abschluss des Testprozesses wird das LambdaMART-Modell auf neue Anfragen angewendet.
 Hierzu werden die technischen Informationen eines Datenblatts in ein Anfrageprofil überführt und mit den vorhandenen Makroprofilen verglichen.
-Das Modell bewertet anschließend die Eignung der Makrokandidaten und sortiert diese in einer Makro-Rangliste.
+Das Modell bewertet anschließend die Eignung der Makros und sortiert diese in einer Makro-Rangliste.
 
 
 \begin{figure}[H] \centering \begin{tikzpicture}[ scale=0.78, transform shape, >=stealth, font=\small, 
@@ -350,11 +349,12 @@ Das Modell bewertet anschließend die Eignung der Makrokandidaten und sortiert d
 
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Titel %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
 
-    \node[font=\bfseries\large] at (-2.0,16.5) {Gesamtarchitektur des Empfehlungssystems}; 
+    \node[font=\bfseries\large] at (-2.0,16.5) {Prozessablauf des Empfehlungssystems}; 
 
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Ebene 1: Datenbasis %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
 
-    \node[level] at (-8.1,15.0) {1. Datenbasis}; \node[data] (data) at (0,14.8) { \textbf{Aufbereitete Artikel- und Makrodaten}\\ \textit{technische Artikel- und Makroeigenschaften} }; 
+    \node[level] at (-8.1,15.0) {1. Datenbasis}; 
+    \node[data] (data) at (0,14.8) { \textbf{Aufbereitete Artikel- und Makrodaten}\\ technische Artikel- und Makroeigenschaften}; 
     \node[data] (split) at (0,12.8) { \textbf{Datensplit}\\ Trainings-, Validierungs- und Testdaten }; 
     \draw[flow] (data.south) -- (split.north); 
 
@@ -368,7 +368,7 @@ Das Modell bewertet anschließend die Eignung der Makrokandidaten und sortiert d
     \node[level] at (-8.1,7.2) {3. Training und\\Validierung}; 
     \node[process] (training) at (-3.3,6.3) { \textbf{Trainingsprozess}\\[1mm] sequenzielles Training mehrerer LambdaMART-Modelle aus den Anfrage-Kandidat-Paaren\_Training}; 
     \node[ draw=green!50!black, rounded corners, fill=green!8, text width=5.8cm, minimum height=1.5cm, align=center, inner sep=7pt ] (modelValidation) at 
-    (3.3,6.3) { \textbf{iterativer Validierungsprozess}\\[1mm] Bewertung jedes LambdaMART-Modells nach einer Sequenz anhand der Anfrage-Kandidat-Paaren\_Validierung }; 
+    (3.3,6.3) { \textbf{iterativer Validierungsprozess}\\[1mm] Bewertung jedes LambdaMART-Modells nach einer Sequenz anhand der Anfrage-Kandidat-Paare\_Validierung }; 
     
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Trainingsvorbereitung speist beide Prozesse %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
     
@@ -388,7 +388,7 @@ Das Modell bewertet anschließend die Eignung der Makrokandidaten und sortiert d
     \draw[ ->, thick, green!50!black ] ([yshift=-3mm]modelValidation.west) -- ([yshift=-3mm]training.east);
 
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Validierungsergebnis %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-    \node[ draw=orange!70!black, rounded corners, fill=green!12, text width=5.8cm, minimum height=1.0cm, align=center, inner sep=6pt ] (validationResult) at (3.3,3.7) { \textbf{Ergebniss des Validierungsprozesses}\\ ausgewählte Modellkonfiguration }; 
+    \node[ draw=green!50!black, rounded corners, fill=green!12, text width=5.8cm, minimum height=1.0cm, align=center, inner sep=6pt ] (validationResult) at (3.3,3.7) { \textbf{Ergebniss des Validierungsprozesses}\\ ausgewählte Modellkonfiguration }; 
     \draw[ ->, thick, green!50!black ] (modelValidation.south) -- (validationResult.north); 
   
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Ebene 4: Übergabeartefakte %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
@@ -432,7 +432,7 @@ Das Modell bewertet anschließend die Eignung der Makrokandidaten und sortiert d
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Ebene 5: Testprozess %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
     
     \node[level] at (-8.1,-0.5) {5. Test}; 
-    \node[usage] (test) at (0,-1.0) { \textbf{Testprozess}\\[1mm]Bewertung des trainierten Modells anhand der Anfrage-Kandidat-Paaren\_Test }; 
+    \node[usage] (test) at (0,-1.0) { \textbf{Testprozess}\\[1mm]Bewertung des trainierten Modells anhand der Anfrage-Kandidat-Paare\_Test }; 
     
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Übergabeartefakte -> Testprozess %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
     
@@ -451,13 +451,13 @@ Das Modell bewertet anschließend die Eignung der Makrokandidaten und sortiert d
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Ebene 6: Testergebnis %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
     
     % \node[level] at (-8.1,-4.7) {6. Testergebnis}; 
-    \node[result] (testResult) at (0,-3.0) { \textbf{Testergebnis}\\[1mm] Leistung des Modells anhand Recall@k, MRR und nDCG }; 
+    \node[result] (testResult) at (0,-3.0) { \textbf{Testergebnis}\\[1mm] Generalisierungsfähigkeit des Modells anhand Recall@k, MRR und nDCG }; 
     \draw[ ->, very thick ] (test.south) -- (testResult.north); 
     
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Ebene 7: Anwendungsprozess %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
     
     \node[level] at (-8.1,-4.5) {6. Anwendung}; 
-    \node[usage] (application) at (0,-5.1) { \textbf{Anwendungsprozess}\\[1mm] Bildung eines Anfrageprofils für eine neue Anfrage mit anschließender Bewertung durch das trainierte LambdaMART-Modell };
+    \node[usage] (application) at (0,-5.1) { \textbf{Anwendungsprozess}\\[1mm] Bildung eines Anfrageprofils aus einem Datenblatt mit anschließender Bewertung durch das trainierte LambdaMART-Modell };
     
     % Übergang nach abgeschlossenem Test 
     \draw[ ->, very thick ] (testResult.south) -- (application.north); %node[ midway, right, font=\footnotesize, text=green!40!black, align=left ] {nach Abschluss\\des Tests}; 
@@ -465,28 +465,26 @@ Das Modell bewertet anschließend die Eignung der Makrokandidaten und sortiert d
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Ebene 8: Anwendungsergebnis %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
     
     % \node[level] at (-8.1,-11.5) {8. Anwendungsergebnis}; 
-    \node[result] (applicationResult) at (0,-7.5) { \textbf{Anwendungsergebnis}\\[1mm] Absteigend nach Relevanz sortierte Makro-Rangliste für die neue Anfrage.}; 
+    \node[result] (applicationResult) at (0,-7.5) { \textbf{Anwendungsergebnis}\\[1mm] Absteigend nach Relevanz sortierte Makro-Rangliste für das Datenblatt.}; 
     \draw[ ->, very thick ] (application.south) -- (applicationResult.north);
  
 \end{tikzpicture} 
-\caption{Gesamtarchitektur des Empfehlungssystems von der Datenbasis bis zur Makroempfehlung. Nach dem Datensplit werden die erforderlichen Datenobjekte erzeugt. 
+\caption{Prozessablauf des Empfehlungssystems von der Datenbasis bis zur Makroempfehlung. Nach dem Datensplit werden die erforderlichen Datenobjekte erzeugt. 
 Training und iterative Validierung bestimmen die finale Konfiguration des LambdaMART-Modells. 
 Das ausgewählte Modell wird anschließend getestet und danach zur Bewertung neuer Anfragen sowie zur Erzeugung einer nach Relevanz sortierten Makro-Rangliste verwendet.} 
-\label{fig:prozessarchitektur_empfehlungssystem} 
+\label{fig:prozess_empfehlungssystem} 
 \end{figure}
 
 
 \section{Kapitelergebnis} 
 
-In diesem Kapitel wurde die Architektur des Empfehlungssystems auf Grundlage der Artefakte A1 und A2 entwickelt.
-Hierzu wurden die erforderlichen Datenobjekte sowie deren Verarbeitung innerhalb der einzelnen Prozesse festgelegt. 
-Dabei wurde insbesondere die Trennung von Anfrageprofilen, Makroprofilen und den daraus gebildeten Vergleichsmerkmalen hervorgehoben, 
-welche die eigentliche Eingabe des Rankingmodells darstellen. 
+In diesem Kapitel wurde der Prozessablauf des Empfehlungssystems auf Grundlage der Artefakte A1 und A2 entwickelt.
+Hierzu wurden die Datenobjekte: Makroprofile, Anfrageprofile, Anfrage-Kandidat-Paare und Vergleichsmerkmale, sowie deren Verarbeitung innerhalb der einzelnen Prozesse festgelegt. 
 
 Aus diesem Kapitel ergibt sich folgendes Artefakt A3, das als Ergebnis an die nächsten Kapitel übergeben wird: 
 
 \begin{quote} 
-    \textbf{Artefakt A3: Architektur des Empfehlungssystems} 
+    \textbf{Artefakt A3: Prozessablauf des Empfehlungssystems} 
 \end{quote} 
 
 \begin{itemize} 
@@ -495,6 +493,6 @@ Aus diesem Kapitel ergibt sich folgendes Artefakt A3, das als Ergebnis an die n�
     \item Anfrage-Kandidat-Paare zur Kombination eines Anfrageprofils mit einem Makroprofil, 
     \item Vergleichsmerkmale zur Beschreibung der technischen Übereinstimmung zwischen Anfrageprofil und Makroprofil, 
     \item Merkmalsvektoren als numerische Repräsentation der Vergleichsmerkmale, 
-    \item Gesamtarchitektur des Empfehlungssystems bestehend aus Datenaufbereitung, Datenobjekten, Training, Validierung, Test und Anwendung
+    \item Gesamtprozess des Empfehlungssystems bestehend aus Datenaufbereitung, Datenobjekten, Training, Validierung, Test und Anwendung
 \end{itemize}
 

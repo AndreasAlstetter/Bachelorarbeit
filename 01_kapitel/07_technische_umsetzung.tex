@@ -263,9 +263,9 @@ Dabei werden nur Anfrage-Kandidat-Paare miteinander verglichen, die zu derselben
 \subsection{Overfitting}
 \label{sec:overfitting}
 
-Overfitting bezeichnet das auswendig lernen einens Datensatzes durch ein Modell, wodurch die Fähigeit des Modells, das erlernte Wissen auf neue und unbekannte Anfragen zu übertagen abnehmen würde, da zu wenig "Wissenslücken" im Modell vorhanden sind.
-Diese "Wissenslücken" werden benötigt, um ein Maß an Entscheidungsfreiheit dem Modell zu überlassen, sodass zwischen Makro A oder B oder C das passende Makro gewählt werden kann, ohne dass dabei nur das best bekannte Makro aus dem Datensatz gewählt wird.
-Bei zu großen "Wissenlücken" hätte das Modell zuwenig Wissen um ein passendes Makro für eine neue Anfrage zu finden \cite{hastie2009elements}.
+Overfitting bezeichnet das auswendig lernen einens Datensatzes durch ein Modell, wodurch die Fähigeit des Modells, das erlernte Wissen auf neue und unbekannte Anfragen zu übertagen abnehmen würde, da zu wenig \enquote{Wissenslücken} im Modell vorhanden sind.
+Diese \enquote{Wissenslücken} werden benötigt, um ein Maß an Entscheidungsfreiheit dem Modell zu überlassen, sodass zwischen Makro A oder B oder C das passende Makro gewählt werden kann, ohne dass dabei nur das best bekannte Makro aus dem Datensatz gewählt wird.
+Bei zu großen \enquote{Wissenlücken} hätte das Modell zuwenig Wissen um ein passendes Makro für eine neue Anfrage zu finden \cite{hastie2009elements}.
 
 
 
@@ -482,7 +482,7 @@ Diese Entscheidungsbäume sollen die Relevanzscores so korrigieren, dass Makropr
 Hierzu prüft der \texttt{XGBRanker}, welche Vergleichsmerkmale die gewünschte Reihenfolge auch in den weiteren Traingsanfragen erklären. 
 Die dargestellten Werte für Spannung, Stromstärke und Leistung reichen im vorliegenden Beispiel hierfür allein nicht aus. 
 Makroprofil C stimmt bei diesen Eigenschaften vollständig mit der Trainingsanfrage \(q_{Train}\) überein, besitzt jedoch nur die Kandidatenrelevanz 1. Makroprofil A stimmt dagegen nur beim Stromstärke überein, besitzt aber die Kandidatenrelevanz 4. 
-Die Kandidatenrelevanz muss deshalb durch weitere Vergleichsmerkmale begründet werden können. Ein weiterer Entscheidungsbaum kann einen technischen Hinweis "mit Kühlung" berücksichtigen, der zwischen den Makroprofilen unterscheidet. 
+Die Kandidatenrelevanz muss deshalb durch weitere Vergleichsmerkmale begründet werden können. Ein weiterer Entscheidungsbaum kann einen technischen Hinweis \enquote{Mit Kühlung} berücksichtigen, der zwischen den Makroprofilen unterscheidet. 
 Stimmt dieser Hinweis zwischen der Trainingsanfrage \(q_{Train}\) und Makroprofil A überein, kann dessen Relevanzscore erhöht werden. Ein nachfolgender Entscheidungsbaum kann gleichzeitig erkennen, 
 dass Makroprofil C trotz der übereinstimmenden elektrischen Werte einer anderen Makro-Familie zugeordnet ist, und dessen Relevanzscore entsprechend verringern. 
 Die Beiträge der aufeinanderfolgenden Entscheidungsbäume werden zu einem gemeinsamen Relevanzscore\_Training je Anfrage-Kandidat-Paar zusammengeführt.
