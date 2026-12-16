@@ -49,60 +49,60 @@
 \contentsline {section}{\numberline {4.4}Artefakt A1: Trainings- und Evaluationsbasis}{46}{section.4.4}%
 \contentsline {chapter}{\numberline {5}Auswahl des Modellansatzes}{47}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Eignungsanalyse der Modellansätze}{47}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Large Language Models}{48}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Sentence Transformer}{49}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Embedding-Modell mit Triplet Loss}{50}{section.5.4}%
-\contentsline {section}{\numberline {5.5}Learning-to-Rank mit LambdaMART}{51}{section.5.5}%
-\contentsline {section}{\numberline {5.6}Modellauswahl}{51}{section.5.6}%
-\contentsline {section}{\numberline {5.7}Kapitelergebnis}{52}{section.5.7}%
-\contentsline {chapter}{\numberline {6}Konzeption des Empfehlungssystems}{53}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Datenobjekte}{53}{section.6.1}%
-\contentsline {subsection}{\numberline {6.1.1}Makroprofil}{53}{subsection.6.1.1}%
-\contentsline {subsection}{\numberline {6.1.2}Anfrageprofil}{56}{subsection.6.1.2}%
-\contentsline {subsection}{\numberline {6.1.3}Anfrage-Kandidat-Paare, Vergleichsmerkmale und Merkmalsvektor}{58}{subsection.6.1.3}%
-\contentsline {section}{\numberline {6.2}Gesamtarchitektur und Teilprozesse}{60}{section.6.2}%
-\contentsline {subsection}{\numberline {6.2.1}Gesamtarchitektur}{60}{subsection.6.2.1}%
-\contentsline {section}{\numberline {6.3}Kapitelergebnis}{62}{section.6.3}%
-\contentsline {chapter}{\numberline {7}Technische Umsetzung}{63}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Grundlagen der Implementierung}{63}{section.7.1}%
-\contentsline {subsection}{\numberline {7.1.1}Merkmalsmatrix und Labelvektoren}{63}{subsection.7.1.1}%
-\contentsline {subsection}{\numberline {7.1.2}Anfrage an das LambdaMART-Modell}{65}{subsection.7.1.2}%
-\contentsline {subsection}{\numberline {7.1.3}Overfitting}{68}{subsection.7.1.3}%
-\contentsline {subsection}{\numberline {7.1.4}Hyperparameter des XGBRanker}{68}{subsection.7.1.4}%
-\contentsline {section}{\numberline {7.2}Trainings- und Validierungsprozess}{69}{section.7.2}%
-\contentsline {subsection}{\numberline {7.2.1}Eingaben des XGBRankers}{69}{subsection.7.2.1}%
-\contentsline {subsection}{\numberline {7.2.2}Trainingsprozess}{70}{subsection.7.2.2}%
-\contentsline {subsection}{\numberline {7.2.3}Hyperparameteroptimierung}{75}{subsection.7.2.3}%
-\contentsline {subsection}{\numberline {7.2.4}Validierungsprozess}{75}{subsection.7.2.4}%
-\contentsline {section}{\numberline {7.3}Testprozess}{81}{section.7.3}%
-\contentsline {section}{\numberline {7.4}Anwendungsprozess}{81}{section.7.4}%
-\contentsline {section}{\numberline {7.5}Kapitelergebnis}{82}{section.7.5}%
-\contentsline {chapter}{\numberline {8}Evaluation des Empfehlungssystems}{83}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Evaluationsgrundlage}{83}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Ergebnisse des Validierungs- und Testprozesses}{83}{section.8.2}%
-\contentsline {subsection}{\numberline {8.2.1}Ausprägungen der Hyperparameter}{83}{subsection.8.2.1}%
-\contentsline {subsection}{\numberline {8.2.2}Konfiguration der ersten Grid Search}{84}{subsection.8.2.2}%
-\contentsline {subsection}{\numberline {8.2.3}Ergebnisse der ersten Grid Search}{85}{subsection.8.2.3}%
-\contentsline {subsection}{\numberline {8.2.4}Konfiguration der zweiten Grid Search}{87}{subsection.8.2.4}%
-\contentsline {subsection}{\numberline {8.2.5}Ergebnisse der zweiten Grid Search}{88}{subsection.8.2.5}%
-\contentsline {subsection}{\numberline {8.2.6}Grenzen des Validierungs- und Testprozesses}{90}{subsection.8.2.6}%
-\contentsline {section}{\numberline {8.3}Fehleranalyse des Grid Search}{91}{section.8.3}%
-\contentsline {subsection}{\numberline {8.3.1}Verwechslung ähnlicher Makro-Varianten}{92}{subsection.8.3.1}%
-\contentsline {subsection}{\numberline {8.3.2}Unvollständige Trainingsabdeckung}{92}{subsection.8.3.2}%
-\contentsline {subsection}{\numberline {8.3.3}Zielmakro außerhalb des Top-10-Bereichs}{92}{subsection.8.3.3}%
-\contentsline {subsection}{\numberline {8.3.4}Bewertung der Fehlerursachen}{93}{subsection.8.3.4}%
-\contentsline {section}{\numberline {8.4}Kapitelergebnis}{94}{section.8.4}%
-\contentsline {chapter}{\numberline {9}Nutzen- und Wirtschaftlichkeitsbewertung}{95}{chapter.9}%
-\contentsline {section}{\numberline {9.1}Nutzen für die Elektrokonstruktion}{95}{section.9.1}%
-\contentsline {subsection}{\numberline {9.1.1}Bewertung anhand von Anwendungsszenarien}{96}{subsection.9.1.1}%
-\contentsline {section}{\numberline {9.2}Wirtschaftliche Betrachtung}{97}{section.9.2}%
-\contentsline {section}{\numberline {9.3}Kapitelergebnis}{98}{section.9.3}%
-\contentsline {chapter}{\numberline {10}Fazit und Ausblick}{99}{chapter.10}%
-\contentsline {subsection}{\numberline {10.0.1}Beantwortung der Teilforschungsfragen}{99}{subsection.10.0.1}%
-\contentsline {subsection}{\numberline {10.0.2}Beantwortung der übergeordneten Forschungsfrage}{100}{subsection.10.0.2}%
-\contentsline {section}{\numberline {10.1}Gesamtbewertung}{100}{section.10.1}%
-\contentsline {section}{\numberline {10.2}Ausblick}{101}{section.10.2}%
-\contentsline {section}{\numberline {10.3}Kapitelergebnis}{102}{section.10.3}%
+\contentsline {section}{\numberline {5.2}Large Language Models}{49}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Sentence Transformer}{50}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Embedding-Modell mit Triplet Loss}{51}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Learning-to-Rank mit LambdaMART}{52}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Modellauswahl}{53}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Kapitelergebnis}{53}{section.5.7}%
+\contentsline {chapter}{\numberline {6}Konzeption des Empfehlungssystems}{54}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Datenobjekte}{54}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Makroprofil}{54}{subsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.1.2}Anfrageprofil}{57}{subsection.6.1.2}%
+\contentsline {subsection}{\numberline {6.1.3}Anfrage-Kandidat-Paare, Vergleichsmerkmale und Merkmalsvektor}{59}{subsection.6.1.3}%
+\contentsline {section}{\numberline {6.2}Gesamtarchitektur und Teilprozesse}{61}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Gesamtarchitektur}{61}{subsection.6.2.1}%
+\contentsline {section}{\numberline {6.3}Kapitelergebnis}{63}{section.6.3}%
+\contentsline {chapter}{\numberline {7}Technische Umsetzung}{64}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Grundlagen der Implementierung}{64}{section.7.1}%
+\contentsline {subsection}{\numberline {7.1.1}Merkmalsmatrix und Labelvektoren}{64}{subsection.7.1.1}%
+\contentsline {subsection}{\numberline {7.1.2}Anfrage an das LambdaMART-Modell}{66}{subsection.7.1.2}%
+\contentsline {subsection}{\numberline {7.1.3}Overfitting}{69}{subsection.7.1.3}%
+\contentsline {subsection}{\numberline {7.1.4}Hyperparameter des XGBRanker}{69}{subsection.7.1.4}%
+\contentsline {section}{\numberline {7.2}Trainings- und Validierungsprozess}{70}{section.7.2}%
+\contentsline {subsection}{\numberline {7.2.1}Eingaben des XGBRankers}{70}{subsection.7.2.1}%
+\contentsline {subsection}{\numberline {7.2.2}Trainingsprozess}{71}{subsection.7.2.2}%
+\contentsline {subsection}{\numberline {7.2.3}Hyperparameteroptimierung}{76}{subsection.7.2.3}%
+\contentsline {subsection}{\numberline {7.2.4}Validierungsprozess}{76}{subsection.7.2.4}%
+\contentsline {section}{\numberline {7.3}Testprozess}{82}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Anwendungsprozess}{82}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Kapitelergebnis}{83}{section.7.5}%
+\contentsline {chapter}{\numberline {8}Evaluation des Empfehlungssystems}{84}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Evaluationsgrundlage}{84}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Ergebnisse des Validierungs- und Testprozesses}{84}{section.8.2}%
+\contentsline {subsection}{\numberline {8.2.1}Ausprägungen der Hyperparameter}{84}{subsection.8.2.1}%
+\contentsline {subsection}{\numberline {8.2.2}Konfiguration der ersten Grid Search}{85}{subsection.8.2.2}%
+\contentsline {subsection}{\numberline {8.2.3}Ergebnisse der ersten Grid Search}{86}{subsection.8.2.3}%
+\contentsline {subsection}{\numberline {8.2.4}Konfiguration der zweiten Grid Search}{88}{subsection.8.2.4}%
+\contentsline {subsection}{\numberline {8.2.5}Ergebnisse der zweiten Grid Search}{89}{subsection.8.2.5}%
+\contentsline {subsection}{\numberline {8.2.6}Grenzen des Validierungs- und Testprozesses}{91}{subsection.8.2.6}%
+\contentsline {section}{\numberline {8.3}Fehleranalyse des Grid Search}{92}{section.8.3}%
+\contentsline {subsection}{\numberline {8.3.1}Verwechslung ähnlicher Makro-Varianten}{93}{subsection.8.3.1}%
+\contentsline {subsection}{\numberline {8.3.2}Unvollständige Trainingsabdeckung}{93}{subsection.8.3.2}%
+\contentsline {subsection}{\numberline {8.3.3}Zielmakro außerhalb des Top-10-Bereichs}{93}{subsection.8.3.3}%
+\contentsline {subsection}{\numberline {8.3.4}Bewertung der Fehlerursachen}{94}{subsection.8.3.4}%
+\contentsline {section}{\numberline {8.4}Kapitelergebnis}{95}{section.8.4}%
+\contentsline {chapter}{\numberline {9}Nutzen- und Wirtschaftlichkeitsbewertung}{96}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Nutzen für die Elektrokonstruktion}{96}{section.9.1}%
+\contentsline {subsection}{\numberline {9.1.1}Bewertung anhand von Anwendungsszenarien}{97}{subsection.9.1.1}%
+\contentsline {section}{\numberline {9.2}Wirtschaftliche Betrachtung}{98}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Kapitelergebnis}{99}{section.9.3}%
+\contentsline {chapter}{\numberline {10}Fazit und Ausblick}{100}{chapter.10}%
+\contentsline {subsection}{\numberline {10.0.1}Beantwortung der Teilforschungsfragen}{100}{subsection.10.0.1}%
+\contentsline {subsection}{\numberline {10.0.2}Beantwortung der übergeordneten Forschungsfrage}{101}{subsection.10.0.2}%
+\contentsline {section}{\numberline {10.1}Gesamtbewertung}{101}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Ausblick}{102}{section.10.2}%
+\contentsline {section}{\numberline {10.3}Kapitelergebnis}{103}{section.10.3}%
 \def \@chapapp {\appendixname }
-\contentsline {chapter}{\nonumberline Literaturverzeichnis}{108}{chapter*.55}%
+\contentsline {chapter}{\nonumberline Literaturverzeichnis}{109}{chapter*.55}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

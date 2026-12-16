@@ -23,6 +23,8 @@ Die Bewertung wird anhand der folgenden Skala vorgenommen:
 Die Skala beschreibt die Eignung eines Modellansatzes hinsichtlich des jeweiligen Bewertungskriteriums.
 Die Bewertungen stellen eine begründete Einschätzung dar und ersetzen keine Evaluation anhand der in Abschnitt \ref{sec:evaluationsmetriken} beschriebenen Metriken.
 
+\newpage
+
 Folgende Kriterien werden verwendet: 
 
 \paragraph{\textbf{Datenbedarf}} 
@@ -64,6 +66,7 @@ Dieses Kriterium bewertet, wie gut ein Modellansatz das eigentliche Ziel dieser 
     \item Grund: Ein Modellansatz sollte die Bewertung und Sortierung geeigneter Makros möglichst direkt unterstützen, um den zusätzlichen Aufwand bei der Erstellung der Makro-Rangliste zu reduzieren.
 \end{itemize}
 
+\newpage
 
 \section{Large Language Models} 
 \label{sec:eignung_large_language_models} 
@@ -75,13 +78,13 @@ Hierdurch könnte die Fähigkeit eines LLMs zur Klassifikation von Texten genutz
 Eine domänenspezifische Anpassung vortrainierter Sprachmodelle ist grundsätzlich durch Fine-Tuning möglich. 
 Die Qualität einer solchen Anpassung hängt jedoch von der Repräsentation und Qualität der Trainingsdaten ab \parencite{zhao2023llmsurvey}. 
 
-Für das Fine-Tuning eines LLMs benötigt es vortrainiertes Modell, welches ausreichend Wissen für die Anwendungsdomäne enthält. 
+Für das Fine-Tuning eines LLMs benötigt es ein vortrainiertes Modell, welches ausreichend Wissen für die Anwendungsdomäne enthält. 
 In der Industriellen Domäne der Elektrokonstruktion existieren Zwar KI-gestütze Systeme zur Bauteilklassifikation und -empfehlung, jedoch sind diese meist auf spezifische Hersteller oder Bauteilarten beschränkt und 
 nicht frei verfügbar \parencite{AltiumComponentSearch2026,SiemensCapitalCopilot2026}. Für die vorliegende Arbeit steht daher kein Sprachmodell zur Verfügung, das als Ausgangspunkt für das Fine-Tuning genutzt werden könnte.
-Zudem erhöht die begrenzte Datenmenge aus Artefakt A1 das Risiko, dass das Modell welches nicht auf den Kontext der Elektrokonstruktion spezialisiert ist, die technischen Unterschiede zwischen den Makros nicht ausreichend erlernt, 
-da 1300 Trainingsbeispiele für die Anpassung von Millionen von Parametern eines LLMs eine unzureichende Menge darstellen \parencite{hastie2009elements,zhao2023llmsurvey}.
-Darüber hinaus ist die Erzeugung einer Makro-Rangliste keine Zielsetzung des Training eines LLM´s. 
-Ein LLM könnte zwar zur Erzeugung von Empfehlungen eingesetzt werden, für die direkte Optimierung einer Makro-Rangliste wäre jedoch ein nachgelagertes Verfahren erforderlich.
+Die 1300 Trainingsbeispiele aus Artefakt A1 erhöhen das Risiko, dass ein LLM welches Millionen von Parametern enthält, durch die begrenzte Datenmenge nicht ausreichend angepasst werden kann \parencite{hastie2009elements,zhao2023llmsurvey}.
+Dadurch würden die Unterschiede zwischen den Makros nicht ausreichend vom Modell erlernt werden.
+Darüber hinaus ist die Optimierung einer Makro-Rangliste keine Zielsetzung des Training eines LLM´s. 
+Ein LLM könnte zwar zur Erzeugung von Empfehlungen eingesetzt werden, für die direkte Optimierung wäre jedoch ein nachgelagertes Verfahren erforderlich.
 
 Im Hinblick auf die Bewertungskriterien ergibt sich folgende Einschätzung:
 
@@ -93,14 +96,17 @@ Im Hinblick auf die Bewertungskriterien ergibt sich folgende Einschätzung:
     \item \textbf{Eignung für das Empfehlungssystem:} gering geeignet (\textbf{-}): Die gezielte Optimierung einer Makro-Rangliste erfordert eine zusätzliche Anpassung des Modells.
 \end{itemize} 
 
+\newpage
+
 \section{Sentence Transformer} 
 \label{sec:eignung_sentence_transformer} 
 
 Auf Grundlage der in Abschnitt \ref{sec:sentence_transformers} beschriebenen Sentence Transformer können Artikel anhand ihrer Ähnlichkeit zu einer Anfrage bewertet werden.
 Die in Artefakt A1 vorhandenen Informationen liegen jedoch als technische Artikeleigenschaften im XML-Format vor. Spannungen, Ströme, Leistungen und Klassifikationen müssten daher zunächst in Text überführt werden. 
 Dies ist technisch möglich, bedeutet aber, dass bereits strukturierte und einheitenbezogene Informationen in eine sprachliche Repräsentation umgewandelt werden. 
-Die Ähnlichkeit der Embeddings berücksichtigt jedoch nicht zwangsläufig die technische Bedeutung einzelner Unterschiede. 
+Diese Umwandlung erzeugt zusätzliche Informationen in Form von Wörtern, die dazu führen können, dass technische Unterschiede zwischen den Artikeln überlagert werden. 
 So können beispielsweise zwei Motoren mit unterschiedlichen Spannungen sprachlich ähnlich beschrieben sein, obwohl sich ihre technischen Eigenschaften unterscheiden.
+Daraus könnte ein Modell falsche Ähnlichkeiten zwischen Artikeln ableiten, die in Wirklichkeit unterschiedliche technische Eigenschaften besitzen.
 Eine Makro-Rangliste kann durch die Sortierung der berechneten Ähnlichkeitswerte erstellt werden. Die Reihenfolge der Ähnlichkeitswerte wird dabei jedoch nicht anhand der Qualität der Makro-Rangliste optimiert.
 
 Im Hinblick auf die Bewertungskriterien ergibt sich folgende Einschätzung: 
@@ -112,15 +118,17 @@ Im Hinblick auf die Bewertungskriterien ergibt sich folgende Einschätzung:
     \item \textbf{Eignung für das Empfehlungssystem:} mittel geeignet (\textbf{o}): Ähnliche Kandidaten können gefunden und sortiert werden. Die Qualität der Makro-Rangliste wird jedoch nicht unmittelbar optimiert.
 \end{itemize} 
 
+\newpage
+
 \section{Embedding-Modell mit Triplet Loss} 
 \label{sec:eignung_triplet_loss} 
 
 Der in Abschnitt \ref{sec:triplet_loss} beschriebene Triplet Loss kann verwendet werden, um die Ähnlichkeit zwischen Artikeln und Makros während des Trainings zu lernen.
-Für die vorliegende Arbeit könnte ein Artikel als Anker, das ihm zugeordnete Makro als positives Beispiel und ein nicht zugeordnetes Makro als negatives Beispiel verwendet werden.
-Hierfür müssten die technischen Artikel- und Makroeigenschaften durch das Training des Embedding-Modells in einem gemeinsamen Embedding-Raum dargestellt werden.
+Für die vorliegende Arbeit könnte ein Artikel als Anker, das dem Artikel zugeordnete Makro als positives Beispiel und ein nicht zugeordnetes Makro als negatives Beispiel verwendet werden.
+Hierfür müssten die technischen Artikel- und Makroeigenschaften durch das Training eines Embedding-Modells in einem gemeinsamen Embedding-Raum dargestellt werden.
 Nach dem Training könnten die Makros anhand ihrer Ähnlichkeit zu einer Anfrage sortiert werden. 
 Die Qualität des Trainings hängt unter anderem von der Auswahl negativer Beispiele ab. Sind negative Beispiele bereits deutlich vom Anker entfernt, erzeugen sie nur einen geringen Trainingsimpuls. 
-Die Auswahl geeigneter beziehungsweise schwieriger negativer Beispiele ist daher ein wesentlicher Bestandteil triplet-basierter Trainingsverfahren \parencite{schroff2015facenet}. 
+Die Auswahl schwieriger negativer Beispiele, die dem Anker ähnlich sind, ist daher ein wesentlicher Bestandteil triplet-basierter Trainingsverfahren \parencite{schroff2015facenet}. 
 Die Makro-Rangliste entsteht anschließend durch die Sortierung der berechneten Ähnlichkeitswerte. Eine gezielte Optimierung der Ranglistenqualität erfolgt dabei nicht.
 
 Im Hinblick auf die Bewertungskriterien ergibt sich folgende Einschätzung: 
@@ -133,25 +141,28 @@ Im Hinblick auf die Bewertungskriterien ergibt sich folgende Einschätzung:
     \item \textbf{Eignung für das Empfehlungssystem:} mittel geeignet (\textbf{o}): Ähnliche Makros können anhand der Embeddings gefunden und sortiert werden. Die Ranglistenqualität wird jedoch nicht unmittelbar optimiert.
 \end{itemize} 
 
+\newpage
+
 \section{Learning-to-Rank mit LambdaMART} 
 \label{sec:eignung_learning_to_rank} 
 
 Das in Abschnitt \ref{sec:learning_to_rank} beschriebene Learning-to-Rank-Verfahren ist auf die Bewertung und Sortierung mehrerer Kandidaten innerhalb einer Rangliste ausgerichtet.
-Dies entspricht dem in Abschnitt \ref{sec:vision} definierten Ziel einer Makro-Rangliste.
+Dies entspricht der Makro-Rangliste der Vision aus Abschnitt \ref{sec:vision}.
 
-Als konkrete Umsetzung wird das in Abschnitt \ref{sec:lambdamart} beschriebene LambdaMART-Verfahren betrachtet. Dabei werden die technischen Unterschiede zwischen Artikeln und Makros verwendet, um deren geschätzte Eignung zu bewerten. 
+Als konkrete Umsetzung wird das in Abschnitt \ref{sec:lambdamart} beschriebene LambdaMART-Verfahren betrachtet. Dabei werden die technischen Unterschiede zwischen Artikeln und Makros verwendet, um deren geschätzte Eignung für eine Anfrage zu bewerten. 
 Durch die Kombination von LambdaRank und Gradient-Boosting wird die Reihenfolge der Makros innerhalb einer Rangliste gezielt optimiert.
 
 Im Hinblick auf die Bewertungskriterien ergibt sich folgende Einschätzung: 
 
 \begin{itemize} 
-    \item \textbf{Datenbedarf:} gut geeignet (\textbf{+}): Die vorhandenen Artikel-Makro-Zuordnungen können zur Bewertung der Makrokandidaten verwendet werden. Die Komplexität des Modells kann dabei an die begrenzte Trainingsmenge angepasst werden.
-    \item \textbf{Trainingsaufwand:} gut geeignet (\textbf{+}): LambdaMART basiert auf schnell trainierbaren Gradient-Boosting-Entscheidungsbäumen \parencite{burges2010lambdamart,ke2017lightgbm}. 
+    \item \textbf{Datenbedarf:} gut geeignet (\textbf{+}): Die vorhandenen Artikel-Makro-Zuordnungen können zur Bewertung der Makros verwendet werden. Die Komplexität des Modells kann dabei an die begrenzte Trainingsmenge angepasst werden.
+    \item \textbf{Trainingsaufwand:} gut geeignet (\textbf{+}): Die technischen Artikel- und Makroeigenschaften können ohne Umwandlung in Textform für den Vergleich von Makros verwendet werden.
     \item \textbf{Interpretierbarkeit:} gut geeignet (\textbf{+}): Die beim Training entstandenen Entscheidungsbäume können untersucht und hinsichtlich ihres Einflusses auf die Modellbewertung ausgewertet werden.
     \item \textbf{Skalierbarkeit:} mittel geeignet (\textbf{o}): Neue Trainingsdaten können eine erneute Anpassung des Modells erforderlich machen.
     \item \textbf{Eignung für das Empfehlungssystem} sehr gut geeignet (\textbf{++}): Das Verfahren optimiert unmittelbar die Reihenfolge der Makro-Rangliste. 
 \end{itemize}
 
+\newpage
 
 \section{Modellauswahl} 
 \label{sec:modellauswahl} 

@@ -2435,10 +2435,8 @@
     <bcf:citekey order="46" intorder="1">schroff2015facenet</bcf:citekey>
     <bcf:citekey order="47" intorder="1">Goodfellow2016DeepLearning</bcf:citekey>
     <bcf:citekey order="47" intorder="2">Hagan2014NeuralNetworkDesign</bcf:citekey>
-    <bcf:citekey order="48" intorder="1">burges2010lambdamart</bcf:citekey>
-    <bcf:citekey order="48" intorder="2">ke2017lightgbm</bcf:citekey>
-    <bcf:citekey order="49" intorder="1">hastie2009elements</bcf:citekey>
-    <bcf:citekey order="50" intorder="1">chen2016xgboost</bcf:citekey>
+    <bcf:citekey order="48" intorder="1">hastie2009elements</bcf:citekey>
+    <bcf:citekey order="49" intorder="1">chen2016xgboost</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nyt">
