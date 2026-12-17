@@ -1,30 +1,33 @@
 \chapter{Technische Umsetzung}
 \label{chap:technische_umsetzung}
 
-Die Grundlagen und Erklärungen dieses Kapitels wurden in den vorherigen Kapiteln bereits behandelt. 
-Dabei wurden die Datenobjekte Makroprofile, Anfrageprofile, Anfrage-Kandidat-Paare sowie die Vergleichsmerkmale und die Merkmalsvektoren in Kapitel~\ref{chap:konzeption_des_empfehlungssystems} erläutert.
-Die Grundlagen der Datenaufbereitung und des Datensplits wurden im Kapitel~\ref{chap:datenaufbereitung_und_datensplit} behandelt.
+Auf Grundlage des in Kapitel \ref{chap:konzeption_des_empfehlungssystems} entwickelten Prozessablaufs wird im folgenden Kapitel die technische Umsetzung des Empfehlungssystems beschrieben.
+Hierzu werden zunächst die erforderlichen Eingabedaten des LambdaMART-Modells erläutert.
+Anschließend werden der Trainings- und Validierungsprozess, der Testprozess sowie der geplante Anwendungsprozess betrachtet.
 
 \section{Grundlagen der Implementierung}
 \label{sec:grundlagen_der_implementierung}
 
+Für die Implementierung des LambdaMART-Modells werden die in Kapitel \ref{chap:konzeption_des_empfehlungssystems} beschriebenen Datenobjekte in eine für das Modell verarbeitbare Form überführt.
+Hierzu werden die Merkmalsmatrizen, Labelvektoren und Anfragekennungen sowie die verwendeten Hyperparameter erläutert.
+
 \subsection{Merkmalsmatrix und Labelvektoren}
 \label{sec:merkmalsmatrix_und_labelvektoren}
 
-Die in Abschnitt~\ref{sec:sec:anfrage_kandidat_paar_vergleichsmerkmale_und_merkmalsvektoren} erklärten Anfrage-Kandidat-Paare lassen sich in eine so genannte Merkmalsmatrix überführen.
-Diese Merkmalsmatrix wird für das Training, die Validierung und den Test des LambdaMART-Modells, sowie für die spätere Anwendung verwendet und jeweils als Trainingsmatrix \(X_{Train}\), Validierungsmatrix \(X_{Val}\) und Testmatrix \(X_{Test}\) sowie Anwendungsmatrix \(X_{Appl}\) bezeichnet.
-Die Trainingsmatrix dient dem Aufbau des Modells. Die Validierungsmatrix dient der Auswahl der Modellkonfiguration. Die Testmatrix dient ausschließlich der abschließenden Bewertung. Die Anwendungsmatrix wird für die spätere Anwendung des trainierten Modells auf neue Anfragen verwendet.
+Die in Abschnitt \ref{sec:anfrage_kandidat_paar_vergleichsmerkmale_und_merkmalsvektor} beschriebenen Anfrage-Kandidat-Paare werden für die Verarbeitung durch das LambdaMART-Modell in eine \textit{Merkmalsmatrix} überführt.
+Die Merkmalsmatrizen werden entsprechend ihres Verwendungszwecks als Trainingsmatrix \(X_{Train}\), Validierungsmatrix \(X_{Val}\) und Testmatrix \(X_{Test}\) bezeichnet. Für die spätere Anwendung ist wird die Anwendungsmatrix \(X_{Appl}\) verwendet.
+Die Trainingsmatrix dient dem Aufbau des Modells. Die Validierungsmatrix dient der Auswahl der Modellkonfiguration. Die Testmatrix dient ausschließlich der abschließenden Bewertung des Modells. Die Anwendungsmatrix wird für die spätere Anwendung des trainierten Modells auf neue Anfragen verwendet.
 Eine Merkmalsmatrix wird in Zeilen und Spalten organisiert. Jede Zeile entspricht dabei dem Merkmalsvektor eines Anfrage-Kandidat-Paares. In jeder Spalte stehen die berechneten Vergleichsmerkmale. 
 Die Trainingsmatrix enthält die Merkmalsvektoren der Anfrage-Kandidaten-Paare\_Training. Entsprechend enthalten die Validierungsmatrix, die Testmatrix und die Anwendungsmatrix die Merkmalsvektoren der Anfrage-Kandidaten-Paare\_Validation, Anfrage-Kandidaten-Paare\_Test und Anfrage-Kandidat-Paare\_Anwendung.
 Dieser Aufbau in Matrixform stellt sicher, dass die Vergleichsmerkmale in gleicher Form angeordnet sind. Dadurch können beliebig viele Merkmalsvektoren mit gleichem Aufbau der Vergleichsmerkmale der Merkmalsmatrix hinzugefügt werden. 
-Das LambdaMART-Modell kann dann das Wissen aus den Vergleichsmerkmalen Zeile für Zeile lernen und auf neue Anfrage-Kandidat-Paare anwenden.
-Für das Training, die Validierung und den Test werden jeder Matrixzeile zusätzlich ein Labelvektor zugeordnet, welcher die Relevanz des Anfrage-Kandidat-Paares dieser Zeile beschreibt.
-Diese Relevanz wird im weiteren als Kandidatenrelevanz bezeichnet.
+Für das Training, die Validierung und den Test wird jeder Matrixzeile ein Eintrag aus dem zugehörigen \textit{Labelvektor} zugeordnet.
+Dieser Eintrag beschreibt die \textit{Kandidatenrelevanz} des jeweiligen Anfrage-Kandidat-Paares.
+Das LambdaMART-Modell lernt anhand der Vergleichsmerkmale und Kandidatenrelevanzen, wie die Anfrage-Kandidat-Paare innerhalb einer Anfrage bewertet werden sollen.
 Die Labelvektoren werden entsprechend ihres Verwendungszwecks als Trainingslabelvektor \(y_{Train}\), 
 Validierungslabelvektor \(y_{Val}\) sowie Testlabelvektor \(y_{Test}\) bezeichnet. 
 
-Die Kandidatenrelevanz im Labelvektor wird dabei durch eine numerische Bewertung in hierarchischer Form ausgedrückt.
-Bei der hierarchischen Bewertung wird berücksichtigt, dass ein Motor-Makro derselben Familie fachlich näher am Makroprofil liegt als ein nicht verwandtes Makro.
+Die Kandidatenrelevanz wird durch eine hierarchische Bewertung mit den Werten 0, 1, 2 und 4 ausgedrückt.
+Dabei wird berücksichtigt, ob ein Makrokandidat derselben Klasse, Familie oder Variante wie das zugeordnete Makro der Anfrage angehört.
 Diese Bewertung ergibt sich aus der Makrobezeichnung und soll anhand des Beispiels M1\_F1\_V1 erläutert werden: 
 
 \begin{itemize}
@@ -96,7 +99,7 @@ Die Anwendungsmatrix wird ohne zugehörigen Labelvektor gebildet, da dieser zum 
     \node[font=\bfseries\normalsize] at (6,10.8) {Trainingslabelvektor $\mathbf{y}_{Train}$}; 
     \node[font=\bfseries\normalsize] at (6,10.1) {Kandidatenrelevanzen};
     \node[labelrow] (y1) at (6,8.5) {$4$}; 
-    \node[labelrow] (y2) at (6,7.0) {$2$}; 
+    \node[labelrow] (y2) at (6,7.0) {$0$}; 
     \node[labelrow] (y3) at (6,5.5) {$1$}; 
     \node[labelrow] (y4) at (6,1.5) {$0$}; 
     \node[labelrow] (y5) at (6,0.0) {$4$}; 
@@ -127,7 +130,7 @@ Die Anwendungsmatrix wird ohne zugehörigen Labelvektor gebildet, da dieser zum 
 
    
     \node[ draw, rounded corners, fill=orange!10, align=center ] (finalX) at (0,-6.5) { $\mathbf{X}_{Train}= \left[ \begin{array}{ccc} 1 & 1 & 1\\ 0 & 0 & 0\\ 0 & 0 & 1\\ 0 & 0 & 0\\ 1 & 1 & 1\\ 0 & 1 & 0 \end{array} \right]$ };
-    \node[ draw, rounded corners, fill=green!10, align=center ] (finalY) at (6.0,-6.5) { $\mathbf{y}_{Train}= \left[ \begin{array}{c} 4\\ 2\\ 1\\ 0\\ 4\\ 1 \end{array} \right]$ };
+    \node[ draw, rounded corners, fill=green!10, align=center ] (finalY) at (6.0,-6.5) { $\mathbf{y}_{Train}= \left[ \begin{array}{c} 4\\ 0\\ 1\\ 0\\ 4\\ 1 \end{array} \right]$ };
 
     \node[ font=\normalsize, align=center ] at (-2.0,-3.5) {Zusammenführen\\aller\\Vergleichsmerkmale}; 
     \node[ font=\normalsize, align=center ] at (4.0,-3.5) {Zusammenführen\\alle\\Kandidatenrelevanzen};
@@ -145,6 +148,7 @@ Die Anwendungsmatrix wird ohne zugehörigen Labelvektor gebildet, da dieser zum 
     Der zugehörige Eintrag im Labelvektor beschreibt die Kandidatenrelevanz derselben Zeile. Die Farben kennzeichnen die einzelnen Vergleichsmerkmale und veranschaulichen deren Übertragung aus den Merkmalsvektoren in die Trainingsmatrix. } 
     \label{fig:trainingsmatrix_trainingslabelvektor} \end{figure}
   
+\newpage
 
 \subsection{Anfrage an das LambdaMART-Modell}
 \label{sec:anfrage_an_das_lambdamart_modell}
@@ -152,10 +156,10 @@ Die Anwendungsmatrix wird ohne zugehörigen Labelvektor gebildet, da dieser zum 
 Um eine Anfrage \(q\) an das LambdaMART-Modell übergeben zu können, wird das Anfrageprofil von \(q\) mit allen Makroprofilen aus dem Suchraum\_Makroprofile kombiniert. 
 Dadurch werden für eine Anfrage \(q\) alle möglichen Kombinationen der Anfrage-Kandidat-Paare für \(q\) gebildet. 
 Für jedes Anfrage-Kandidat-Paar von \(q\) wird anschließend ein Merkmalsvektor für die Merkmalsmatrix erstellt.
-Damit das LambdaMART-Modell die Merkmalsvektoren der Anfrage \(q\) korrekt zuordnen kann, erhält jede Matrixzeile eine Anfragekennung \(qid\).
+Damit das LambdaMART-Modell die Merkmalsvektoren einer Anfrage \(q\) zuordnen kann, erhält jede Matrixzeile eine \textit{Anfragekennung} \(qid\).
 Diese Anfragekennung wird für Training \(qid_{Train}\), Validierung \(qid_{Val}\) und Test \(qid_{Test}\) verwendet 
 Alle Matrixzeilen mit derselben Anfragekennung bilden eine \textit{Rankinggruppe}. 
-Damit weiß das LambdaMART-Modell später, welche Merkmalsvektoren zu welcher Anfrage \(q\) gehören und somit für das Ranking innerhalb von \(q\) berücksichtigt werden müssen.
+Dadurch kann das LambdaMART-Modell die Kandidaten derselben Anfrage gemeinsam bewerten und deren Reihenfolge innerhalb der Rankinggruppe lernen.
 Die Rankinggruppe bildet zugleich die Begrenzung für die paarweisen Vergleiche des LambdaMART-Modells. 
 Dabei werden nur Anfrage-Kandidat-Paare miteinander verglichen, die zu derselben Anfrage \(q\) gehören. Anfrage-Kandidat-Paare unterschiedlicher Anfragen werden nicht paarweise miteinander verglichen.
 
@@ -174,7 +178,7 @@ Dabei werden nur Anfrage-Kandidat-Paare miteinander verglichen, die zu derselben
 
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % ANFRAGEPROFIL %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
 
-        \node[input] (query) at (-4.2,13.0) { Anfrageprofil $q$ }; 
+        \node[input] (query) at (-4.2,13.0) { Anfrageprofil von $q$ }; 
 
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % MAKROPROFILE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
 
@@ -263,20 +267,18 @@ Dabei werden nur Anfrage-Kandidat-Paare miteinander verglichen, die zu derselben
 \subsection{Overfitting}
 \label{sec:overfitting}
 
-Overfitting bezeichnet das auswendig lernen einens Datensatzes durch ein Modell, wodurch die Fähigeit des Modells, das erlernte Wissen auf neue und unbekannte Anfragen zu übertagen abnehmen würde, da zu wenig \enquote{Wissenslücken} im Modell vorhanden sind.
-Diese \enquote{Wissenslücken} werden benötigt, um ein Maß an Entscheidungsfreiheit dem Modell zu überlassen, sodass zwischen Makro A oder B oder C das passende Makro gewählt werden kann, ohne dass dabei nur das best bekannte Makro aus dem Datensatz gewählt wird.
-Bei zu großen \enquote{Wissenlücken} hätte das Modell zuwenig Wissen um ein passendes Makro für eine neue Anfrage zu finden \cite{hastie2009elements}.
-
-
+\textit{Overfitting} bezeichnet eine zu sarke Anpassung eines Modells an die verwendeten Trainingsdaten.
+Dabei lernt das Modell nicht nur allgemeine Zusammenhänge, sondern auch einzelne Besonderheiten der Trainingsbeispiele.
+Dies kann dazu führen, dass das Modell auf den Trainingsdaten gute Ergebnisse erzielt, die erlernten Zusammenhänge jedoch nur eingeschränkt auf unbekannte Anfragen übertragen kann \parencite{hastie2009elements}.
 
 \subsection{Hyperparameter des XGBRanker} 
 \label{sec:hyperparameter_xgbranker} 
 
-Die konkrete Umsetzung von LambdaMART erfolgt über den \texttt{XGBRanker} der Bibliothek XGBoost. 
-Die Auswahl dieses Verfahrens erfolgt aufgrund der integrierten Regularisierungsmechanismen, sogenannte Hyperparameter, welche ein Overfitting bei begrenzten Datensätzen reduzieren können.
-Ein weiterer Vorteil des XGBRankers ist die integrierte Unterstützung des Ziels eine Makro-Rangliste zu optimieren. Hierfür wird das sogenannte \texttt{rank:ndcg} Lernziel verwendet \cite{chen2016xgboost}.
-\texttt{rRank:ndcg} stellt einen Parameter bereit, mit dem die Optimierung der vorderen Positionen der Makro-Rangliste in den Vordergrund gestellt werden kann. Es ist nicht wichtig, welches Makro auf Platz 120 oder 150 steht, 
-sondern ob das richtige Makro in den ersten 10 Beispielen vorkommt. 
+Die konkrete Umsetzung des LambdaMART-Verfahrens erfolgt über den \texttt{XGBRanker} der Bibliothek XGBoost.
+Für die Optimierung der Makro-Rangliste wird das Lernziel \texttt{rank:ndcg} verwendet \parencite{chen2016xgboost}.
+Dieses berücksichtigt insbesondere die Auswirkungen von Fehlplatzierungen auf die Qualität der Rangliste.
+Zur Anpassung des XGBRankers an die vorhandene Datenbasis stehen verschiedene Hyperparameter zur Verfügung.
+Diese beeinflussen unter anderem die Lernfähigkeit und das Overfitting-Risiko des Modells.
 Um den XGBRanker an den Datensatz anzupassen stellen die folgenden Hyperparameter mehrere Einstellmöglichkeiten bereit:
 
 \begin{itemize}
@@ -292,8 +294,8 @@ Um den XGBRanker an den Datensatz anzupassen stellen die folgenden Hyperparamete
 Bei einer großen Lernrate würde bei jedem neuen Entscheidnungsbaum im Gradient-Boosting ein hoher Wissenszuwachs erfolgen. Dadurch können detailiertere Unterscheidungsmerkmale zwischen Makros wie Spannung 380V versus Spannung 400V übersehen werden.
 Eine zu kleinere Lernrate verlängernt den Lernprozess. Ist diese zu klein würde der Lernprozess unnötig lange dauern, was wiederum die Kosten für die Entwicklung erhöt.
 
-\item \texttt{max\_depth}: Mit dem Parameter \texttt{max\_depth} kann die maximale Tiefe eines Entscheidungsbaums begrenzt werden. Je nach Tiefe können dadurch mehrer oder weniger technische Artikel- und Makroeigenschaften gelernt werden.
-Dadurch kann das Overfitting-Risiko an ein Makro mit nur einem Artikel als Wissensgrundlage verringert werden, da dieses Makro weniger Schritte im Gradient-Boosting benötig um den Artikel zu erlenen als ein Makro mit 10 Artikeln als Wissensgrundlage.
+\item \texttt{max\_depth}: Mit dem Parameter \texttt{max\_depth} kann die maximale Tiefe eines Entscheidungsbaums begrenzt werden. Je nach Tiefe können dadurch mehr oder weniger technische Artikel- und Makroeigenschaften gelernt werden.
+Dadurch kann das Overfitting-Risiko an ein Makro mit nur einem Artikel als Wissensgrundlage verringert werden, da für dieses Makro weniger Schritte im Gradient-Boosting benötigt werden, um den Artikel zu erlenen als fürein Makro mit 10 Artikeln als Wissensgrundlage.
 
 % \item \texttt{subsample}: Der Parameter \texttt{subsample} bestimmt den Anteil der Matrixzeilen einer Rankinggruppe die für einen Entscheidungsbaum verwendet werden können.
 % Hierdurch lässt sich die Abhängigkeit einer Anfrage \(q\) von den Makroprofilen innerhalb der Rankinggruppe einstellen. Dadurch kann das Overfitting-Risiko auf auf die Rankinggruppe reduziert werden.
@@ -326,10 +328,9 @@ Da viele Makros nur wenige zugeordnete Artikel besitzen, verhindert dieser Param
 % während \texttt{hist} und \texttt{gpu\_hist} effizienter arbeiten, jedoch ungenauer sind.
 % Die Methode \texttt{auto} wählt automatisch die am besten geeignete Methode basierend auf der verfügbaren Hardware und den Daten aus.
 
-
-
 \end{itemize}
 
+\newpage
 
 \section{Trainings- und Validierungsprozess} 
 \label{sec:trainings_und_validierungsprozess} 
@@ -340,11 +341,11 @@ Dieser Prozess wird für mehrere Modellkonfigurationen wiederholt, um die für d
 
 \subsection{Eingaben des XGBRankers} 
 
-Die Eingaben des \texttt{XGBRankers} bestehen aus der Trainingsmatrix \(X_{Train}\), dem Trainingslabelvektor \(y_{Train}\) und den Anfragekennungen \(qid_{Train}\), sowie der Validierungsmatrix \(X_{Val}\) und den Anfragekennungen \(qid_{Val}\). 
-Durch die Anfragekennung \(qid_{Train}\) erkennt der \texttt{XGBRanker}, welche Merkmalsvektoren innerhalb derselben Anfrage im Training miteinander verglichen werden müssen. 
+Die Eingaben des \texttt{XGBRankers} bestehen aus der Trainingsmatrix \(X_{Train}\), dem Trainingslabelvektor \(y_{Train}\) und den Anfragekennungen \(qid_{Train}\).
+Für die anschließende Validierung werden die Validierungsmatrix \(X_{Val}\), der Validierungslabelvektor \(y_{Val}\) und die Anfragekennungen \(qid_{Val}\) verwendet.
 
-Um die Modellparameter des XGBRanker nach dem Training im Validationsprozess zu optimieren werden unbekannte Anfrage-Kandidat-Paare benötigt, mit denen die Gerneralisierungsfähigkeit des Rankers beurteilt werden kann.
-Diese unbekannten Anfrage-Kandidat-Paare werden in der Validierungsmatrix \(X_{Val}\) bereitgestellt. Die Validierungsmatrix wird durch die Kombination aus Validierungsanfragen mit den Makroprofile aus dem Suchraum\_Makroprofile erstellt.
+Um die Modellparameter des XGBRanker nach dem Training im Validationsprozess zu optimieren werden unbekannte Anfrage-Kandidat-Paare aus der Validierungsmatrix benötigt, mit denen die Gerneralisierungsfähigkeit des Rankers beurteilt werden kann.
+Die Validierungsmatrix wird durch die Kombination aus Validierungsanfragen mit den Makroprofile aus dem Suchraum\_Makroprofile erstellt.
 
 \subsection{Trainingsprozess} 
 
@@ -354,10 +355,25 @@ Eine Modellkonfiguration umfasst eine festgelegte Kombination der zuvor beschrie
 
 Zunächst werden für eine Rankinggruppe einer Anfrage \(q\) die Vergleichsmerkmale aus der Trainingsmatrix \(X_{Train}\) in Entscheidungsregeln für einen Entscheidungsbaum überführt.
 Eine Entscheidungsregel kann dabei beispielsweise festlegen, dass die Spannung 400V für ein Anfrage-Kandidat-Paar der Rankinggruppe erforderlich ist. Dies geschieht für alle Vergleichsmerkmale der Anfrage-Kandidat-Paare innerhalb der Rankinggruppe.
-Als Nächstes werden alle Entscheidungsregeln sowie die Kandidatenrelevanzen aus dem Trainingslabelvektor \(y_{Train}\) verwendet, um die Anfrage-Kandidat-Paare innerhalb der Rankinggruppe zu bewerten und in eine absteigend sortierte Rangliste zu Überführen.
+Als Nächstes werden alle Entscheidungsregeln sowie die Kandidatenrelevanzen aus dem Trainingslabelvektor \(y_{Train}\) verwendet, um die Anfrage-Kandidat-Paare innerhalb der Rankinggruppe zu bewerten und in eine absteigend sortierte Rangliste zu überführen.
 Diese Rangliste wird im weiteren Verlauf als Kandidatenrangliste\_Training bezeichnet.
-Angenommen in der Rankinggruppe einer Trainingsanfrage \(q_{Train}\) gibt es drei Anfrage-Kandidat-Paare. Paar 1 besitzt die Kandidatenrelevanz 4 mit dem Makroprofil A, Paar 2 die Kandidatenrelevanz 2 mit dem Makroprofil B und Paar 3 die Kandidatenrelevanz 1 mit dem Makroprofil C.
-In der Trainingsanfrage \(q_{Train}\) sind die Werte 400V, 5A und 2000W enthalten. Makroprofil A enthält die Werte 230V, 5A und 1150W. Makroprofil B enthält die Werte 400V, 3A und 1500W. Makroprofil C enthält die Werte 400V, 5A und 2000W.
+Angenommen in der Rankinggruppe einer Trainingsanfrage \(q_{Train}\) gibt es drei Anfrage-Kandidat-Paare:
+
+\begin{itemize}
+    \item Paar 1 besitzt die Kandidatenrelevanz 4 mit dem Makroprofil A
+    \item Paar 2 besitzt die Kandidatenrelevanz 2 mit dem Makroprofil B
+    \item Paar 3 besitzt die Kandidatenrelevanz 1 mit dem Makroprofil C
+\end{itemize}
+
+In der Trainingsanfrage \(q_{Train}\) sind die Werte 400V, 5A und 2000W enthalten. 
+Die einzelnen Makroprofile enthalten die folgenden Werte:
+
+\begin{itemize}
+    \item Makroprofil A enthält die Werte 230V, 5A und 1150W.
+    \item Makroprofil B enthält die Werte 400V, 3A und 1200W.
+    \item Makroprofil C enthält die Werte 400V, 5A und 2000W.
+\end{itemize}
+
 Zunächst werden die Kandidatenrelevanzen sortiert. Der XGBRanker verwendet hierfür das Pairwise-Prinzip (vergleiche Kapitel \ref{sec:pairwise_prinzip}).
 Aus der Sortierung der Kandidatenrelevanzen ergibt sich zunächst folgende Soll-Rangliste: 
 
@@ -369,7 +385,7 @@ Aus der Sortierung der Kandidatenrelevanzen ergibt sich zunächst folgende Soll-
 
 
 Die Vergleichsmerkmale zeigen jedoch eine andere technische Übereinstimmung. Makroprofil C stimmt bei Spannung, Stromstärke und Leistung vollständig mit der Anfrage überein. Makroprofil B stimmt nur bei der Spannung überein. 
-Makroprofil A stimmt nur bei der Stromstärke überein. Auf Grundlage der bisher gelernten Entscheidungsregeln kann der \texttt{XGBRanker} deshalb folgende Relevanzscores berechnen: 
+Makroprofil A stimmt nur bei der Stromstärke überein. Auf Grundlage der bisher gelernten Entscheidungsregeln kann der \texttt{XGBRanker} beispielsweise die folgende Relevanzscores berechnen: 
 
 \begin{enumerate} 
     \item Makroprofil C mit dem Relevanzscore 2,5, 
@@ -500,7 +516,7 @@ Ein Entscheidungsbaum wird dabei nicht für eine einzelne Trainingsanfrage \(q_{
 Dadurch können die erlernten Entscheidungsregeln später auch auf unbekannte Anfragen übertragen werden. Die endgültigen Relevanzscore\_Training-Werte werden innerhalb jeder Rankinggruppe absteigend sortiert. 
 Dadurch entsteht für jede Trainingsanfrage eine Kandidatenrangliste\_Training. 
 Der \texttt{XGBRanker} lernt somit nicht die Artikel- oder Makrodateien unmittelbar. Er lernt den Zusammenhang zwischen den Vergleichsmerkmalen der Anfrage-Kandidat-Paare und den durch den Trainingslabelvektor vorgegebenen Kandidatenrelevanzen. 
-Die folgende Abbildung \ref{fig:xgbranker_lambda_korrektur}veranschaulicht die Korrektur der Fehlplatzierungen anhand eines Entscheidungsbaums mit der optimalen Modellkonfiguration für einen Datensatz.
+Die folgende Abbildung \ref{fig:xgbranker_lambda_korrektur} veranschaulicht die Korrektur der Fehlplatzierungen anhand eines Entscheidungsbaums mit der optimalen Modellkonfiguration für einen Datensatz.
 
 \begin{figure}[H] \centering \begin{adjustbox}{ max width=\textwidth, max totalheight=0.82\textheight, keepaspectratio, center } 
     \begin{tikzpicture}[ >=Stealth, font=\Large, 
