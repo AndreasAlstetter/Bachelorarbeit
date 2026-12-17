@@ -691,22 +691,24 @@ Die zusammengeführten Baumbeiträge erzeugen schließlich die korrigierte Reihe
 
 % Grid Erklärung
 
-Bei der Hyperparameteroptimierung werden zunächst mehrere Konfigurationen von Hyperparametern festgelegt. Die Hyperparameteroptimierung erfolgt in einzelnen Durchläufen dem sogenannten \textit{Grid Search}-Verfahren.
-Beim \textit{Grid Search}-Verfahren wird jede festgelegte Konfiguration von Hyperparametern in einem einzelnen Durchlauf nacheinander ausprobiert.
-Mit jeder einzelnen Konfiguration wird dann ein kompletter Trainingsprozess durchgeführt. Die Trainingsmatrix \(X_{Train}\), der Trainingslabelvektor \(y_{Train}\), die Anfragekennungen \(qid_{Train}\) bleiben dabei unverändert, 
-nur die Hyperparameter unterscheiden sich. Hierdurch entstehen unterschiedliche XGBRanker-Modelle, die sich ausschließlich durch die gewählten Hyperparameter unterscheiden.
+Zur Hyperparameteroptimierung wird das \textit{Grid-Search-Verfahren} verwendet.
+Hierbei werden mehrere festgelegte Hyperparameterkonfigurationen nacheinander trainiert und bewertet.
+Jede Konfiguration bildet dabei einen eigenen Trainingsdurchlauf. 
+
+Die Trainingsmatrix \(X_{Train}\), der Trainingslabelvektor \(y_{Train}\), die Anfragekennungen \(qid_{Train}\) bleiben dabei unverändert. 
+Hierdurch entstehen unterschiedliche XGBRanker-Modelle, die sich ausschließlich durch die gewählten Hyperparameter unterscheiden.
 Die Hyperparameteroptimierung dient dazu, ein Verhältnis zwischen Lernfähigkeit und Generalisierungsfähigkeit zu bestimmen. Eine zu einfache Konfiguration kann Unterschiede zwischen ähnlichen Makros nicht ausreichend erkennen. 
 Eine zu komplexe Konfiguration kann dagegen einzelne Trainingsartikel auswendig lernen und zum Overfitting führen. 
-Nach jedem Durchlauf des Grid Search wird die erzeugte Modellkonfiguration im Validierungsprozess bewertet. Anschließend wird die nächste Modellkonfiguration ausprobiert.
+Nach jedem Durchlauf des Grid Search wird die erzeugte Modellkonfiguration im Validierungsprozess bewertet. Anschließend wird die nächste Modellkonfiguration trainiert.
 
 \subsection{Validierungsprozess} 
 \label{sec:validierungsprozess}
 
 Im Validierungsprozess werden die Entscheidungsbäume nicht weiter angepasst, sondern die erzeugte Modellkonfiguration der Hyperparmeteroptimierung anhand der Validierungsmatrix \(X_{Val}\) bewertet.
-Die Validierungsmatrix enthält dabei die Anfrage-Kandidat-Paar-\_Validierung, welche im Trainingsprozess vom Aufbau der Entscheidungsbäume getrennt sind.
-Durch diese Trennung wird geprüft, ob der trainierte XBGRanker die erlernten Zusammenhänge zwischen den Traingsanfragen und den Anfrage-Kandidat-Paar-\_Training auf unbekannte Anfragen übertragen kann.
+Die Validierungsmatrix enthält dabei die Anfrage-Kandidat-Paare\_Validierung, welche im Trainingsprozess vom Aufbau der Entscheidungsbäume getrennt sind.
+Durch diese Trennung wird geprüft, ob der trainierte XBGRanker die erlernten Zusammenhänge zwischen den Traingsanfragen und den Anfrage-Kandidat-Paaren\_Training auf unbekannte Anfragen übertragen kann.
 
-Der trainierte \texttt{XGBRanker} berechnet zunächst für jede Zeile der Validierungsmatrix einen \textit{Relevanzscore\_Validierung}.
+Der trainierte \texttt{XGBRanker} berechnet zunächst für jede Zeile der Validierungsmatrix einen Relevanzscore\_Validierung.
 Anhand dieses Relevanzscore\_Validierung wird dann die absteigende Reihenfolge der Anfrage-Kandidat-Paare\_Validierung innerhalb jeder Kandidatenrangliste\_Validierung bestimmt.
 Hier entsteht der entscheidene Unterschied zum Trainingsprozess: Im Validierungsprozess wird die Kandidatenrangliste nicht durch den Validierungslabelvektor \(y_{Val}\) beeinflusst, 
 sondern ausschließlich durch die Relevanzscores des trainierten Modells bestimmt. Die Rangfolge in der Kandidatenrangliste\_Validierung spiegelt somit die vom XGBRanker erlernte Relevanz der Anfrage-Kandidat-Paare\_Training wieder.
@@ -859,20 +861,19 @@ Die erzeugte Reihenfolge \(2,4,0,1\) wird hierzu mit der idealen Reihenfolge \(4
 sondern auch, ob Makros derselben Makro-Familie und Makro-Klasse vor nicht verwandten Makros angeordnet sind. Dieser Ablauf wird für alle Rankinggruppen der Validierungsmatrix \(X_{Val}\) wiederholt. 
 
 Die gemeinsame Verwendung von Recall@k, MRR und nDCG@10 ergibt sich aus dem Ziel des Empfehlungssystems. 
-Das Empfehlungssystem soll das exakt zugeordnete Makro möglichst früh finden und gleichzeitig weitere Makros entsprechend ihrer Relevanz für die konkrete Elektrokonstruktionsaufgabe anordnen (vergleiche Kapitel \ref{sec:vision}). 
-Eine einzelne Metrik kann beide Anforderungen nicht vollständig abbilden. Recall@1 und Recall@10 prüfen, ob sich das exakte Makro zu einer Anfrage innerhalb unterschiedlich großer Auswahlbereiche befindet. 
-Das exakte Makro zu einer Anfrage wird im Folgenden als Zielmakro bezeichnet.
+Das Empfehlungssystem soll das exakte Makro möglichst früh finden und gleichzeitig weitere Makros entsprechend ihrer Relevanz für die konkrete Elektrokonstruktionsaufgabe anordnen (vergleiche Kapitel \ref{sec:vision}). 
+Das einer Anfrage exakt zugeordnete Makro wird im Folgenden als \textit{Zielmakro} bezeichnet.
 Recall@1 bewertet die direkte Empfehlung. Recall@10 bewertet, ob das Zielmakro zumindest innerhalb des für die Anwendung vorgesehenen Top-10-Bereichs gefunden wird.
 MRR berücksichtigt zusätzlich die genaue Rangposition des Zielmakros. Dadurch wird ein Zielmakro auf Rang 2 höher bewertet als ein Zielmakro auf Rang 9, obwohl beide von Recall@10 als Treffer bewertet werden. 
 nDCG@10 bewertet dagegen die Reihenfolge aller Makros innerhalb der ersten zehn Positionen. Anhand der hierarchischen Kandidatenrelevanz wird dabei berücksichtigt, 
 ob neben dem Zielmakro auch Makros derselben Makro-Familie und derselben Makro-Klasse vor nicht verwandten Makros angeordnet werden (siehe Kapitel \ref{sec:merkmalsmatrix_und_labelvektoren}).
 
-Für die Auswahl der Modellkonfiguration werden die drei Bewertungsbereiche gleichmäßig zum Validierungsscore zusammengeführt: \[ S_{Validierung} = \frac{ S_{Recall}+MRR+nDCG@10 }{3}. \]
 Die beiden Recall-Werte werden dabei zum gemeinsamen Recall-Wert \[ S_{Recall} = \frac{ Recall@1+Recall@10 }{2} \] zusammengeführt, da sie dieselbe Eigenschaft der Makro-Rangliste mit unterschiedlich großen Auswahlbereichen bewerten. 
 Würden die beiden Recall-Werte unmittelbar mit MRR und nDCG@10 gemittelt, würde Recall mit zwei Einzelwerten stärker gewichtet als die beiden anderen Metriken. Die Zusammenfassung verhindert diese Übergewichtung.
 
+Für die Auswahl der Modellkonfiguration werden die drei Bewertungsbereiche zu einem Validierungsscore zusammengeführt: \[ S_{Validierung} = \frac{ S_{Recall}+MRR+nDCG@10 }{3}. \]
+
 Die Zusammenführung zu einer Gesamtmetrik ermöglicht einen direkten Vergleich verschiedener Modellkonfigurationen, da am Ende nur ein Wert für die Auswahl der besten Konfiguration herangezogen wird. 
-Außerdem wird durch die Zusammenführung verhindert, dass eine Modellkonfiguration aufgrund eines besonders guten Einzelwertes bevorzugt wird. 
 Die beste Modellkonfiguration des XGBRankers wird als Ergebnis der Hyperparameteroptimierung ausgewählt und an den Testprozess übergeben.
 Die folgende Abbildung \ref{fig:validierungsmetriken_modellauswahl} zeigt den Prozess der Metrikbewertung und die Auswahl der besten Modellkonfiguration. 
 
@@ -968,9 +969,9 @@ MRR und nDCG@10 zusammenen den Validierungsscore. Der Validierungsscore ermögli
 \section{Testprozess} 
 \label{sec:testprozess} 
 
-Nach Abschluss der Hyperparameteroptimierung wird die im Validierungsprozess ausgewählte Modellkonfiguration im Testprozess abschließend bewertet. 
-Die Grundlagen zur Testmatrix \(X_{Test}\), zum Testlabelvektor \(y_{Test}\) und zu den Anfragekennungen \(qid_{Test}\) wurden bereits in Kapitel \ref{sec:merkmalsmatrix_und_labelvektoren} 
-und Kapitel \ref{sec:anfrage_an_das_lambdamart_modell} erläutert. 
+Nach der Hyperparameteroptimierung wird die ausgewählte Modellkonfiguration im Testprozess abschließend bewertet.
+Der Ablauf entspricht dem in Abschnitt \ref{sec:validierungsprozess} beschriebenen Validierungsprozess.
+Dabei werden die Testmatrix \(X_{Test}\), der Testlabelvektor \(y_{Test}\) und die Anfragekennungen \(qid_{Test}\) verwendet.
 
 Der Ablauf verläuft analog zum Validierungsprozess aus Kapitel \ref{sec:validierungsprozess}. Im folgenden werden nur die Unterschiede zum Validierungsprozess verdeutlicht. 
 Der ausgewählte XGBRanker berechnet für die Anfrage-Kandidat-Paare\_Test jeweils einen Relevanzscore\_Test. 
@@ -982,15 +983,15 @@ Die Validierungsdaten werden zum Vergleich der Modellkonfigurationen und zur Aus
 Der Testprozess wird einmalig nach Abschluss der Modellauswahl durchgeführt. Dadurch bleiben die Testanfragen von Training, Hyperparameteroptimierung und Modellauswahl getrennt. 
 Das Ergebnis beschreibt somit, wie gut sich die erlernten Zusammenhänge zwischen den Vergleichsmerkmalen und den Kandidatenrelevanzen auf bisher unbekannte Anfragen übertragen lassen. 
 Ein deutlich schlechteres Testergebnis gegenüber dem Validierungsergebnis kann auf ein Overfitting an die Trainings- und Validierungsdaten hinweisen. 
-Die Ergebnisse der Evaluationsmetriken des Testprozesses bilden die abschließende Bewertung der Generalisierungsfähigkeit des trainierten Empfehlungssystems.
+Die Ergebnisse des Testprozesses bilden die abschließende Bewertung der Generalisierungsfähigkeit des trainierten Empfehlungssystems.
 
 \section{Anwendungsprozess} 
 \label{sec:anwendungsprozess_technische_umsetzung} 
 
 Nach dem Testprozess wird das trainierte Empfehlungssystem für neue Anfragen bereitgestellt. Ausgangspunkt des Anwendungsprozesses ist ein technisches Datenblatt, dessen zugehöriges Makro noch nicht bekannt ist. 
-Die technischen Eigenschaften des Datenblatts werden mit der in Kapitel~\ref{chap:datenaufbereitung_und_datensplit} beschriebenen Normalisierungslogik verarbeitet. 
-Dadurch erhalten inhaltlich gleiche Angaben eine gemeinsame Darstellung. Beispielsweise werden 4kW und 4000W als dieselbe Leistung behandelt. 
-Aus den extrahierten Eigenschaften wird das in Kapitel \ref{chap:konzeption_des_empfehlungssystems} beschriebene Anfrageprofil erzeugt. Dieses enthält ausschließlich Informationen, die aus der neuen Anfrage verfügbar sind. 
+Die technischen Eigenschaften des Datenblatts werden mit der in Kapitel \ref{chap:datenaufbereitung_und_datensplit} beschriebenen Normalisierungslogik verarbeitet und in die XML-Schablone der Artikel überführt. 
+Dadurch erhalten inhaltlich gleiche Angaben eine gemeinsame Darstellung. Beispielsweise werden 4 kW und 4000 W als dieselbe Leistung behandelt. 
+Aus den extrahierten Eigenschaften wird das in Kapitel \ref{chap:konzeption_des_empfehlungssystems} beschriebene Anfrageprofil erzeugt. Dieses enthält ausschließlich Informationen, die in der neuen Anfrage verfügbar sind. 
 Eine Artikel-Makro-Zuordnung und ein Relevanzlabel liegen im Anwendungsprozess nicht vor, da das passende Makro erst ermittelt werden soll.
 Das Anfrageprofil wird mit allen Makroprofilen aus dem \texttt{Suchraum\_Makroprofile} kombiniert. Dadurch entsteht für jedes Makroprofil ein Anfrage-Kandidat-Paar.
 Die zugehörigen Vergleichsmerkmale werden analog zu Kapitel \ref{sec:anfrage_kandidat_paar_vergleichsmerkmale_und_merkmalsvektor} gebildet und zu den Merkmalsvektoren der Anwendungsmatrix zusammengeführt. 
@@ -1014,7 +1015,7 @@ Die Makro-Rangliste bildet das Ergebnis des Empfehlungssystems und stellt die na
 In diesem Kapitel wurde das Empfehlungssystem technisch umgesetzt. Die Anfrage-Kandidat-Paare wurden in Merkmalsmatrizen überführt und durch Labelvektoren sowie Anfragekennungen ergänzt. 
 Auf dieser Grundlage wurde das LambdaMART-Modell mit dem \texttt{XGBRanker} trainiert. Die Hyperparameteroptimierung erfolgte durch eine Grid Search. 
 Die Modellkonfigurationen wurden im Validierungsprozess anhand des Validierungsscores aus Recall@1, Recall@10, MRR und nDCG@10 verglichen. 
-Die ausgewählte Modellkonfiguration wurde anschließend einmalig im Testprozess auf bisher unbekannten Anfragen bewertet.
+Die ausgewählte Modellkonfiguration wurde anschließend im Testprozess auf bisher unbekannten Anfragen bewertet.
 
 Aus diesem Kapitel ergibt sich folgendes Artefakt A4, das als Ergebnis an die nächsten Kapitel übergeben wird:
 
@@ -1023,8 +1024,8 @@ Aus diesem Kapitel ergibt sich folgendes Artefakt A4, das als Ergebnis an die n�
 \end{quote} 
 \begin{itemize} 
     \item Trainings-, Validierungs-, Test- und Anwendungsmatrix, 
-    \item zugehörige Labelvektoren und Anfragekennungen, 
-    \item Implementierung des LambdaMART-Modells auf Grundlage des \texttt{XGBRanker}, 
+    \item Labelvektoren und Anfragekennungen, 
+    \item LambdaMART-Modell auf Grundlage des \texttt{XGBRanker}, 
     \item Trainingsprozess des Modells, 
     \item Validierungsprozess inklusive Hyperparameteroptimierung, 
     \item Testprozess zur Bewertung der Modellleistung auf bisher unbekannten Anfragen, 
