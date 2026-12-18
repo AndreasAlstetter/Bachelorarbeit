@@ -1,19 +1,14 @@
 \chapter{Nutzen- und Wirtschaftlichkeitsbewertung}
 \label{chap:nutzen_und_wirtschaftlichkeitsbewertung}
 
-In Kapitel \ref{chap:evaluation_des_empfehlungssystems} wurde die
-Empfehlungsqualität des entwickelten Systems bewertet.
+Auf Grundlage der Evaluationsergebnisse aus Kapitel \ref{chap:evaluation_des_empfehlungssystems} 
+wird im folgenden Kapitel der mögliche Nutzen des Empfehlungssystems für die Elektrokonstruktion untersucht.
+Hierzu werden die Auswirkungen auf den Suchaufwand und die Wiederverwendung bestehender Makros betrachtet und anschließend wirtschaftlich bewertet.
 
-In diesem Kapitel wird untersucht, welchen Einfluss das
-Empfehlungssystem auf den Suchaufwand und die Wiederverwendung
-bestehender Makros besitzt. Darauf aufbauend werden die möglichen
-wirtschaftlichen Auswirkungen mit der Ausgangsbetrachtung aus
-Kapitel \ref{sec:wirtschaftliche_auswirkungen} verglichen.
+Der Anwendungsprozess wird aufgrund der Grenzen des Empfehlungssystems aus Abschnitt \ref{sec:bewertung_der_fehlerursachen} praktisch nur eingeschränkt bewertet, 
+da eine zuverlässige Vorhersage für alle Makroprofile nicht gewährleistet werden kann und somit nur ein eingeschränkter praktischer Nutzen des Systems möglich ist. 
 
-Die Bewertung erfolgt anhand von Anwendungsszenarien, da die
-tatsächliche Suchzeit und Wiederverwendung innerhalb dieser Arbeit
-nicht praktisch gemessen wurden.
-
+Um den möglichen Nutzen des Empfehlungssystems dennoch zu bewerten, werden im Folgenden beispielhafte Anwendungsszenarien betrachtet.
 
 \section{Nutzen für die Elektrokonstruktion}
 \label{sec:nutzen_fuer_die_elektrokonstruktion}
@@ -25,18 +20,16 @@ Im Anwendungsprozess ist das Zielmakro nicht bekannt. Deshalb kann der Nutzer ni
 die vom Modell geschätzte Kandidatenrelevanz und stellt keine Bestätigung der fachlichen Richtigkeit dar. Jedes vorgeschlagene Makro muss daher anhand des Datenblatts und der Anforderungen der
 Elektrokonstruktionsaufgabe geprüft werden.
 
-Die Testergebnisse aus Kapitel \ref{chap:evaluation_des_empfehlungssystems} zeigen, dass das Zielmakro bei 40 der 147 Testanfragen auf Rang 1 und bei weiteren 38 Testanfragen auf den Rängen 2 bis 10 steht. Damit
-befindet sich das Zielmakro bei insgesamt 78 Testanfragen beziehungsweise 53,1\,\% innerhalb des Top-10-Bereichs. 
+Die Testergebnisse aus Kapitel \ref{chap:evaluation_des_empfehlungssystems} zeigen, 
+dass das bekannte Zielmakro bei 40 der 147 Artikelanfragen auf Rang 1 und bei weiteren 38 Anfragen auf den Rängen 2 bis 10 steht.
+Damit befindet sich das Zielmakro bei insgesamt 78 Testanfragen beziehungsweise 53,1\,\% innerhalb des Top-10-Bereichs. 
 
-Der mögliche Nutzen liegt deshalb nicht in einer automatischen Übernahme des erstplatzierten Makros, sondern in einer priorisierten Vorauswahl. Befindet sich ein geeignetes Makro auf einer vorderen
-Position, kann es von den Elektrokonstrukteuren früher gefunden werden. Die Makro-Rangliste kann außerdem die Sichtbarkeit bereits vorhandener
-Makros erhöhen und dadurch deren Wiederverwendung unterstützen. Ob sich die Suchzeit oder die Wiederverwendungsquote dadurch tatsächlich verbessert, wurde innerhalb dieser Arbeit nicht praktisch gemessen.
-Der mögliche Nutzen wird deshalb im Folgenden anhand von Anwendungsszenarien bewertet.
-
-\subsection{Bewertung anhand von Anwendungsszenarien} 
-\label{sec:bewertung_anhand_anwendungsszenarien} 
-
-Um den möglichen Einfluss auf die Suchzeit abzuschätzen, werden drei Anwendungsszenarien gebildet. Die Szenarien unterscheiden sich in der angenommenen Dauer der fachlichen Prüfung und der weiterführenden
+Der mögliche Nutzen liegt deshalb nicht in einer automatischen Übernahme des erstplatzierten Makros, sondern in einer priorisierten Vorauswahl. 
+Befindet sich ein fachlich geeignetes Makro auf einer vorderen Position, kann sich der Aufwand für dessen Suche und Auswahl verringern.
+Die Makro-Rangliste kann außerdem die Sichtbarkeit bereits vorhandener Makros erhöhen und dadurch deren Wiederverwendung unterstützen. 
+Ob sich die Suchzeit oder die Wiederverwendungsquote dadurch tatsächlich verbessert, wurde innerhalb dieser Arbeit nicht praktisch gemessen.
+Um den möglichen Einfluss auf die Suchzeit dennoch abzuschätzen, werden drei Anwendungsszenarien gebildet. 
+Die Szenarien unterscheiden sich in der angenommenen Dauer der fachlichen Prüfung und der weiterführenden
 Makrosuche. Die in Abschnitt~\ref{sec:wirtschaftliche_auswirkungen} angenommene Suchzeit von fünf Minuten bildet dabei den Ausgangswert ohne Empfehlungssystem.
 
 Tabelle~\ref{tab:anwendungsszenarien_suchzeit} stellt die verwendeten Annahmen dar.
@@ -129,8 +122,8 @@ einer Verringerung um 1,61 Minuten beziehungsweise 32,1\,\%.
 Die wirtschaftliche Ausgangsbetrachtung aus Abschnitt \ref{sec:wirtschaftliche_auswirkungen} nimmt eine Suchzeit von fünf Minuten je Makro an. Bei 100 Makros je Projekt und
 50 Projekten je Jahr ergeben sich 5.000 Makrosuchen. Mit einem Stundensatz von 80~Euro entstehen dadurch jährliche Personalkosten von rund 33.333 Euro.
 
-Die in Abschnitt \ref{sec:bewertung_anhand_anwendungsszenarien} berechneten Suchzeiten werden verwendet, um diese Ausgangsbetrachtung an die Testergebnisse des Empfehlungssystems
-anzupassen. Die jährlichen Personalkosten ergeben sich aus:
+Die in Abschnitt \ref{sec:nutzen_fuer_die_elektrokonstruktion} berechneten Suchzeiten werden verwendet, 
+um die wirtschaftlichen Auswirkungen der Anwendungsszenarien abzuschätzen. Die jährlichen Personalkosten ergeben sich aus:
 
 \[
 K_{\mathrm{Personal}}
@@ -191,12 +184,15 @@ Tabelle \ref{tab:wirtschaftliche_bewertung} stellt die Ergebnisse der Anwendungs
     \end{tabular}
 \end{table}
 
-Im konservativen Szenario sinken die jährlichen Personalkosten um 6.508 Euro. Nach Abzug der Betriebs- und Wartungskosten verbleibt eine Nettoeinsparung von 2.508 Euro. Die Entwicklungskosten würden sich damit nach rund 15,9 Jahren ausgleichen.
+Im konservativen Szenario sinken die jährlichen Personalkosten um 6.508 Euro. Nach Abzug der Betriebs- und Wartungskosten verbleibt eine Nettoeinsparung von 2.508 Euro. 
+Die Entwicklungskosten würden sich damit nach 15,9 Jahren ausgleichen.
 
-Im realistischen Szenario sinkt die mittlere Suchzeit auf 3,39 Minuten. Daraus ergeben sich Personalkosten von rund 22.630 Euro und eine Nettoeinsparung von 6.703 Euro pro Jahr. Die Amortisationsdauer beträgt damit rund 6,0 Jahre.
+Im realistischen Szenario sinkt die mittlere Suchzeit auf 3,39 Minuten. 
+Daraus ergeben sich Personalkosten von rund 22.630 Euro und eine Nettoeinsparung von 6.703 Euro pro Jahr. Die Amortisationsdauer beträgt damit 6,0 Jahre.
 
-Im optimistischen Szenario sinkt die mittlere Suchzeit auf 3,00 Minuten. Nach Abzug der jährlichen Betriebs- und Wartungskosten verbleibt eine Nettoeinsparung von 9.333 Euro. 
-Die Entwicklungskosten würden sich in diesem Fall nach rund 4,3 Jahrenausgleichen.
+Im optimistischen Szenario sinkt die mittlere Suchzeit auf 3,00 Minuten. 
+Nach Abzug der jährlichen Betriebs- und Wartungskosten verbleibt eine Nettoeinsparung von 9.333 Euro. 
+Die Entwicklungskosten würden sich in diesem Fall nach 4,3 Jahren ausgleichen.
 
 
 \section{Kapitelergebnis} 
@@ -215,8 +211,6 @@ das nachfolgenden Kapitel übergeben wird:
 \begin{itemize}
     \item priorisierte Vorauswahl vorhandener Makros als möglicher
           Nutzen für die Elektrokonstruktion,
-    \item Zielmakro bei 53,1\,\% der Testanfragen innerhalb der
-          ersten zehn Positionen,
     \item mögliche Verringerung der mittleren Suchzeit um 0,98 bis
           2,00 Minuten je Makro,
     \item mögliche jährliche Nettoeinsparung zwischen 2.508 und

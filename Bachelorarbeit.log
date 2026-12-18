@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.4.27)  17 DEC 2026 19:54
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.4.27)  18 DEC 2026 12:08
  restricted system commands enabled.
  file:line:error style messages enabled.
 **"c:/Users/alstetter/OneDrive - GROBGroup/Documents/Sys_Engineering/Bachelorar
@@ -2961,43 +2961,27 @@ Underfull \hbox (badness 3579) in paragraph at lines 853--853
 chapter 8.
 Package biblatex Info: Reference segment=9 on input line 1.
 Package biblatex Info: Setting label 'refsegment:09' on input line 1.
-
-LaTeX Warning: Reference `sec:validierungsansätze' on page 82 undefined on inp
-ut line 6.
-
 [82
 
-] [83] [84] [85]
-Overfull \hbox (33.51704pt too wide) in paragraph at lines 166--168
-[]\TU/TeXGyreTermesX(0)/m/n/12 Aus den vier Wer-ten für \TU/newtxtt/b/n/12 max_
-depth\TU/TeXGyreTermesX(0)/m/n/12 , vier Wer-ten für \TU/newtxtt/b/n/12 lear-ni
-ng_ra-te\TU/TeXGyreTermesX(0)/m/n/12 , fünf Wer-ten für \TU/newtxtt/b/n/12 min
-_child_weight\TU/TeXGyreTermesX(0)/m/n/12 ,
- []
-
-[86] [87] [88] [89] [90] [91]
-
-LaTeX Warning: Reference `sec:begrenzung_der_weiteren_hyperparameteroptimierung
-' on page 92 undefined on input line 359.
-
-[92]) (./01_kapitel/09_diskussion.tex [93]
+] [83] [84] [85] [86] [87] [88] [89] [90] [91] [92] [93])
+(./01_kapitel/09_diskussion.tex [94]
 chapter 9.
 Package biblatex Info: Reference segment=10 on input line 1.
 Package biblatex Info: Setting label 'refsegment:010' on input line 1.
-[94
+[95
 
-] [95]
-Overfull \hbox (0.79462pt too wide) in paragraph at lines 156--192
+] [96]
+Overfull \hbox (0.79462pt too wide) in paragraph at lines 149--185
  [][] 
  []
 
-[96]) (./01_kapitel/10_fazit_und_ausblick.tex [97]
+[97]) (./01_kapitel/10_fazit_und_ausblick.tex [98]
 chapter 10.
 Package biblatex Info: Reference segment=11 on input line 2.
 Package biblatex Info: Setting label 'refsegment:011' on input line 2.
-[98
+[99
 
-] [99] [100]) [101]
+] [100] [101]) [102]
 Package biblatex Info: Reference segment=12 on input line 105.
 Package biblatex Info: Setting label 'refsegment:012' on input line 105.
 Package tocbasic Info: character protrusion at lof deactivated on input line 10
@@ -3005,9 +2989,9 @@ Package tocbasic Info: character protrusion at lof deactivated on input line 10
  (./Bachelorarbeit.lof
 Package cleveref Info: loaded `ngerman' language definitions on input line 1.
 Package cleveref Info: loaded `ngerman' language definitions on input line 2.
- [102
+ [103
 
-] [103]
+] [104]
 Overfull \hbox (8.72487pt too wide) in paragraph at lines 32--32
  [][] []\TU/TeXGyreTermesX(0)/m/n/12 Auf-tei-lung des Da-ten-sat-zes aus Artikel
 - und Ma-kro-da-ten in Trainings-, Validierungs- 
@@ -3019,7 +3003,7 @@ Overfull \hbox (15.78421pt too wide) in paragraph at lines 38--38
 die fi-na-le Kon-fi-gu-ra-ti-on des LambdaMART- 
  []
 
-[104]
+[105]
 Overfull \hbox (4.87283pt too wide) in paragraph at lines 43--43
  [][] []\TU/TeXGyreTermesX(0)/m/n/12 Kor-rek-tur der in Ab-bil-dung [][]7.3[][]
  er-kann-ten Fehl-plat-zie-run-gen. Das Lern-ziel \TU/newtxtt/b/n/12 rank:nd- 
@@ -3037,7 +3021,7 @@ eTermesX(0)/m/n/12 -Rankinggruppe
 \tf@lof=\write9
 
 \openout9 = Bachelorarbeit.lof
- [105]
+ [106]
 Package biblatex Info: Reference segment=13 on input line 106.
 Package biblatex Info: Setting label 'refsegment:013' on input line 106.
 Package tocbasic Info: character protrusion at lot deactivated on input line 10
@@ -3049,7 +3033,7 @@ Package cleveref Info: loaded `ngerman' language definitions on input line 2.
 \tf@lot=\write10
 
 \openout10 = Bachelorarbeit.lot
- [106
+ [107
 
 ]
 chapter without number
@@ -3057,14 +3041,14 @@ LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/it' will be
 (Font)              scaled to size 10.0pt on input line 109.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/sc' will be
 (Font)              scaled to size 10.0pt on input line 109.
-[107
+[108
 
-] [108] (./Bachelorarbeit.ind)
+] [109] (./Bachelorarbeit.ind)
 
 Package caption Warning: Unused \captionsetup[lstlisting] on input line 77.
 See the caption package documentation for explanation.
 
-[109] (./Bachelorarbeit.aux
+[110] (./Bachelorarbeit.aux
 Package cleveref Info: loaded `ngerman' language definitions on input line 12.
 Package cleveref Info: loaded `ngerman' language definitions on input line 13.
 )
@@ -3085,17 +3069,17 @@ Package logreq Info: Writing requests to 'Bachelorarbeit.run.xml'.
 )
 
 Here is how much of LuaTeX's memory you used:
- 60669 strings out of 476081
- 244173,2373549 words of node,token memory allocated
- 54705 words of node memory still in use:
-   8 hlist, 2 vlist, 2 rule, 1 local_par, 8 glue, 9369 kern, 1 penalty, 3 glyph,
- 2358 attribute, 102 glue_spec, 1181 attribute_list, 2 write, 1 pdf_action nodes
+ 60661 strings out of 476081
+ 244172,2373549 words of node,token memory allocated
+ 54329 words of node memory still in use:
+   8 hlist, 2 vlist, 2 rule, 1 local_par, 8 glue, 9307 kern, 1 penalty, 3 glyph,
+ 2336 attribute, 102 glue_spec, 1170 attribute_list, 2 write, 1 pdf_action nodes
 
-   avail lists: 1:14,2:4814,3:3479,4:294,5:714,6:268,7:11582,8:54,9:2110,10:35,1
+   avail lists: 1:16,2:4845,3:3479,4:294,5:714,6:268,7:11582,8:54,9:2110,10:35,1
 1:1269,12:1
- 80964 multiletter control sequences out of 65536+600000
+ 80957 multiletter control sequences out of 65536+600000
  497 fonts using 40105735 bytes
- 110i,20n,115p,11311b,3435s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 110i,21n,115p,11311b,3435s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/alstetter/AppData/Local/Programs/MiKTeX/fonts/opentype/public/newtx/Te
 XGyreTermesX-Regular.otf><c:/users/alstetter/appdata/local/programs/miktex/fonts
 /opentype/public/lm/lmsans10-bold.otf>{C:/Users/alstetter/AppData/Local/Programs
@@ -3121,9 +3105,9 @@ tx/txsym.pfb><C:/Users/alstetter/AppData/Local/Programs/MiKTeX/fonts/type1/publi
 c/newtx/txsys.pfb><C:/Users/alstetter/AppData/Local/Programs/MiKTeX/fonts/type1/
 public/newtx/ztmb.pfb><C:/Users/alstetter/AppData/Local/Programs/MiKTeX/fonts/ty
 pe1/public/newtx/ztmr.pfb>
-Output written on Bachelorarbeit.pdf (113 pages, 794511 bytes).
+Output written on Bachelorarbeit.pdf (114 pages, 791241 bytes).
 
-PDF statistics: 1648 PDF objects out of 1728 (max. 8388607)
- 346 named destinations out of 1000 (max. 1048576)
- 840 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 1643 PDF objects out of 1728 (max. 8388607)
+ 345 named destinations out of 1000 (max. 1048576)
+ 824 words of extra memory for PDF output out of 10000 (max. 100000000)
 

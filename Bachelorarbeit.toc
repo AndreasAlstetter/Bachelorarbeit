@@ -79,29 +79,27 @@
 \contentsline {chapter}{\numberline {8}Evaluation des Empfehlungssystems}{82}{chapter.8}%
 \contentsline {section}{\numberline {8.1}Evaluationsgrundlage}{82}{section.8.1}%
 \contentsline {section}{\numberline {8.2}Ergebnisse des Validierungs- und Testprozesses}{82}{section.8.2}%
-\contentsline {subsection}{\numberline {8.2.1}Ausprägungen der Hyperparameter}{82}{subsection.8.2.1}%
+\contentsline {subsection}{\numberline {8.2.1}Ausprägungen der Hyperparameter}{83}{subsection.8.2.1}%
 \contentsline {subsection}{\numberline {8.2.2}Konfiguration der ersten Grid Search}{83}{subsection.8.2.2}%
-\contentsline {subsection}{\numberline {8.2.3}Ergebnisse der ersten Grid Search}{84}{subsection.8.2.3}%
+\contentsline {subsection}{\numberline {8.2.3}Ergebnisse der ersten Grid Search}{85}{subsection.8.2.3}%
 \contentsline {subsection}{\numberline {8.2.4}Konfiguration der zweiten Grid Search}{86}{subsection.8.2.4}%
-\contentsline {subsection}{\numberline {8.2.5}Ergebnisse der zweiten Grid Search}{87}{subsection.8.2.5}%
-\contentsline {subsection}{\numberline {8.2.6}Grenzen des Validierungs- und Testprozesses}{89}{subsection.8.2.6}%
-\contentsline {section}{\numberline {8.3}Fehleranalyse des Grid Search}{90}{section.8.3}%
+\contentsline {subsection}{\numberline {8.2.5}Ergebnisse der zweiten Grid Search}{88}{subsection.8.2.5}%
+\contentsline {subsection}{\numberline {8.2.6}Ergebnisse des Testprozesses}{90}{subsection.8.2.6}%
+\contentsline {section}{\numberline {8.3}Fehleranalyse des Grid Search}{91}{section.8.3}%
 \contentsline {subsection}{\numberline {8.3.1}Verwechslung ähnlicher Makro-Varianten}{91}{subsection.8.3.1}%
-\contentsline {subsection}{\numberline {8.3.2}Unvollständige Trainingsabdeckung}{91}{subsection.8.3.2}%
-\contentsline {subsection}{\numberline {8.3.3}Zielmakro außerhalb des Top-10-Bereichs}{91}{subsection.8.3.3}%
-\contentsline {subsection}{\numberline {8.3.4}Bewertung der Fehlerursachen}{92}{subsection.8.3.4}%
-\contentsline {section}{\numberline {8.4}Kapitelergebnis}{93}{section.8.4}%
-\contentsline {chapter}{\numberline {9}Nutzen- und Wirtschaftlichkeitsbewertung}{94}{chapter.9}%
-\contentsline {section}{\numberline {9.1}Nutzen für die Elektrokonstruktion}{94}{section.9.1}%
-\contentsline {subsection}{\numberline {9.1.1}Bewertung anhand von Anwendungsszenarien}{95}{subsection.9.1.1}%
-\contentsline {section}{\numberline {9.2}Wirtschaftliche Betrachtung}{96}{section.9.2}%
-\contentsline {section}{\numberline {9.3}Kapitelergebnis}{97}{section.9.3}%
-\contentsline {chapter}{\numberline {10}Fazit und Ausblick}{98}{chapter.10}%
-\contentsline {subsection}{\numberline {10.0.1}Beantwortung der Teilforschungsfragen}{98}{subsection.10.0.1}%
-\contentsline {subsection}{\numberline {10.0.2}Beantwortung der übergeordneten Forschungsfrage}{99}{subsection.10.0.2}%
-\contentsline {section}{\numberline {10.1}Gesamtbewertung}{99}{section.10.1}%
-\contentsline {section}{\numberline {10.2}Ausblick}{100}{section.10.2}%
-\contentsline {section}{\numberline {10.3}Kapitelergebnis}{101}{section.10.3}%
+\contentsline {subsection}{\numberline {8.3.2}Unvollständige Trainingsabdeckung}{92}{subsection.8.3.2}%
+\contentsline {subsection}{\numberline {8.3.3}Zielmakro außerhalb des Top-10-Bereichs}{92}{subsection.8.3.3}%
+\contentsline {subsection}{\numberline {8.3.4}Bewertung der Fehlerursachen}{93}{subsection.8.3.4}%
+\contentsline {section}{\numberline {8.4}Kapitelergebnis}{94}{section.8.4}%
+\contentsline {chapter}{\numberline {9}Nutzen- und Wirtschaftlichkeitsbewertung}{95}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Nutzen für die Elektrokonstruktion}{95}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Wirtschaftliche Betrachtung}{97}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Kapitelergebnis}{98}{section.9.3}%
+\contentsline {chapter}{\numberline {10}Fazit und Ausblick}{99}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Beantwortung der Teilforschungsfragen}{99}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Beantwortung der übergeordneten Forschungsfrage}{100}{section.10.2}%
+\contentsline {section}{\numberline {10.3}Ausblick}{101}{section.10.3}%
+\contentsline {section}{\numberline {10.4}Kapitelergebnis}{102}{section.10.4}%
 \def \@chapapp {\appendixname }
-\contentsline {chapter}{\nonumberline Literaturverzeichnis}{107}{chapter*.55}%
+\contentsline {chapter}{\nonumberline Literaturverzeichnis}{108}{chapter*.55}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
