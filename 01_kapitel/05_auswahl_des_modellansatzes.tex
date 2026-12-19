@@ -79,7 +79,7 @@ Eine domänenspezifische Anpassung vortrainierter Sprachmodelle ist grundsätzli
 Die Qualität einer solchen Anpassung hängt jedoch von der Repräsentation und Qualität der Trainingsdaten ab \parencite{zhao2023llmsurvey}. 
 
 Für das Fine-Tuning eines LLMs benötigt es ein vortrainiertes Modell, welches ausreichend Wissen für die Anwendungsdomäne enthält. 
-In der Industriellen Domäne der Elektrokonstruktion existieren Zwar KI-gestütze Systeme zur Bauteilklassifikation und -empfehlung, jedoch sind diese meist auf spezifische Hersteller oder Bauteilarten beschränkt und 
+In der Industriellen Domäne der Elektrokonstruktion existieren Zwar KI-gestützte Systeme zur Bauteilklassifikation und -empfehlung, jedoch sind diese meist auf spezifische Hersteller oder Bauteilarten beschränkt und 
 nicht frei verfügbar \parencite{AltiumComponentSearch2026,SiemensCapitalCopilot2026}. Für die vorliegende Arbeit steht daher kein Sprachmodell zur Verfügung, das als Ausgangspunkt für das Fine-Tuning genutzt werden könnte.
 Die 1300 Trainingsbeispiele aus Artefakt A1 erhöhen das Risiko, dass ein LLM welches Millionen von Parametern enthält, durch die begrenzte Datenmenge nicht ausreichend angepasst werden kann \parencite{hastie2009elements,zhao2023llmsurvey}.
 Dadurch würden die Unterschiede zwischen den Makros nicht ausreichend vom Modell erlernt werden.
@@ -113,7 +113,7 @@ Im Hinblick auf die Bewertungskriterien ergibt sich folgende Einschätzung:
 \begin{itemize} 
     \item \textbf{Datenbedarf:} gut geeignet (\textbf{+}): Es gibt Sentence-Transformer-Modelle, die mit einer geringen Menge an Daten trainiert werden können \parencite{Reimers2019SentenceBERT,MiniLM2021,Wang2022E5}. 
     \item \textbf{Trainingsaufwand:} mittel geeignet (\textbf{o}): Die Artikel müssten zunächst in Text überführt werden, bevor das Modell trainiert werden kann.
-    \item \textbf{Interpretierbarkeit:} mittel geeignet (\textbf{o}): Es können Embedding-Abstände und Ähnlichkeitswerte ausgewertet werden, die nummerischen Werte eines Embeddings können jedoch nicht direkt interperiert werden. 
+    \item \textbf{Interpretierbarkeit:} mittel geeignet (\textbf{o}): Es können Embedding-Abstände und Ähnlichkeitswerte ausgewertet werden, die nummerischen Werte eines Embeddings können jedoch nicht direkt interpretiert werden. 
     \item \textbf{Skalierbarkeit:} gut geeignet (\textbf{+}): Die Embeddings der Artikel können vorab berechnet und bei neuen Anfragen miteinander verglichen werden.
     \item \textbf{Eignung für das Empfehlungssystem:} mittel geeignet (\textbf{o}): Ähnliche Kandidaten können gefunden und sortiert werden. Die Qualität der Makro-Rangliste wird jedoch nicht unmittelbar optimiert.
 \end{itemize} 
@@ -136,7 +136,7 @@ Im Hinblick auf die Bewertungskriterien ergibt sich folgende Einschätzung:
 \begin{itemize}
     \item \textbf{Datenbedarf:} sehr gut geeignet (\textbf{++}): Embedding-Modelle können an die größe eines Datensatzes angepasst werden \parencite{Goodfellow2016DeepLearning, Hagan2014NeuralNetworkDesign}.
     \item \textbf{Trainingsaufwand:} mittel geeignet (\textbf{o}): Es ist neben dem Training des Embedding-Modells eine Strategie zur Auswahl von Triplets erforderlich. 
-    \item \textbf{Interpretierbarkeit:} mittel geeignet (\textbf{o}): Es können Embedding-Abstände und Ähnlichkeitswerte ausgewertet werden, die nummerischen Werte eines Embeddings können jedoch nicht direkt interperiert werden.  
+    \item \textbf{Interpretierbarkeit:} mittel geeignet (\textbf{o}): Es können Embedding-Abstände und Ähnlichkeitswerte ausgewertet werden, die nummerischen Werte eines Embeddings können jedoch nicht direkt interpretiert werden.  
     \item \textbf{Skalierbarkeit:} gut geeignet (\textbf{+}): Die Embeddings der Artikel können vorab berechnet und bei neuen Anfragen miteinander verglichen werden.
     \item \textbf{Eignung für das Empfehlungssystem:} mittel geeignet (\textbf{o}): Ähnliche Makros können anhand der Embeddings gefunden und sortiert werden. Die Ranglistenqualität wird jedoch nicht unmittelbar optimiert.
 \end{itemize} 

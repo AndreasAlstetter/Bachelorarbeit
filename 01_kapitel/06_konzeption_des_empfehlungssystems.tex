@@ -24,8 +24,8 @@ Ein Elektromotor von Siemens muss dieselben Plus- und Minus-Anschlüsse besitzen
 Die einem Makro zugeordneten Trainingsartikel können unterschiedliche Ausprägungen der technischen Artikeleigenschaften beinhalten. 
 Enthalten drei Trainingsartikel beispielsweise die Spannungswerte: 380 V; 400 V und 420 V, werden alle drei Werte im Makroprofil gespeichert.
 
-Ein \textit{Makroprofil} beschreibt somit die Menge aller technischen Artikel- und Makroeigenschaften, die innerhalb eines Makros und dessen zugeordneten Artikeln beobachtet werden können.
-Alle erstellten \textit{Makroprofile} werden im Suchraum\_Makroprofile gespeichert.
+Ein Makroprofil beschreibt somit die Menge aller technischen Artikel- und Makroeigenschaften, die innerhalb eines Makros und dessen zugeordneten Artikeln beobachtet werden können.
+Alle erstellten Makroprofile bilden gemeinsam den \textit{Suchraum} des Empfehlungssystems.
 
 Abbildung \ref{fig:makroprofil_motor} veranschaulicht die Bildung eines Makroprofils aus einem Motor-Makro und dessen zugeordneten Trainingsartikeln.
 
@@ -123,9 +123,10 @@ Abbildung \ref{fig:makroprofil_motor} veranschaulicht die Bildung eines Makropro
         
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Speicherung im Suchraum %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         
-        \node[storage] (storage) at (0,-4.0) { Speicherung des Makroprofils in\\ \texttt{Suchraum\_Makroprofile} }; 
+        \node[storage] (storage) at (0,-4.0) { Aufnahme des Makroprofils\\ in den Suchraum }; 
         \draw[ ->, very thick, green!50!black ] (profile.south) -- (storage.north); \end{tikzpicture} 
-        \caption{Bildung eines Makroprofils am Beispiel des Motor-Makros M1\_F1\_V1. Die Trainingsartikel liefern die \textit{technische Artikeleigenschaften}. Das Motor-Makro stellt die \textit{technischen Makroeigenschaften} bereit, die für alle Artikel der Artikelgruppe gelten. Das erzeugte Makroprofil wird anschließend im \texttt{Suchraum\_Makroprofile} gespeichert. } 
+        \caption{Bildung eines Makroprofils am Beispiel des Motor-Makros M1\_F1\_V1. Die Trainingsartikel liefern die technische Artikeleigenschaften. Das Motor-Makro stellt die technischen Makroeigenschaften bereit, 
+        die für alle Artikel der Artikelgruppe gelten. Das erzeugte Makroprofil wird anschließend in den Suchraum des Empfehlungssystems aufgenommen. } 
         \label{fig:makroprofil_motor} 
     \end{figure}
 
@@ -138,7 +139,8 @@ Während des Trainings und der Evaluation werden die Anfrageprofile aus einzelne
 In der späteren Anwendung wird das Anfrageprofil aus den Informationen eines technischen Datenblatts erstellt.
 Informationen, welche unmittelbar mit der Identität des zu empfehlenden Makros zusammenhängen, werden aus dem \textit{Anfrageprofil} ausgeschlossen. Hierzu zählen die Artikel-Makro-Zuordnung des Artikels sowie 
 die eigene Bezeichnung aus einem Makro. Dadurch wird bei einer Anfrage sichergestellt, dass das LambdaMART-Modell keine direkten Hinweise auf das zu empfehlende Makro erhält. 
-Die Anfrageprofile werden für die Trainings-, Validierungs- und Testdaten getrennt erstellt und in den Datensätzen \texttt{Anfrageprofile\_Training}, \texttt{Anfrageprofile\_Validierung} und \texttt{Anfrageprofile\_Test} gespeichert.
+Die Anfrageprofile werden entsprechend des Datensplits getrennt erstellt. Dabei werden die Anfrageprofile der Trainingsdaten als \textit{Trainingsanfragen}, 
+die der Validierungsdaten als \textit{Validierungsanfragen} und die der Testdaten als \textit{Testanfragen} bezeichnet.
 Abbildung \ref{fig:anfrageprofil_motor} zeigt die Bildung eines Anfrageprofils am Beispiel des Elektromotors.
 
 \begin{figure}[H] 
@@ -197,28 +199,29 @@ Abbildung \ref{fig:anfrageprofil_motor} zeigt die Bildung eines Anfrageprofils a
         
         \coordinate (storageBranch) at (0,-5.7); 
         \draw[ thick, green!50!black ] (queryProfile.south) -- (storageBranch); 
-        \node[storage] (training) at (-6.0,-7.3) { \textbf{Trainingsanfragen}\\ \texttt{Anfrageprofile\_Training} }; 
-        \node[storage] (validation) at (0,-7.3) { \textbf{Validierungsanfragen}\\ \texttt{Anfrageprofile\_Validierung} }; 
-        \node[storage] (test) at (6.0,-7.3) { \textbf{Testanfragen}\\ \texttt{Anfrageprofile\_Test} }; 
+        \node[storage] (training) at (-6.0,-7.3) { \textbf{Trainingsanfragen}\\ \texttt {Trainingsanfragen}  }; 
+        \node[storage] (validation) at (0,-7.3) { \textbf{Validierungsanfragen}\\ \texttt{Validierungsanfragen} }; 
+        \node[storage] (test) at (6.0,-7.3) { \textbf{Testanfragen}\\ \texttt{Testanfragen} }; 
         \draw[flow,green!50!black] (storageBranch) -| (training.north); 
         \draw[flow,green!50!black] (storageBranch) -- (validation.north); 
         \draw[flow,green!50!black] (storageBranch) -| (test.north); \end{tikzpicture} 
         \caption{ Bildung eines Anfrageprofils am Beispiel eines Motorartikels. Die technischen Artikel- und Makroeigenschaften werden übernommen, während die Artikel-Makro-Zuordnung und die eigene Makrobezeichnung als makroidentifizierende Informationen ausgeschlossen werden. 
-        Die erzeugten Anfrageprofile werden in den Datensätzen \texttt{Anfrageprofile\_Training}, \texttt{Anfrageprofile\_Validierung} und \texttt{Anfrageprofile\_Test} gespeichert. } 
+        Die erzeugten Anfrageprofile werden entsprechend des Datensplits als Trainingsanfragen, Validierungsanfragen und Testanfragen verwendet. } 
         \label{fig:anfrageprofil_motor} 
     \end{figure}
 
 \subsection{Anfrage-Kandidat-Paare, Vergleichsmerkmale und Merkmalsvektor} 
 \label{sec:anfrage_kandidat_paar_vergleichsmerkmale_und_merkmalsvektor} 
 
-Ein \textit{Anfrage-Kandidat-Paar} entsteht durch die Kombination eines Anfrageprofils mit einem Makroprofil. Diese Paare bilden die Grundlage für die Bewertung von Makros durch das LambdaMART-Modell.
-Die Bildung der Anfrage-Kandidat-Paare erfolgt durch die Kombination jedes Anfrageprofils aus Trainings- , Validierungs- und Testdaten mit den Makroprofilen aus dem Suchraum\_Makroprofile. 
-Die Anfrage-Kandidat-Paare werden dann in Anfrage-Kandidat-Paare\_Training, Anfrage-Kandidat-Paare\_Validierung und Anfrage-Kandidat-Paare\_Test gespeichert.
-Für die Anwendung auf neue Anfragen werden die Anfrage-Kandidat-Paare analog gebildet und in Anfrage-Kandidat-Paare\_Anwendung gespeichert, mit dem Unterschied, das die Bildung erst bei Eintreffen der neuen Anfragen erfolgt.
+Ein \textit{Anfrage-Kandidat-Paar} entsteht durch die Kombination eines Anfrageprofils mit einem Makroprofil. Das Makroprofil stellt dabei einen möglichen Kandidaten für die Makroempfehlung dar, der im Folgenden als \textit{Makrokandidat} bezeichnet wird.
+Diese Paare bilden die Grundlage für die Bewertung von Makros durch das LambdaMART-Modell.
+Die Anfrage-Kandidat-Paare entstehen durch die Kombination der Trainingsanfragen, Validierungsanfragen und Testanfragen mit den Makroprofilen des Suchraums.
+Entsprechend ihrer Verwendung werden die entstehenden Anfrage-Kandidat-Paare als \textit{Trainingspaare}, \textit{Validierungspaare} und \textit{Testpaare} bezeichnet.
+Für neue Anfragen werden die Anfrage-Kandidat-Paare analog gebildet. Diese werden als \textit{Anwendungspaare} bezeichnet und erst bei einer neuen Anfrage erstellt.
 
 Diese Bildung der Anfrage-Kandidat-Paare soll an folgendem Beispiel gezeigt werden:
-Besteht der Suchraum\_Makroprofile aus den Makroprofilen \(M_1\), \(M_2\) und \(M_3\) und im Datensatz Anfrageprofile\_Training gibt es 2 Trainingsanfragen \(ta_1\) und \(ta_2\), 
-werden die folgenden 6 Anfrage-Kandidat-Paare gebildet: \[ (ta_1,M_1), \qquad (ta_1,M_2), \qquad (ta_1,M_3), \qquad (ta_2,M_1), \qquad (ta_2,M_2), \qquad (ta_2,M_3). \] 
+Besteht der Suchraum aus den Makroprofilen \(M_1\), \(M_2\) und \(M_3\) und liegen zwei Trainingsanfragen \(ta_1\) und \(ta_2\) vor, entstehen die folgenden sechs Trainingspaare: 
+\[ (ta_1,M_1), \qquad (ta_1,M_2), \qquad (ta_1,M_3), \qquad (ta_2,M_1), \qquad (ta_2,M_2), \qquad (ta_2,M_3). \] 
 
 Für jedes Anfrage-Kandidat-Paar werden \textit{Vergleichsmerkmale} berechnet, welche die Übereinstimmung der technischen Artikel- und Makroeigenschaften zwischen Anfrageprofil und Makroprofil beschreiben.
 Hierzu zählen beispielsweise die Übereinstimmung von Spannung, Stromstärke oder technischen Hinweisen.
@@ -245,9 +248,9 @@ Abbildung \ref{fig:anfrage_kandidat_paare_motor} veranschaulicht die Bildung der
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Titel %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         \node[font=\bfseries\large] at (0,15.2) {Bildung von Anfrage-Kandidat-Paaren}; 
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Quelldatensätze %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-        \node[dataset] (queryDataset) at (-6.0,13.4) { \textbf{\texttt{Anfrageprofile\_Training}}\\ Trainingsanfragen \(ta_1\) und \(ta_2\) }; 
+        \node[dataset] (queryDataset) at (-6.0,13.4) { \textbf{Trainingsanfragen}\\ \(ta_1\) und \(ta_2\) }; 
         \node[process] (combination) at (0,13.4) { \textbf{Bildung aller Kombinationen}\\ \(2\) Trainingsanfragen \(\times\) \(3\) Makroprofile \(=\) \(6\) Paare }; 
-        \node[dataset] (macroDataset) at (6.0,13.4) { \textbf{\texttt{Suchraum\_Makroprofile}}\\ Makroprofile \(M_1\), \(M_2\) und \(M_3\) }; 
+        \node[dataset] (macroDataset) at (6.0,13.4) { \textbf{Makroprofile des Suchraums}\\ \(M_1\), \(M_2\) und \(M_3\) }; 
         % Quelle links -> Kombinationsprozess 
         \draw[ flow, blue!60!black ] (queryDataset.east) -- (combination.west); 
         % Quelle rechts -> Kombinationsprozess 
@@ -287,7 +290,7 @@ Abbildung \ref{fig:anfrage_kandidat_paare_motor} veranschaulicht die Bildung der
         % Zusammenfassung aller Matrixergebnisse 
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         \draw[ decorate, decoration={ brace, mirror, amplitude=9pt }, thick ] (-5.4,1.75) -- (5.4,1.75);
-        \node[collection] (pairs) at (0,-0.6) { \textbf{Trainingsmenge mit sechs Anfrage-Kandidat-Paaren}\\[1mm] \(\{ \mathbf{x}_{ta_1,M_1}, \mathbf{x}_{ta_1,M_2}, \mathbf{x}_{ta_1,M_3}, \mathbf{x}_{ta_2,M_1}, \mathbf{x}_{ta_2,M_2}, \mathbf{x}_{ta_2,M_3} \}\) }; 
+        \node[collection] (pairs) at (0,-0.6) { \textbf{Sechs Trainingspaare}\\[1mm] \(\{ \mathbf{x}_{ta_1,M_1}, \mathbf{x}_{ta_1,M_2}, \mathbf{x}_{ta_1,M_3}, \mathbf{x}_{ta_2,M_1}, \mathbf{x}_{ta_2,M_2}, \mathbf{x}_{ta_2,M_3} \}\) }; 
         \draw[ flow, very thick ] (0,1.4) -- (pairs.north); 
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         % LambdaMART 
@@ -300,7 +303,7 @@ Abbildung \ref{fig:anfrage_kandidat_paare_motor} veranschaulicht die Bildung der
         \node[result] (ranking) at (0,-5.5) { \textbf{Beispielhafte Makro-Ranglisten}\\[1mm] Anfrage \(ta_1\): \(M_1 > M_3 > M_2\)\\ Anfrage \(ta_2\): \(M_2 > M_3 > M_1\) }; 
         \draw[ flow, very thick, green!50!black ] (lambdaMART.south) -- (ranking.north); 
     \end{tikzpicture} 
-    \caption{ Bildung von Anfrage-Kandidat-Paaren und Vergleichsmerkmalen am Beispiel zweier Anfrageprofile und dreier Makroprofile. 
+    \caption{ Bildung von sechs Trainingspaaren aus zwei Trainingsanfragen und drei Makroprofilen.
     Jedes Anfrageprofil wird mit jedem Makroprofil kombiniert. Dabei werden numerische Vergleichsmerkmale berechnet und in Merkmalsvektoren zusammengeführt. 
     Die Merkmalsvektoren bilden die Eingabe des LambdaMART-Modells, das daraus eine Makro-Rangliste erzeugt. } 
     \label{fig:anfrage_kandidat_paare_motor} 
@@ -319,15 +322,14 @@ Hierzu gehören die Makroprofile, Anfrageprofile und die daraus erstellten Anfra
 Im nächsten Schritt findet der Trainings- und Validierungsprozess statt.
 Dieser besteht aus einzelnen Sequenzen. Eine Sequenz läuft dabei wie folgt ab: 
 
-Zunächst wird aus einer Liste von Modellkonfigurationen, dem sogenannten Grid, die erste Modellkonfiguration ausgewählt und anschließend die Anfrage-Kandidat-Paare\_Training vom LambdaMART-Modell gelernt.
-Im nächsten Schritt wird der Validierungsprozess gestartet, in dem das trainierte LambdaMART-Modell anhand der Anfrage-Kandidat-Paare\_Validation überprüft, mit Recall@K, 
-MRR und NDCG bewertet (siehe Kapitel \ref{sec:evaluationsmetriken}) und die ausgewählt Modellkonfiguration gespeichert.
-Dannach wird die Sequenz abgeschlossen und eine neue Sequenz mit der nächsten Modellkonfiguration aus dem Grid gestartet. 
+Zunächst wird aus einer Liste von Modellkonfigurationen, dem sogenannten Grid, die erste Modellkonfiguration ausgewählt. Anschließend wird das LambdaMART-Modell anhand der Trainingspaare trainiert.
+Im anschließenden Validierungsprozess wird das trainierte LambdaMART-Modell anhand der Validierungspaare mit Recall@k, MRR und nDCG bewertet (siehe Abschnitt \ref{sec:evaluationsmetriken}).
+Danach wird die Sequenz abgeschlossen und eine neue Sequenz mit der nächsten Modellkonfiguration aus dem Grid gestartet. 
 Diese Sequenz wiederholt sich, bis alle Modellkonfigurationen des Grids bearbeitet wurden.
 
 Im Anschluss wird das trainierte LambdaMART-Modell mit der besten Bewertung ausgewählt und als Ergebnis des Validierungsprozesses festgelegt.
 Das trainierte LambdaMART-Modell wird zusammen mit den Testanfragen der Trainingsvorbereitung als Übergabeartefakte für den anschließenden Testprozess bereitgestellt.
-Im Testprozess wird die Generalisierungsfähigkeit des ausgewählten LambdaMART-Modells anhand der Anfrage-Kandidat-Paare\_Test abschließend bewertet.
+Im Testprozess wird die Generalisierungsfähigkeit des ausgewählten LambdaMART-Modells anhand der Testpaare abschließend bewertet.
 Die Ergebnisse werden mit den Evaluationsmetriken Recall@k, MRR und nDCG ermittelt und im Testergebnis festgehalten.
 
 Nach Abschluss des Testprozesses wird das LambdaMART-Modell auf neue Anfragen angewendet.
@@ -366,9 +368,9 @@ Das Modell bewertet anschließend die Eignung der Makros und sortiert diese in e
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Ebene 3: Training und iterative Validierung %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
     
     \node[level] at (-8.1,7.2) {3. Training und\\Validierung}; 
-    \node[process] (training) at (-3.3,6.3) { \textbf{Trainingsprozess}\\[1mm] sequenzielles Training mehrerer LambdaMART-Modelle aus den Anfrage-Kandidat-Paaren\_Training}; 
+    \node[process] (training) at (-3.3,6.3) { \textbf{Trainingsprozess}\\[1mm] sequenzielles Training mehrerer LambdaMART-Modelle anhand der Trainingspaare}; 
     \node[ draw=green!50!black, rounded corners, fill=green!8, text width=5.8cm, minimum height=1.5cm, align=center, inner sep=7pt ] (modelValidation) at 
-    (3.3,6.3) { \textbf{iterativer Validierungsprozess}\\[1mm] Bewertung jedes LambdaMART-Modells nach einer Sequenz anhand der Anfrage-Kandidat-Paare\_Validierung }; 
+    (3.3,6.3) { \textbf{iterativer Validierungsprozess}\\[1mm] Bewertung jedes LambdaMART-Modells nach einer Sequenz anhand der Validierungspaare }; 
     
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Trainingsvorbereitung speist beide Prozesse %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
     
@@ -388,7 +390,7 @@ Das Modell bewertet anschließend die Eignung der Makros und sortiert diese in e
     \draw[ ->, thick, green!50!black ] ([yshift=-3mm]modelValidation.west) -- ([yshift=-3mm]training.east);
 
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Validierungsergebnis %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-    \node[ draw=green!50!black, rounded corners, fill=green!12, text width=5.8cm, minimum height=1.0cm, align=center, inner sep=6pt ] (validationResult) at (3.3,3.7) { \textbf{Ergebniss des Validierungsprozesses}\\ ausgewählte Modellkonfiguration }; 
+    \node[ draw=green!50!black, rounded corners, fill=green!12, text width=5.8cm, minimum height=1.0cm, align=center, inner sep=6pt ] (validationResult) at (3.3,3.7) { \textbf{Ergebnis des Validierungsprozesses}\\ ausgewählte Modellkonfiguration }; 
     \draw[ ->, thick, green!50!black ] (modelValidation.south) -- (validationResult.north); 
   
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Ebene 4: Übergabeartefakte %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
@@ -432,7 +434,7 @@ Das Modell bewertet anschließend die Eignung der Makros und sortiert diese in e
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Ebene 5: Testprozess %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
     
     \node[level] at (-8.1,-0.5) {5. Test}; 
-    \node[usage] (test) at (0,-1.0) { \textbf{Testprozess}\\[1mm]Bewertung des trainierten Modells anhand der Anfrage-Kandidat-Paare\_Test }; 
+    \node[usage] (test) at (0,-1.0) { \textbf{Testprozess}\\[1mm]Bewertung des trainierten Modells anhand der Testpaare }; 
     
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Übergabeartefakte -> Testprozess %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
     

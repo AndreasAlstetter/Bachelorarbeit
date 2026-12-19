@@ -32,7 +32,7 @@ Ein Modell bildet somit die Grundlage dafür, bereits gelernte Zusammenhänge au
 \label{neuronale_netze}
 
 Ein Neuronales Netz wie in Abbildung \ref{fig:neuronales_netz} dargestellt, ist ein Netzwerk aus miteinander verbundenen Knoten, den sogenannten Neuronen, die in ihrer Struktur und Funktionsweise an das menschliche Gehirn angelehnt sind.
-Diese Neuronen sind durch Verbindungen miteinander Verknüpft, die die Stärke der Signalübertragung zwischen den Neuronen bestimmen. 
+Diese Neuronen sind durch Verbindungen miteinander verknüpft, die die Stärke der Signalübertragung zwischen den Neuronen bestimmen. 
 Ein Neuronales Netz besteht aus mehreren Schichten von Neuronen wie Eingabeschicht, versteckten Schichten und Ausgabeschicht.
 Diese Schichten arbeiten zusammen und verarbeiten mögliche Eingaben wie Text, Bilder oder Sensordaten schrittweise.
 Jede Schicht hat dabei eine spezifische Funktion: Die Eingabeschicht nimmt die Rohdaten auf, die versteckten Schichten extrahieren Merkmale und Muster, und die Ausgabeschicht liefert die endgültigen Vorhersagen für den jeweiligen Anwendungsfall.
@@ -509,10 +509,10 @@ Hierzu werden Wörter, Sätze und Dokumente in Embeddings überführt, die im An
 \label{sec:large_language_models}
 
 Large Language Models (LLMs) basieren auf neuronalen Sprachmodellen und erweitern diese durch eine Anzahl an Parametern die sich im Millionen- bis Milliardenbereich bewegt.
-Sie bilden die Grundlage für generative KI-Systeme und ermöglichen die Bearbeitung von verschiedenen Aufgaben aus dem bereich der natürlichen Sprachverarbeitung.
+Sie bilden die Grundlage für generative KI-Systeme und ermöglichen die Bearbeitung von verschiedenen Aufgaben aus dem Bereich der natürlichen Sprachverarbeitung.
 Dazu zählen die Generierung (Erzeugung von Texten) , die Klassifikation (Einordnung von Texten in vordefinierte Kategorien), Frage-Antwort-Systeme sowie das liefern mehrer relevanter Ergebnisse zu einer Suchanfrage. \parencite{Zhao2023}.
 
-Die Architektur hinter einem LLM basiert auf dem Transformer-Modell. Ein Transformer-Modell nutzt sogenannte Attention-Mechanismen, um die statistischen Zusammenhänge zwischen einzelen Wörtern in einem Satz zu erfassen und zu gewichten \parencite{Vaswani2017}. 
+Die Architektur hinter einem LLM basiert auf dem Transformer-Modell. Ein Transformer-Modell nutzt sogenannte Attention-Mechanismen, um die statistischen Zusammenhänge zwischen einzelnen Wörtern in einem Satz zu erfassen und zu gewichten \parencite{Vaswani2017}. 
 Ein Beispiel hierfür ist folgender Satz: „Anna trinkt Kaffee am Morgen.“ Der Attention-Mechanismus bewertet die Bedeutung jedes Wortes im Zusammenhang mit den anderen Wörtern des Satzes. 
 Dabei erkennt das Transformer-Modell, dass die Wörter „Anna“, „trinkt“ und „Kaffee“ stärker miteinander in Beziehung stehen als häufig vorkommende Wörter wie „am“ oder „der“. 
 
@@ -524,13 +524,13 @@ Large Language Models werden auf allgemeine Textsammlungen wie z. B. Wikipedia o
 Dies führt dazu, dass das Modell ein breites Wissen erwirbt, aber möglicherweise nicht auf spezifische Aufgaben oder einzelnen Fachbereiche spezialisiert ist.
 Um ein LLM auf spezifische Aufgaben oder Fachbereiche anzupassen, wird häufig das sogenannte Fine-Tuning eingesetzt. 
 Hierbei wird das vortrainierte LLM mit Informationen zu der spezifischen Aufgabe oder dem Fachbereich weiter trainiert, 
-um damit die Leistungsfähigkeit an die Anforderrungen des jeweiligen Einsatzbereichs anzupassen \parencite{Wei2022,Zhang2023InstructionTuning}.
+um damit die Leistungsfähigkeit an die Anforderungen des jeweiligen Einsatzbereichs anzupassen \parencite{Wei2022,Zhang2023InstructionTuning}.
 
 Ein Vorteil des Fine-Tunings ist es, dass ein vortrainiertes LLM nicht vollständig neu trainiert werden muss, 
 sondern das vorhanden Wissen in als Ausgangspunkt genutzt werden kann und dieses um die neuen spezifischen Informationen erweitert wird.
 Dadurch ist es möglich, deutlich bessere Ergebnisse in kürzerer Zeit zu erzielen, als bei einem kompletten Neutraining eines neuronalen Sprachmodells \parencite{Wei2022}.
 
-Um dies am obrigen Beispiel mit Anna zu verdeutlichen: Angenommen, das LLM soll zusätzlich Informationen über die Vorlieben von Anna beim Kaffeetrinken lernen. 
+Um dies am obigen Beispiel mit Anna zu verdeutlichen: Angenommen, das LLM soll zusätzlich Informationen über die Vorlieben von Anna beim Kaffeetrinken lernen. 
 Anna hat eine Vorliebe für Espresso aus Italien.
 Durch Fine-Tuning ist es möglich, die Attention-Mechanismen des Modells gezielt auf die Präferenz von Anna auszurichten.
 Nach dem Fine-Tuning weiß das Modell nicht nur, dass Anna Kaffee am morgen trinkt, sondern auch, dass sie Espresso aus Italien bevorzugt.
@@ -538,8 +538,8 @@ Nach dem Fine-Tuning weiß das Modell nicht nur, dass Anna Kaffee am morgen trin
 \subsection{Embedding-Modelle}
 \label{sec:embedding_modelle}
 
-Embedding-Modelle bauen auf dem Grundpinzip aus Kapitel \ref{sec:vom_vektor_zum_embedding} auf. 
-Es handelt sich um Modelle, welche jegliche Arte von Eingaben wie Wörter, Sätze, Bilder oder Audioinhalte in Embeddings überführen und diese Eingaben dann in einem Embedding-Raum abbilden.
+Embedding-Modelle bauen auf dem Grundprinzip aus Kapitel \ref{sec:vom_vektor_zum_embedding} auf. 
+Es handelt sich um Modelle, welche jegliche Art von Eingaben wie Wörter, Sätze, Bilder oder Audioinhalte in Embeddings überführen und diese Eingaben dann in einem Embedding-Raum abbilden.
 Dadurch ist es möglich, die semantische Ähnlichkeit zwischen verschiedenen Eingaben zu bestimmen, indem die Winkel ihrer Embeddings im Embedding-Raum betrachtet werden. 
 Hierfür wird typischerweise die Cosine Similarity (vergleiche Abschnitt \ref{sec:cosine_similarity}) zwischen den Embeddings berechnet.
 
@@ -1012,10 +1012,10 @@ Vor diesem Hintergrund ergibt sich folgende übergeordnete Forschungsfrage:
 Zur Beantwortung dieser Forschungsfrage werden folgende Teilforschungsfragen untersucht: 
 
 \begin{description} 
-  \item[RQ1:] Wie können Artikel und Makros als Daten-Basis für ein Empfehlungssystems verwendet werden ? 
-  \item[RQ2:] Welcher Modellansatz eignet sich für ein Empfehlungssystem zur Empfehlung von EPLAN-Makros? 
-  \item[RQ3:] Welche Empfehlungsqualität erreicht der ausgewählte Modellansatz hinsichtlich Trefferwahrscheinlichkeit und Rankingqualität? 
-  \item[RQ4:] Welchen wirtschaftlichen Nutzen stellt das entwickelte Empfehlungssystem für eine Elektrokonstruktionsaufgabe dar ? 
+  \item[RQ1:] Wie können Artikel und Makros als Daten-Basis für ein KI-basiertes Empfehlungssystems verwendet werden ? 
+  \item[RQ2:] Welcher Modellansatz eignet sich für ein KI-basiertes Empfehlungssystem zur Empfehlung von EPLAN-Makros ? 
+  \item[RQ3:] Welche Empfehlungsqualität erreicht der ausgewählte Modellansatz hinsichtlich Trefferwahrscheinlichkeit und Rankingqualität ? 
+  \item[RQ4:] Welchen wirtschaftlichen Nutzen stellt das entwickelte KI-basierte Empfehlungssystem für eine Elektrokonstruktionsaufgabe dar ? 
 \end{description} 
 
 Das Ziel dieser Arbeit besteht folglich darin, die Machbarkeit eines Empfehlungssystems zu untersuchen, einen geeigneten Modellansatz auf Basis der verfügbaren Daten auszuwählen, 

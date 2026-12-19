@@ -8,24 +8,24 @@ In diesem Kapitel werden die Ergebnisse zur Beantwortung der Forschungsfragen RQ
 \section{Beantwortung der Teilforschungsfragen}
 \label{sec:beantwortung_der_teilforschungsfragen}
 
-\textbf{RQ1: Wie können Artikel und Makros als Datenbasis für ein Empfehlungssystem verwendet werden?}
+\textbf{RQ1: Wie können Artikel und Makros als Daten-Basis für ein KI-basiertes Empfehlungssystems verwendet werden ? }
 
 Die Artikel-, Makro- und Artikel-Makro-Zuordnungen können nach einer Bereinigung und Normalisierung zur Bildung von Anfrage- und Makroprofilen verwendet werden. 
 Aus deren technischen Übereinstimmungen entstehen Anfrage-Kandidat-Paare und Vergleichsmerkmale, die als Eingabe für das Empfehlungssystem dienen. 
 
-\textbf{RQ2: Welcher Modellansatz eignet sich für ein Empfehlungssystem zur automatisierten Empfehlung von EPLAN-Makros?}
+\textbf{RQ2: Welcher Modellansatz eignet sich für ein KI-basiertes Empfehlungssystem zur Empfehlung von EPLAN-Makros ? }
 
 Der Modellansatz Learning-to-Rank mit LambdaMART ist für die vorliegende Aufgabe geeignet, da dieser unmittelbar die Reihenfolge der Makrokandidaten
 optimiert. Die Umsetzung mit dem \texttt{XGBRanker} ermöglicht die Verarbeitung der strukturierten Vergleichsmerkmale und die Bildung einer nach Relevanz sortierten Makro-Rangliste. 
 
-\textbf{RQ3: Welche Empfehlungsqualität erreicht der ausgewählte Modellansatz hinsichtlich Trefferwahrscheinlichkeit und Rankingqualität?}
+\textbf{RQ3: Welche Empfehlungsqualität erreicht der ausgewählte Modellansatz hinsichtlich Trefferwahrscheinlichkeit und Rankingqualität ? }
 
 Auf den Testdaten erreicht das Empfehlungssystem einen Recall@1 von 0,272, einen Recall@10 von 0,531, einen MRR von 0,363 und ein nDCG@10 von 0,548. 
 Damit wird das Zielmakro bei 53,1\,\% der Testanfragen innerhalb der ersten zehn Positionen eingeordnet. 
 
 \newpage
 
-\textbf{RQ4: Welchen wirtschaftlichen Nutzen stellt das entwickelte Empfehlungssystem für eine Elektrokonstruktionsaufgabe dar ?}
+\textbf{RQ4: Welchen wirtschaftlichen Nutzen stellt das entwickelte KI-basierte Empfehlungssystem für eine Elektrokonstruktionsaufgabe dar ? }
 
 Das Empfehlungssystem kann den Suchaufwand durch eine priorisierte Vorauswahl vorhandener Makros verringern und dadurch deren
 Wiederverwendung unterstützen. Unter den in Kapitel \ref{sec:nutzen_fuer_die_elektrokonstruktion} festgelegten Anwendungsszenarien ergibt sich eine mögliche Zeitersparnis zwischen
@@ -34,8 +34,7 @@ Wiederverwendung unterstützen. Unter den in Kapitel \ref{sec:nutzen_fuer_die_el
 \section{Beantwortung der übergeordneten Forschungsfrage}
 \label{sec:beantwortung_der_uebergeordneten_forschungsfrage}
 
-\textbf{RQ0: Inwieweit eignet sich ein Empfehlungssystem auf Basis von Artikeldaten zur
-Empfehlung von EPLAN-Makros für neue Elektrokonstruktionsaufgaben?}
+\textbf{RQ0: Inwieweit eignet sich ein KI-basiertes Empfehlungssystem zur Empfehlung von EPLAN-Makros für neue Elektrokonstruktionsaufgaben?}
 
 Die Ergebnisse zeigen, dass die vorhandenen Artikel- und Makrodaten als Grundlage für ein KI-basiertes Empfehlungssystem verwendet werden können.
 Mit Learning-to-Rank konnte für unbekannte Artikelanfragen eine nach Relevanz sortierte Makro-Rangliste erzeugt werden.

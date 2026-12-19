@@ -15,7 +15,7 @@ Darauf aufbauend erweitert die zweite Grid Search die untersuchten Bereiche der 
 Durch diese Trennung lassen sich mit der ersten Grid Search Modellkonfigurationen identifizieren, welche der Eingrenzung der zu untersuchenden Bereiche der Hyperparameter dienen.
 Im zweiten Grid Search werden die ausgewählten Modellkonfigurationen anschließend detaillierter untersucht.
 
-Diese Ergebnisse Beruhen auf den in Kapitel \ref{chap:datenaufbereitung_und_datensplit} beschriebenen Trainings-, Validierungs- und Testdatensätzen 
+Diese Ergebnisse beruhen auf den in Kapitel \ref{chap:datenaufbereitung_und_datensplit} beschriebenen Trainings-, Validierungs- und Testdatensätzen 
 sowie den in Kapitel \ref{chap:technische_umsetzung} erläuterten Hyperparametern.
 
 \section{Ergebnisse des Validierungs- und Testprozesses} 
@@ -86,7 +86,7 @@ Die einzelnen Bereiche wurden wie folgt festgelegt:
         Dieser Bereich berücksichtigt den Konflikt zwischen der Abbildung der technischen Artikel- und Makroeigenschaften von Makroprofilen mit wenigen Trainingsartikeln 
         und der Begrenzung von Entscheidungsregeln um das Auswendiglernen einzelner Trainingsartikel zu vermeiden.
         \item Für \texttt{colsample\_bytree} werden die Werte 0,8 und 1,0 verglichen. Der Wert 1,0 stellt jedem Entscheidungsbaum alle Vergleichsmerkmale zur Verfügung. Der Wert 0,8 begrenzt die Anzahl der Vergleichsmerkmale auf 80 Prozent und prüft, 
-        ob dadurch die Abhängigikeit von einzelnen Vergleichsmerkmalen verringert wird. Ein noch kleinerer Anteil wird zunächst nicht verwendet, da dadurch wichtige Kombinationen technischer Vergleichsmerkmale fehlen können.
+        ob dadurch die Abhängigkeit von einzelnen Vergleichsmerkmalen verringert wird. Ein noch kleinerer Anteil wird zunächst nicht verwendet, da dadurch wichtige Kombinationen technischer Vergleichsmerkmale fehlen können.
         \item Für \texttt{reg\_lambda} werden die Werte 0,2, 1,0 und 2,0 untersucht. Der Wert 0,2 bildet eine geringe, der Wert 1,0 eine mittlere und der Wert 2,0 eine stärkere L2-Regularisierung ab. 
         Damit wird geprüft, in welchem Umfang starke Blattwerte begrenzt werden müssen. Der Wert 0,0 wird zunächst nicht verwendet, da der ungleich verteilte Datenbestand eine Begrenzung der Modellkomplexität erfordern kann. 
         Werte oberhalb von 2,0 werden zunächst ausgeschlossen, da eine zu starke Regularisierung die zur Unterscheidung ähnlicher Makro-Varianten abschwächen kann.
@@ -111,11 +111,11 @@ Zur Festlegung der zweiten Grid Search werden insbesondere die Mittelwerte, Medi
     \label{tab:ergebnisse_erste_grid_search} 
     \begin{tabular}{lrrrrr} 
         \hline \textbf{Hyperparameter} & \textbf{Wert} & \textbf{Mittel} & \textbf{Median} & \textbf{Maximum} \\ 
-        \hline \texttt{max\_depth} & 3 & 0,395 & 0,390 & 0,457 \\ & 5 & 0,428 & 0,425 & 0,478 \\ & 7 & 0,443 & 0,444 & 0,478 \\ 
-        \hline \texttt{learning\_rate} & 0,02 & 0,405 & 0,414 & 0,460 \\ & 0,03 & 0,423 & 0,427 & 0,477 \\ & 0,05 & 0,438 & 0,437 & 0,478 \\ 
-        \hline \texttt{min\_child\_weight} & 1 & 0,421 & 0,426 & 0,464 \\ & 3 & 0,424 & 0,428 & 0,478 \\ & 5 & 0,421 & 0,424 & 0,478 \\ 
-        \hline \texttt{colsample\_bytree} & 0,8 & 0,428 & 0,429 & 0,478 \\ & 1,0 & 0,416 & 0,418 & 0,478 \\ 
-        \hline \texttt{reg\_lambda} & 0,2 & 0,422 & 0,425 & 0,478 \\ & 1,0 & 0,425 & 0,429 & 0,478 \\ & 2,0 & 0,419 & 0,424 & 0,471 \\ 
+        \hline \texttt{max\_depth} & 3 & 0,395 & 0,390 & 0,457 \\ & 5 & 0,428 & 0,425 & 0,478 \\ & 7 & 0,443 & 0,444 & 0,521 \\ 
+        \hline \texttt{learning\_rate} & 0,02 & 0,405 & 0,414 & 0,460 \\ & 0,03 & 0,423 & 0,427 & 0,477 \\ & 0,05 & 0,438 & 0,437 & 0,521 \\ 
+        \hline \texttt{min\_child\_weight} & 1 & 0,421 & 0,426 & 0,464 \\ & 3 & 0,424 & 0,428 & 0,478 \\ & 5 & 0,421 & 0,424 & 0,521 \\ 
+        \hline \texttt{colsample\_bytree} & 0,8 & 0,428 & 0,429 & 0,521 \\ & 1,0 & 0,416 & 0,418 & 0,478 \\ 
+        \hline \texttt{reg\_lambda} & 0,2 & 0,422 & 0,425 & 0,521 \\ & 1,0 & 0,425 & 0,429 & 0,478 \\ & 2,0 & 0,419 & 0,424 & 0,471 \\ 
         \hline \end{tabular} 
     \end{table} 
         
@@ -127,7 +127,7 @@ Bei der \texttt{learning\_rate} steigt der mittlere Validierungsscore von 0,405 
 Die zweite Grid Search untersucht deshalb mit 0,04 und 0,06 zusätzliche Zwischenwerte und erweitert den Bereich mit 0,08 nach oben. Auch hier wird der Wert 0,05 beibehalten, 
 um einen Referenzpunkt zur ersten Grid Search zu behalten.
 
-Für \texttt{min\_child\_weight} unterscheiden sich die Mittelwerte nur gering. Der Wert 3 erreicht mit 0,424 den höchsten Mittelwert, während die höchsten Einzelergebnisse mit den Werten 3 und 5 erzielt werden. 
+Für \texttt{min\_child\_weight} unterscheiden sich die Mittelwerte nur gering. Der Wert 3 erreicht mit 0,424 den höchsten Mittelwert, während das höchste Einzelergebnis mit dem Wert 5 erzielt wird.
 In der zweiten Grid Search wird geprüft, ob eine stärkere Begrenzung mit den Werten 7 und 10 die Validierungsergebnisse verbessert. 
 Die Werte 2 und 4 verdichten zusätzlich den bisherigen Bereich. Hier wird der Wert 5 als Referenzpunkt zur ersten Grid Search beibehalten.
 
@@ -233,7 +233,7 @@ Der höchste Validierungsscore der zweiten Grid Search beträgt 0,530 und wird d
         \hline \end{tabular} 
     \end{table} 
     
-Diese Modellkonfiguration erreicht auf den 88 Validierungsanfragen einen Recall@1 von 0,352, einen Recall@10 von 0,648, einen MRR von 0,446 und ein nDCG@10 von 0,643. 
+Diese Modellkonfiguration erreicht auf den 96 Validierungsanfragen einen Recall@1 von 0,354, einen Recall@10 von 0,646, einen MRR von 0,446 und ein nDCG@10 von 0,643.
 Die ausgewählte Modellkonfiguration zeigt, dass innerhalb der untersuchten Hyperparameterbereiche eine Baumtiefe von 8 und 
 eine Lernrate von 0,08 den höchsten gemeinsamen Validierungsscore erreichen. 
 Die Werte \texttt{min\_child\_weight = 7} und \texttt{colsample\_bytree = 0,7} begrenzen dabei die Komplexität der Entscheidungsbäume und die verwendeten Vergleichsmerkmale.
@@ -255,30 +255,28 @@ Tabelle~\ref{tab:vergleich_grid_searches_test} stellt die Testergebnisse der aus
     \begin{tabular}{lrrr} 
         
         \hline \textbf{Metrik} & \textbf{Erste Grid Search} & \textbf{Zweite Grid Search} & \textbf{Differenz} \\ 
-        \hline Recall@1 & 0,2653 & 0,2721 & +0,0068 \\ Recall@10 & 0,5238 & 0,5306 & +0,0068 \\ MRR & 0,3647 & 0,3627 & -0,0019 \\ nDCG@10 & 0,5506 & 0,5478 & -0,0028 \\ Testscore & 0,4366 & 0,4373 & +0,0007 \\ 
+        \hline Recall@1 & 0,2653 & 0,2699 & +0,0046 \\ Recall@10 & 0,5238 & 0,5276 & +0,0038 \\ MRR & 0,3647 & 0,3627 & -0,002 \\ nDCG@10 & 0,5506 & 0,5478 & -0,0028 \\ Testscore & 0,4366 & 0,4364 & -0,0002 \\ 
         \hline \end{tabular} 
 \end{table}
 
 
-Recall@1 und Recall@10 steigen im Test jeweils um 0,0068. Gleichzeitig sinkt der MRR um 0,0019 und das nDCG@10 um 0,0028. 
-Der Testscore steigt trotz der Erweiterung von 162 auf 1.600 Modellkonfigurationen lediglich von 0,4366 auf 0,4373.
-Die absolute Verbesserung beträgt damit 0,0007.
+Recall@1 und Recall@10 steigen im Test um 0,0046 beziehungsweise 0,0038. Gleichzeitig sinkt der MRR um 0,0020 und das nDCG@10 um 0,0028.
+Der Testscore verändert sich trotz der Erweiterung von 162 auf 1.600 Modellkonfigurationen lediglich von 0,4366 auf 0,4364. Dies entspricht einer absoluten Veränderung von -0,0002.
 
 Zusätzlich besteht bei der zweiten Grid Search ein deutlicher Unterschied zwischen Validation und Test. Tabelle \ref{tab:validation_test_grid2} stellt die Ergebnisse gegenüber.
 
 \begin{table}[H] \centering \caption{Validierungs- und Testergebnisse der zweiten Grid Search} 
     \label{tab:validation_test_grid2} \begin{tabular}{lrrr} 
         \hline \textbf{Metrik} & \textbf{Validation} & \textbf{Test} & \textbf{Differenz} \\ 
-        \hline Recall@1 & 0,3523 & 0,2721 & -0,0802 \\ Recall@10 & 0,6477 & 0,5306 & -0,1171 \\ MRR & 0,4456 & 0,3627 & -0,0828 \\ nDCG@10 & 0,6430 & 0,5478 & -0,0952 \\ Testscore & 0,5295 & 0,4373 & -0,0922 \\ 
+        \hline Recall@1 & 0,3542 & 0,2699 & -0,0843 \\ Recall@10 & 0,6458 & 0,5276 & -0,1182 \\ MRR & 0,4456 & 0,3627 & -0,0829 \\ nDCG@10 & 0,6430 & 0,5478 & -0,0952 \\ Testscore & 0,5295 & 0,4364 & -0,0931 \\ 
         \hline \end{tabular} 
     \end{table}
 
 
-Alle Testmetriken liegen unter den entsprechenden Validierungsergebnissen. Der größte Unterschied besteht bei Recall@10 mit 0,1171. Der Testscore sinkt um 0,0922. 
+Alle Testmetriken liegen unter den entsprechenden Validierungsergebnissen. Der größte Unterschied besteht bei Recall@10 mit 0,1182. Der Testscore sinkt um 0,0931. 
 Die Ergebnisse zeigen, dass die zweite Grid Search die Modellkonfiguration genauer an die Validierungsanfragen anpasst, ohne die Generalisierungsfähigkeit zu verbessern. 
-Eine weitere Erweiterung der Hyperparameterbereiche würde mehr Modellkonfigurationen anhand derselben 88 Validierungsanfragen vergleichen. 
-Dadurch steigt das Risiko, eine Konfiguration auszuwählen, deren Vorteil nur für diese Validierungsanfragen besteht.
-Was dazu führt, dass es zu einer Überanpassung des Modells an die Validierungsdaten kommt.
+Eine weitere Erweiterung der Hyperparameterbereiche würde mehr Modellkonfigurationen anhand derselben Validierungsanfragen vergleichen. 
+Dadurch steigt das Risiko, eine Konfiguration auszuwählen, deren Vorteil nur für diese Validierungsanfragen besteht und die deshalb auf unbekannten Anfragen keine entsprechende Verbesserung erzielt.
 
 \section{Fehleranalyse des Grid Search} 
 \label{sec:fehleranalyse_grid_search} 
@@ -293,6 +291,8 @@ Zur Einordnung werden die auf Rang 1 vorhergesagten Makros anhand ihrer Beziehun
     \item nicht verwandtes Makro. 
 \end{itemize} 
 
+Die Analyse erfolgt auf Grundlage der 96 Validierungsanfragen und der 163 Testanfragen die sich aus den Validierungs- und Testdaten ergeben.
+
 Tabelle \ref{tab:top1_fehlerarten} stellt die Verteilung der Ergebnisse der Fehleranalyse für Validation und Test dar. 
 
 \begin{table}[H]
@@ -301,18 +301,18 @@ Tabelle \ref{tab:top1_fehlerarten} stellt die Verteilung der Ergebnisse der Fehl
     \label{tab:top1_fehlerarten} 
     \begin{tabular}{lrrrr} 
         \hline \textbf{Ergebnis auf Rang 1} & \multicolumn{2}{c}{\textbf{Validation}} & \multicolumn{2}{c}{\textbf{Test}} \\ & \textbf{Anzahl} & \textbf{Anteil} & \textbf{Anzahl} & \textbf{Anteil} \\
-        \hline exaktes Zielmakro & 31 & 0,352 & 40 & 0,272 \\ gleiche Makro-Familie & 44 & 0,500 & 75 & 0,510 \\ gleiche Makro-Klasse & 7 & 0,080 & 12 & 0,082 \\ nicht verwandtes Makro & 6 & 0,068 & 20 & 0,136 \\ 
-        \hline Gesamt & 88 & 1,000 & 147 & 1,000 \\ 
+        \hline exaktes Zielmakro & 34 & 0,354 & 44 & 0,270 \\ gleiche Makro-Familie & 48 & 0,500 & 83 & 0,509 \\ gleiche Makro-Klasse & 8 & 0,083 & 13 & 0,080 \\ nicht verwandtes Makro & 6 & 0,063 & 23 & 0,141 \\ 
+        \hline Gesamt & 96 & 1,000 & 163 & 1,000 \\ 
         \hline 
     \end{tabular} 
 \end{table} 
 
-Bei der Validation steht das exakte Zielmakro bei 31 von 88 Anfragen auf Rang 1. Bei weiteren 44 Anfragen wird die korrekte Makro-Familie erkannt, jedoch eine andere Makro-Variante ausgewählt. 
-Damit betreffen 44 der 57 falschen Rang-1-Ergebnisse eine Verwechslung innerhalb derselben Makro-Familie. Auf den Testdaten zeigt sich dieselbe Fehlerstruktur. Bei 40 von 147 Testanfragen wird das exakte Zielmakro auf Rang 1 eingeordnet. 
-Bei weiteren 75 Anfragen steht eine andere Variante derselben Makro-Familie auf Rang 1. Damit entstehen 75 der 107 falschen Rang-1-Ergebnisse innerhalb der korrekten Makro-Familie. 
-Die Ergebnisse zeigen, dass die vorhergesagten Makros häufig derselben Makro-Familie wie das Zielmakro angehören, 
-während die exakte Makro-Variante seltener auf Rang 1 erscheint.
-
+Bei der Validierung steht das exakte Zielmakro bei 34 von 96 Anfragen auf Rang 1.
+Bei weiteren 48 Anfragen wird die korrekte Makro-Familie erkannt, jedoch eine andere Makro-Variante ausgewählt.
+Damit betreffen 48 der 62 falschen Rang-1-Ergebnisse eine Verwechslung innerhalb derselben Makro-Familie.
+Auf den Testdaten zeigt sich dieselbe Fehlerstruktur. Bei 44 von 163 Testanfragen wird das exakte Zielmakro auf Rang 1 eingeordnet.
+Bei weiteren 83 Anfragen steht eine andere Variante derselben Makro-Familie auf Rang 1. Damit entstehen 83 der 119 falschen Rang-1-Ergebnisse innerhalb der korrekten Makro-Familie.
+Die Ergebnisse zeigen, dass die vorhergesagten Makros häufig derselben Makro-Familie wie das Zielmakro angehören, während die exakte Makro-Variante seltener auf Rang 1 erscheint.
 
 \subsection{Verwechslung ähnlicher Makro-Varianten} 
 \label{sec:verwechslung_aehnlicher_makrovarianten} 
@@ -346,8 +346,8 @@ Neben den Rang-1-Verwechslungen befindet sich das Zielmakro bei einem Teil der A
 Der \textit{Zielmakrorang} bezeichnet die Position des exakten Zielmakros innerhalb der absteigend sortierten Kandidatenrangliste.
 Ein Zielmakrorang von 1 entspricht der direkten Empfehlung. Ein Zielmakrorang von 10 bezeichnet die letzte Position des betrachteten Top-10-Bereichs. 
 
-Der Recall@10 beträgt in der Validation 0,648 und im Test 0,531. Damit befindet sich das Zielmakro bei 57 der 88 Validierungsanfragen und bei 78 der 147 Testanfragen innerhalb der ersten zehn Positionen. 
-Entsprechend liegt es bei 31 Validierungsanfragen und bei 69 Testanfragen außerhalb des Top-10-Bereichs. 
+Der Recall@10 beträgt in der Validation 0,646 und im Test 0,528. Damit befindet sich das Zielmakro bei 62 der 96 Validierungsanfragen und bei 86 der 163 Testanfragen innerhalb der ersten zehn Positionen. 
+Entsprechend liegt es bei 34 Validierungsanfragen und bei 77 Testanfragen außerhalb des Top-10-Bereichs. 
 
 \newpage
 
@@ -361,7 +361,7 @@ Zur Auswertung der Zielmakroränge werden folgende Werte verwendet:
 \end{itemize} 
 
 Der Median des Zielmakrorangs beträgt in der Validation 4,5 und im Test 8. 
-Damit liegt das Zielmakro bei mindestens der Hälfte der Validierungsanfragen auf Rang 4 oder niedriger und bei mindestens der Hälfte der Testanfragen auf Rang 8 oder niedriger.
+Damit liegt das Zielmakro bei mindestens der Hälfte der Validierungsanfragen auf Rang 4,5 oder niedriger und bei mindestens der Hälfte der Testanfragen auf Rang 8 oder niedriger.
 Der mittlere Zielmakrorang beträgt in der Validation 33,7 und im Test 49,8. Er liegt damit deutlich über dem jeweiligen Median. Diese Abweichung zeigt, dass ein Teil der Zielmakros sehr weit hinten eingeordnet wird und dadurch den Mittelwert erhöht.
 Der 90-Prozent-Rang beträgt in der Validation 106,9 und im Test 208. Damit befinden sich 90 Prozent der Zielmakros auf oder vor Rang 107 beziehungsweise Rang 208. Die übrigen 10 Prozent werden noch weiter hinten eingeordnet. 
 Die maximalen Zielmakroränge betragen 324 in der Validation und 309 im Test. Dies ist auf die begrenzte Trennschärfe der Vergleichsmerkmale und die unzureichende Trainingsabdeckung der Makroprofile zurückzuführen. 
@@ -405,22 +405,22 @@ Aus diesem Kapitel ergibt sich folgendes Artefakt A5, das als Ergebnis an die na
         \item \texttt{colsample\_bytree = 0,7}, 
         \item \texttt{reg\_lambda = 0,0}, 
     \end{itemize} 
-    \item Validierungsergebnis: 
-    \begin{itemize} 
-        \item Recall@1: 0,352, 
-        \item Recall@10: 0,648, 
-        \item MRR: 0,446, 
-        \item nDCG@10: 0,643, 
-        \item Validierungsscore: 0,530, 
+    \item Validierungsergebnis:
+    \begin{itemize}
+        \item Recall@1: 0,354,
+        \item Recall@10: 0,646,
+        \item MRR: 0,446,
+        \item nDCG@10: 0,643,
+        \item Validierungsscore: 0,530,
     \end{itemize} 
-    \item Testergebnis: 
-    \begin{itemize} 
-        \item Recall@1: 0,272, 
-        \item Recall@10: 0,531, 
-        \item MRR: 0,363, 
-        \item nDCG@10: 0,548, 
-        \item Testscore: 0,437, 
-    \end{itemize} 
+    \item Testergebnis:
+    \begin{itemize}
+        \item Recall@1: 0,270,
+        \item Recall@10: 0,528,
+        \item MRR: 0,363,
+        \item nDCG@10: 0,548,
+        \item Testscore: 0,436,
+    \end{itemize}
     \item Fehleranalyse der vorhergesagten Makros auf Rang 1, 
     \item Identifikation der Verwechslung ähnlicher Makro-Varianten innerhalb derselben Makro-Familie, 
     \item Identifikation der unvollständigen Trainingsabdeckung einzelner Makroprofile.

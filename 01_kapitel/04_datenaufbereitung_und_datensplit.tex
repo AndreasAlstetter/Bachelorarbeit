@@ -85,7 +85,7 @@ Abbildung \ref{fig:xml_artikel_motor} zeigt die beispielhafte Struktur eines XML
 
 \subsection{Makrodaten} 
 
-Neben den Artikeln werden die zugehörigen Makros analysiert. Die Informationen zu dem Makros sind ebenfalls im in einem XML-Format gespeichert.
+Neben den Artikeln werden die zugehörigen Makros analysiert. Die Informationen zu den Makros sind ebenfalls im in einem XML-Format gespeichert.
 Diese Informationen werden im folgenden als \textit{technische Makroeigenschaften} bezeichnet. 
 
 Hierzu zählen: 
@@ -245,7 +245,7 @@ Kommen Artikel und Makros in mehrfacher Ausführung vor, führt dies zu einer Ü
 Die redundanten Artikel und Makros liefern dem Modell während des Lernprozesses mehrfach dieselben Informationen, was dazu führt, dass Artikel und Makros in einmaliger Ausführung im Bezug auf die Gewichtung der Informationen benachteiligt werden. 
 \parencite{hastie2009elements,sabzekar2021noiseaware}.
 
-Abbildung \ref{fig:redundante_daten} veranschaulicht die Gewischtung vor und nach dem Entfernen redundanter Motor-Artikel. Jeder Motor-Artikel erscheint nach der Bereinigung nur einmal.
+Abbildung \ref{fig:redundante_daten} veranschaulicht die Gewichtung vor und nach dem Entfernen redundanter Motor-Artikel. Jeder Motor-Artikel erscheint nach der Bereinigung nur einmal.
 
 \begin{figure}[H] 
     \centering 
@@ -287,7 +287,7 @@ Abbildung \ref{fig:redundante_daten} veranschaulicht die Gewischtung vor und nac
 \label{sec:entfernen_nicht_nutzbarer_metadaten}
 
 \textit{Metadaten} beschreiben zusätzliche Informationen über Daten, wie beispielsweise das Erstellungsdatum, das Änderungsdatum oder den Bearbeiter.
-Werden Metadaten für den Lerprozess verwendet, kann dies dazu führen, dass das Modell Zusammenhänge erlernt, die für die Unterscheidung technischer Artikeleigenschaften nicht relevant sind \parencite{sabzekar2021noiseaware}.
+Werden Metadaten für den Lernprozess verwendet, kann dies dazu führen, dass das Modell Zusammenhänge erlernt, die für die Unterscheidung technischer Artikeleigenschaften nicht relevant sind \parencite{sabzekar2021noiseaware}.
 Bei einer späteren Anfrage an das Modell können diese irrelevanten Zusammenhänge dazu führen, dass das Modell Vorhersagen trifft, die auf Informationen aus den Metadaten basieren, wodurch die Vorhersagen verfälscht werden.
 Um verfälschte Vorhersagen zu vermeiden, ist es daher notwendig, nicht nutzbare Metadaten vor dem Training zu entfernen.
 
@@ -338,7 +338,7 @@ Die folgende Abbildung \ref{fig:metadaten_filter} zeigt die Unterscheidung zwisc
 
 \newpage
 
-Hierzu ein Beispiel: Angenommen es gibt 2 Artikel, die für eine Anfrage relevant sind. Aritkel A enthält folgende Werte: Spannung: 400 V, Stromstärke: 10 A, Leistung: 4000 W, Erstellungsdatum: 01.01.2024. 
+Hierzu ein Beispiel: Angenommen es gibt 2 Artikel, die für eine Anfrage relevant sind. Artikel A enthält folgende Werte: Spannung: 400 V, Stromstärke: 10 A, Leistung: 4000 W, Erstellungsdatum: 01.01.2024. 
 Artikel B enthält folgende Werte: Spannung: 230 V, Stromstärke: 10 A, Leistung: 2300 W, Erstellungsdatum: 02.02.2024. Wird nun eine Anfrage an das Modell gestellt, welche folgende Werte enthält: Spannung: 380 V, Stromstärke: 10 A, Leistung: 3800 W, 
 Erstellungsdatum: 02.02.2024, könnte das Modell fälschlicherweise Artikel B auswählen, da sowohl die Stromstärke als auch das Erstellungsdatum mit der Anfrage übereinstimmen. 
 Wäre das Datum als Information im Modell nicht vorhanden, würden Artikel A und Artikel B hinsichtlich der Stromstärke gleich bewertet werden, was zu einer isolierteren Auswahl anhand der technischen Artikeleigenschaften führen würde.
@@ -457,14 +457,14 @@ Anhand der Abbildung \ref{fig:beispiel_metadaten} soll dieses Beispiel verdeutli
 
 \newpage
 
-\subsection{Normaliserung von Einheiten} 
+\subsection{Normalisierung von Einheiten} 
 \label{sec:normaliserung_von_einheiten}
 
 Die technischen Artikeleigenschaften liegen in unterschiedlichen Einheiten oder Schreibweisen vor.
 Ohne zusätzliches Wissen über die einzelnen Schreibweisen oder Einheiten der technischen Artikeleigenschaften sind diese nicht direkt vergleichbar. 
 Die Vereinheitlichung der technischen Artikeleigenschaften reduziert Variationen in den Artikeldaten und bildet die Basis für eine belastbare Bewertung des Modells \cite{hastie2009elements}. 
 Angenommen es gibt drei Artikel A, B und C. Artikel A enthält die Spannung 24 V, Artikel B die Spannung 24 VDC und Artikel C die Spannung 0,024 kV. Es handelt sich um denselben Wert in allen drei Artikeln, der jedoch unterschiedlich dargestellt wird.
-Wird nun eine Anfrage mit der Spannung 24 V gestellt, so würde ohne Normalisierung fälschlicherweise nur Artikel A als passend erkannt, obwohl alle drei Artikel denselben Spannungswert enthalten.
+Wird nun eine Anfrage mit der Spannung 24 VDC gestellt, so würde ohne Normalisierung fälschlicherweise nur Artikel B als passend erkannt, obwohl alle drei Artikel denselben Spannungswert enthalten.
 Deswegen werden die technischen Artikeleigenschaften aus den Artikeln auf gemeinsame Schreibweisen und Einheiten normiert.
 
 Folgende Abbildung \ref{fig:einheitennormalisierung} soll dazu diesen Sachverhalt zu veranschaulichen:
@@ -495,7 +495,7 @@ Folgende Abbildung \ref{fig:einheitennormalisierung} soll dazu diesen Sachverhal
         \draw[->,thick] (v3.east) -- (normprocess.west); 
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Ergebnis %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
         \node[font=\bfseries,text=green!50!black] at (6,3.5) {Einheitliche Darstellung}; 
-        \node[norm] (result) at (6,0.5) { 24 V }; 
+        \node[norm] (result) at (6,0.5) { 24 VDC }; 
         \draw[->,thick] (normprocess.east) -- (result.west); 
     \end{tikzpicture} 
     \caption{Beispiel für die Normalisierung technischer Einheiten. Unterschiedliche Schreibweisen und Einheiten derselben Spannung werden in eine einheitliche Darstellung überführt, wodurch die Vergleichbarkeit verbessert wird.} 
@@ -950,7 +950,7 @@ Daraus ergibt sich folgendes Artefakt, das an die nächsten Kapitel übergeben w
     \item Artikel-Makro-Zuordnungen,
     \item 1.559 aufbereitete Artikel,
     \item 375 unterschiedliche Makros,
-    \item Splitregelen für Trainings-, Validierungs- und Testdaten, 
+    \item Splitregeln für Trainings-, Validierungs- und Testdaten, 
     \item Datensplit bestehend aus: 
     \begin{itemize} 
         \item 1.300 Trainingsartikeln
